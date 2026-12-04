@@ -79,18 +79,18 @@
     .obras figure { margin: 0; width: 200px; }
     .obras figcaption { font-size: 0.9rem; margin-top: 8px; text-align: center; line-height: 1.4; overflow-wrap: break-word; }
 
-    footer { background: var(--guinda); color: #fff; text-align: center; padding: 24px; font-size: 0.9rem; margin-top: 40px; }
+    footer { background: var(--guinda); color: #fff; padding: 40px 6vw 24px; font-size: 0.9rem; margin-top: 40px; }
 
-    /* FUENTES */
-    .fuentes { padding: 30px 6vw 10px; max-width: 1000px; margin: 0 auto; }
-    .fuentes p { margin: 6px 0; font-size: 0.9rem; }
-    .fuentes a { color: var(--guinda); }
+    /* FUENTES (dentro del footer, en columnas) */
+    .fuentes { max-width: 1100px; margin: 0 auto; }
+    .fuentes h2 { color: #fff; font-size: 1.2rem; text-align: center; margin-bottom: 24px; }
+    .lista-fuentes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 36px; }
+    .fuentes h3 { color: #fff; font-size: 1rem; margin: 0 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--rosa); }
+    .fuentes p { margin: 8px 0; font-size: 0.85rem; line-height: 1.5; }
+    .fuentes a { color: var(--crema); text-decoration: underline; text-underline-offset: 2px; }
+    .fuentes a:hover { color: var(--rosa); }
+    .pie { text-align: center; margin: 32px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.25); }
 
-    @media (max-width: 700px) {
-      .hero { grid-template-columns: 1fr; }
-      .artista { width: 200px; }
-      .escenario { height: 440px; }
-    }
   </style>
 </head>
 <body>
@@ -117,7 +117,7 @@
       <a href="#pintura" class="boton">Entrar a la sala</a>
     </div>
     <div class="imagen">
-      <!-- <img src="imagenes/portada-arte.jpg" alt="Descripción"> -->
+    <img src="https://i.pinimg.com/736x/d0/ac/35/d0ac352038ebf0d9f4e9827083194f9a.jpg" alt="Descripción de la imagen" onerror="this.remove()">
     </div>
   </section>
 
@@ -448,15 +448,15 @@
             <div class="obras">
               <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-Ky-5SrcXm2MYr5S4ROS-fDumXZR3RcS8AwoL1Q_u3NLrdfd9nLsMmhCI&s=10" alt="La Ola (óleo sobre tela)" onerror="this.remove()"></div><figcaption>La Ola (óleo sobre tela)</figcaption></figure>
               <figure><div class="imagen"><img src="https://cdn.sanity.io/images/5o0k7qqm/production/aac1ae65675484dfbfa694dab1c7fa5d88da7272-3168x2276.jpg?w=1500&q=90&auto=format" alt="Archipiélago" onerror="this.remove()"></div><figcaption>Archipiélago</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/brooke-3.jpg" alt="Santa del Papo" onerror="this.remove()"></div><figcaption>Santa del Papo</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/brooke-4.jpg" alt="La tierra tembló y el mar rugió" onerror="this.remove()"></div><figcaption>La tierra tembló y el mar rugió</figcaption></figure>
+              <figure><div class="imagen"><img src="https://weilgallery.com/wp-content/uploads/2023/09/Screenshot-2023-09-27-163656.png" alt="El Coco" onerror="this.remove()"></div><figcaption>El Coco</figcaption></figure>
+              <figure><div class="imagen"><img src="https://artedivague.wordpress.com/wp-content/uploads/2017/08/work1.jpg?w=640" alt="La tierra tembló y el mar rugió" onerror="this.remove()"></div><figcaption>La tierra tembló y el mar rugió</figcaption></figure>
             </div>
           </div>
         </article>
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="imagenes/merel-1.jpg" alt="Cisco Merel" onerror="this.remove()"></div>
+            <div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgL2LWgdJ6FBeFdZASRS6nIZbUUwTlzcdpBiLv5Mf5YKBnubXsvsrmMulX&s=10" alt="Cisco Merel" onerror="this.remove()"></div>
             <span class="etiqueta">Panamá</span>
             <h3>Cisco Merel</h3>
           </div>
@@ -468,17 +468,17 @@
             <p>Su obra parte de una investigación sobre geometría, color, espacio y abstracción. Usa la abstracción para hablar de arquitectura, contrastes sociales y arte popular. En 2025 debutó en Art Basel Miami Beach con una muestra individual.</p>
             <h4>Obras</h4>
             <div class="obras">
-              <figure><div class="imagen"><img src="imagenes/merel-1.jpg" alt="La Puerta del Sol (MAC Panamá, 2024)" onerror="this.remove()"></div><figcaption>La Puerta del Sol (MAC Panamá, 2024)</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/merel-2.jpg" alt="Los panameños del parque de Miami (Art Basel Miami Beach, 2025)" onerror="this.remove()"></div><figcaption>Los panameños del parque de Miami (Art Basel Miami Beach, 2025)</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/merel-3.jpg" alt="El Lugar del Regreso, serie Hiperlítica (2025)" onerror="this.remove()"></div><figcaption>El Lugar del Regreso, serie Hiperlítica (2025)</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/merel-4.jpg" alt="Obra en el Pabellón de Panamá, Bienal de Venecia (2024)" onerror="this.remove()"></div><figcaption>Obra en el Pabellón de Panamá, Bienal de Venecia (2024)</figcaption></figure>
+              <figure><div class="imagen"><img src="https://www.laestrella.com.pa/binrepository/699x500/0c17/699d466/none/199516884/BTSD/merel-2_181-6087567_20240203092628.jpg" alt="La Puerta del Sol (MAC Panamá, 2024)" onerror="this.remove()"></div><figcaption>La Puerta del Sol (MAC Panamá, 2024)</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP-P9wwMV84asWxqG6tSZyPeMR3zvX9IUPxGPLgHOlC3UVVZGMN3R2zNwY&s=10" alt="Los panameños del parque de Miami (Art Basel Miami Beach, 2025)" onerror="this.remove()"></div><figcaption>Los panameños del parque de Miami (Art Basel Miami Beach, 2025)</figcaption></figure>
+              <figure><div class="imagen"><img src="https://www.laestrella.com.pa/binrepository/900x1200/0c0/0d0/none/199516884/TJIV/img-5727_181-14917988_20261103152641.jpg" alt="De Allá Pa' Acá" onerror="this.remove()"></div><figcaption>De Allá Pa' Acá</figcaption></figure>
+              <figure><div class="imagen"><img src="https://artishockrevista.com/wp-content/uploads/2024/04/Cisco-Merel-Mirages-of-the-gap.-Pabellon-de-Panama.-Bienal-de-Venecia.jpg" alt="Obra en el Pabellón de Panamá, Bienal de Venecia (2024)" onerror="this.remove()"></div><figcaption>Obra en el Pabellón de Panamá, Bienal de Venecia (2024)</figcaption></figure>
             </div>
           </div>
         </article>
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="imagenes/dedier-1.jpg" alt="Giana De Dier" onerror="this.remove()"></div>
+            <div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIvZvyHisE6dbLbR2dQ5Wbv3YzQpEUFFOR84p1g1F_TGJILSejOwlKeHo&s=10" alt="Giana De Dier" onerror="this.remove()"></div>
             <span class="etiqueta">Panamá</span>
             <h3>Giana De Dier</h3>
           </div>
@@ -490,10 +490,10 @@
             <p>Crea collages de técnica mixta y composiciones digitales con fotografías antiguas y actuales de personas negras. Investiga la historia de los migrantes afrocaribeños que trabajaron en el Canal y su huella en la identidad panameña. Fue la primera artista en residencia del Museo del Canal.</p>
             <h4>Obras</h4>
             <div class="obras">
-              <figure><div class="imagen"><img src="imagenes/dedier-1.jpg" alt="Todo lo que es noble y verdadero (2024)" onerror="this.remove()"></div><figcaption>Todo lo que es noble y verdadero (2024)</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/dedier-2.jpg" alt="Cuidado comunal radical y liberación (2023)" onerror="this.remove()"></div><figcaption>Cuidado comunal radical y liberación (2023)</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/dedier-3.jpg" alt="Conversaciones 4" onerror="this.remove()"></div><figcaption>Conversaciones 4</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/dedier-4.jpg" alt="Lived-in (Cocoon)" onerror="this.remove()"></div><figcaption>Lived-in (Cocoon)</figcaption></figure>
+              <figure><div class="imagen"><img src="https://bananacraze.uniandes.edu.co/wp-content/uploads/2026/10/De-Dier_Todo-lo-que-es-noble-y-verdadero_1-scaled.jpg" alt="Todo lo que es noble y verdadero (2024)" onerror="this.remove()"></div><figcaption>Todo lo que es noble y verdadero (2024)</figcaption></figure>
+              <figure><div class="imagen"><img src="https://freight.cargo.site/t/original/i/1e714991927c7faf5da1552f778dbd1e718d83f23ced6617fb4395a41ffa6d27/Giana-De-Dier-Cuidado-comunal-radical-y-liberacion-3.jpg" alt="Cuidado comunal radical y liberación (2023)" onerror="this.remove()"></div><figcaption>Cuidado comunal radical y liberación (2023)</figcaption></figure>
+              <figure><div class="imagen"><img src="https://cdn.prod.website-files.com/65a866f5483c055a14051a01/6ab2ab35fb1be3d699bacbeb_09_23_26_POST1_GianaDeDier.png" alt="ISSUE NO. 169" onerror="this.remove()"></div><figcaption>ISSUE NO. 169</figcaption></figure>
+              <figure><div class="imagen"><img src="https://www.artealdia.com/var/artealdia_com/storage/images/noticias/de-dier-reimaginar-desde-la-memoria-y-el-recuerdo/917903-2-esl-AR/DE-DIER-REIMAGINAR-DESDE-LA-MEMORIA-Y-EL-RECUERDO_full.jpg" alt="REIMAGINING THROUGH MEMORY AND REMEMBRANCE" onerror="this.remove()"></div><figcaption>REIMAGINING THROUGH MEMORY AND REMEMBRANCE</figcaption></figure>
             </div>
           </div>
         </article>
@@ -527,22 +527,55 @@
   </section>
   
 
-  <!-- FUENTES -->
-  <section class="fuentes">
-    <h2>Fuentes</h2>
-    <div class="lista-fuentes">
-      <p><strong>Banksy:</strong> <a href="https://www.britannica.com/biography/Banksy">Britannica</a>, <a href="https://ocula.com/artists/banksy/gazelli-art-house/">Ocula</a></p>
-      <p><strong>Takashi Murakami:</strong> <a href="https://www.artnet.com/artists/takashi-murakami/15">Artnet</a>, <a href="https://www.britannica.com/print/article/1107655">Britannica</a></p>
-      <p><strong>Beeple:</strong> <a href="https://www.smithsonianmag.com/smart-news/entirely-digital-artwork-just-sold-major-auction-first-time-180977039/">Smithsonian</a>, <a href="https://www.nbcnews.com/business/business-news/digital-artwork-sells-record-60-million-christie-s-first-nft-n1260544">NBC News</a></p>
-      <p><strong>David Hockney:</strong> <a href="https://www.nationalgalleries.org/art-and-artists/artists/David-Hockney">National Galleries Scotland</a>, <a href="https://artreview.com/david-hockney-giant-of-british-art-1937-2026/">ArtReview</a></p>
-      <p><strong>Anish Kapoor:</strong> <a href="https://www.britannica.com/print/article/1076246">Britannica</a>, <a href="https://www.genesisprize.org/honorees/laureate-2017/biography">Genesis Prize</a></p>
-      <p><strong>Antony Gormley:</strong> <a href="https://www.britannica.com/print/article/1582114">Britannica</a>, <a href="https://ocula.com/artists/antony-gormley/dellasposa/">Ocula</a></p>
-      <p><strong>Yayoi Kusama:</strong> <a href="https://www.britannica.com/biography/Yayoi-Kusama/article-history">Britannica</a>, <a href="https://wnyc.org/npr/1102916697">NPR/WNYC</a></p>
-      <p><strong>Doris Salcedo:</strong> <a href="https://praemiumimperiale.org/en/laureate/salcedo">Praemium Imperiale</a>, <a href="https://sharjahart.org/sharjah-art-foundation/people/doris-salcedo">Sharjah Art Foundation</a></p>
-    </div>
-  </section>
+      <!-- PIE DE PÁGINA CON FUENTES -->
+  <footer>
+    <section class="fuentes">
+      <h2>Fuentes</h2>
+      <div class="lista-fuentes">
 
-  <footer>Lumina · Museo de las Artes</footer>
+        <div class="grupo">
+          <h3>Pintura</h3>
+          <p><strong>Banksy:</strong> <a href="https://www.britannica.com/biography/Banksy">Britannica</a>, <a href="https://ocula.com/artists/banksy/gazelli-art-house/">Ocula</a></p>
+          <p><strong>Takashi Murakami:</strong> <a href="https://www.artnet.com/artists/takashi-murakami/15">Artnet</a>, <a href="https://www.britannica.com/print/article/1107655">Britannica</a></p>
+          <p><strong>Beeple:</strong> <a href="https://www.smithsonianmag.com/smart-news/entirely-digital-artwork-just-sold-major-auction-first-time-180977039/">Smithsonian</a>, <a href="https://www.nbcnews.com/business/business-news/digital-artwork-sells-record-60-million-christie-s-first-nft-n1260544">NBC News</a></p>
+          <p><strong>David Hockney:</strong> <a href="https://www.nationalgalleries.org/art-and-artists/artists/David-Hockney">National Galleries Scotland</a>, <a href="https://artreview.com/david-hockney-giant-of-british-art-1937-2026/">ArtReview</a></p>
+        </div>
+
+        <div class="grupo">
+          <h3>Escultura</h3>
+          <p><strong>Anish Kapoor:</strong> <a href="https://www.britannica.com/print/article/1076246">Britannica</a>, <a href="https://www.genesisprize.org/honorees/laureate-2017/biography">Genesis Prize</a></p>
+          <p><strong>Antony Gormley:</strong> <a href="https://www.britannica.com/print/article/1582114">Britannica</a>, <a href="https://ocula.com/artists/antony-gormley/dellasposa/">Ocula</a></p>
+          <p><strong>Yayoi Kusama:</strong> <a href="https://www.britannica.com/biography/Yayoi-Kusama/article-history">Britannica</a>, <a href="https://wnyc.org/npr/1102916697">NPR/WNYC</a></p>
+          <p><strong>Doris Salcedo:</strong> <a href="https://praemiumimperiale.org/en/laureate/salcedo">Praemium Imperiale</a>, <a href="https://sharjahart.org/sharjah-art-foundation/people/doris-salcedo">Sharjah Art Foundation</a></p>
+        </div>
+
+        <div class="grupo">
+          <h3>Danza</h3>
+          <p><strong>Akram Khan:</strong> <a href="https://en.wikipedia.org/wiki/Akram_Khan_(dancer)">Wikipedia</a>, <a href="https://www.npg.org.uk/collections/search/person/mp88870">National Portrait Gallery</a></p>
+          <p><strong>Crystal Pite:</strong> <a href="https://www.ndt.nl/en/meet/choreographers/crystal-pite/">Nederlands Dans Theater</a>, <a href="https://www.kiddpivot.org/?p=384">Kidd Pivot</a></p>
+          <p><strong>Alvin Ailey American Dance Theater:</strong> <a href="https://en.wikipedia.com/wiki/Alvin_Ailey_Dance">Wikipedia</a>, <a href="https://blackpast.org/aah/alvin-ailey-dance-theater">BlackPast</a></p>
+          <p><strong>Ballet Nacional de Panamá:</strong> <a href="https://www.laestrella.com.pa/vida-y-cultura/despues-de-51-anos-de-fundado-el-ballet-nacional-de-panama-tiene-sede-oficial-LE5969049">La Estrella de Panamá</a>, <a href="https://diaadia.com.pa/relax/el-ballet-de-panama-la-llave-que-enaltece-la-cultura-al-mezclar-danza-clasica-y-folclore">Día a Día</a>, <a href="https://www.laestrella.com.pa/vida-y-cultura/el-ballet-nacional-de-panama-hace-historia-en-costa-rica-IA11112749">La Estrella (Giselle en Costa Rica)</a>, <a href="https://micultura.gob.pa/en/?p=31356">Ministerio de Cultura</a></p>
+        </div>
+
+        <div class="grupo">
+          <h3>Arte Nacional</h3>
+          <p><strong>Brooke Alfaro:</strong> <a href="https://www.prensa.com/impresa/vivir/gracias-a-dios-no-fue-peor/">La Prensa</a>, <a href="https://panamapavilion.org/en/?p=3492">Pabellón de Panamá</a>, <a href="https://www.pinta.art/Panama/Participating-spaces/Galleries/YACO-ART-GALLERY/LA-OLA">Pinta Panamá</a></p>
+          <p><strong>Cisco Merel:</strong> <a href="https://www.prensa.com/status-k/artista-panameno-cisco-merel-debutara-en-art-basel-miami-beach-2025-con-una-muestra-individual/">La Prensa</a>, <a href="https://amlatina.contemporaryand.com/?p=23477">Contemporary And</a></p>
+          <p><strong>Giana De Dier:</strong> <a href="https://www.prensa.com/impresa/vivir/exploracion-plastica-profundas-raices-pasado_0_5137736231.html">La Prensa</a>, <a href="https://www.latinxproject.nyu.edu/intervenxions/giana-de-dier">Latinx Project (NYU)</a>, <a href="https://contemporaryand.com/people/giana-de-dier">Contemporary And</a></p>
+          <p><strong>Ericka Franco:</strong> <a href="https://www.metrolibre.com/economia/ericka-franco-artesana-que-transformo-el-tembleque-en-un-accesorio-de-moda-EE16475364">Metro Libre</a>, <a href="https://www.mujer.com.pa/entrevistas/ericka-franco-resalta-las-raices-panamenas-con-su-temblecuff">Mujer.com.pa</a>, <a href="https://erickafrancoshop.com/about-us/">Ericka Franco Shop</a></p>
+          <p><strong>Pabellón de Panamá, Bienal de Venecia 2024:</strong> <a href="https://www.prensa.com/vivir/arte-panameno-en-la-bienal-de-venecia-2024/">La Prensa</a>, <a href="https://labiennale.org/en/node/15113">La Biennale di Venezia</a></p>
+        </div>
+
+        <div class="grupo">
+          <h3>Imágenes</h3>
+          <p>Las imágenes pertenecen a sus autores y se usan con fines educativos. Cada una proviene de la página de la obra, del artista o del medio que la publicó.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <p class="pie">Lumina · Museo de las Artes</p>
+  </footer>
 
   <!-- JAVASCRIPT: hace girar el carrusel en círculo -->
   <script>
