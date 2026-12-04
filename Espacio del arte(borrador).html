@@ -7,11 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --guinda: #6b2737;
-      --crema: #f5efe6;
-      --beige: #e3d9c6;
-      --rosa: #c98f94;
+        :root {
+      --guinda: #6B2737;   /* Vino */
+      --crema: #F5F0E8;    /* Marfil */
+      --beige: #E8E0D0;    /* Marfil un poco más oscuro (para fondos de recuadros) */
+      --rosa: #C48893;     /* Rosa antiguo */
+      --oliva: #6B6B44;    /* Oliva */
       --texto: #4a3236;
     }
     * { box-sizing: border-box; }
@@ -47,7 +48,7 @@
     .carrusel { display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 820px; margin: 0 auto; }
     .escenario { position: relative; flex: 1; max-width: 700px; height: 520px; perspective: 1200px; overflow: hidden; }
     .flecha { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--guinda); color: #fff; font-size: 1.1rem; cursor: pointer; z-index: 20; }
-    .flecha:hover { opacity: 0.85; }
+    .flecha:hover { background: var(--oliva); }
 
     .artista { position: absolute; top: 40px; left: 50%; width: 270px; cursor: pointer; will-change: transform; }
 
@@ -60,7 +61,7 @@
     @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
     .flota .imagen { aspect-ratio: 4 / 5; }
-    .etiqueta { display: inline-block; background: #b5a597; color: #fff; font-size: 0.75rem; padding: 2px 10px; border-radius: 4px; margin-top: 12px; }
+    .etiqueta { display: inline-block; background: var(--oliva); color: #fff; font-size: 0.75rem; padding: 2px 10px; border-radius: 4px; margin-top: 12px; }
     .flota h3 { font-size: 1.05rem; margin: 6px 0 0; text-transform: none; font-family: Georgia, serif; color: var(--texto); font-weight: normal; }
 
     /* Manita de "haz clic" (solo en la tarjeta del frente) */
@@ -71,7 +72,7 @@
     .panel { position: relative; background: #fff; border: 2px solid var(--rosa); border-radius: 8px; padding: 24px; margin-top: 16px; }
     .panel h3 { padding-right: 110px; }
     .cerrar { position: absolute; top: 14px; right: 14px; background: var(--guinda); color: #fff; border: none; border-radius: 20px; padding: 6px 14px; font-family: Georgia, serif; font-size: 0.85rem; cursor: pointer; }
-    .cerrar:hover { opacity: 0.85; }
+    .cerrar:hover { background: var(--oliva); }
     .panel h4 { font-family: 'Cinzel', Georgia, serif; color: var(--guinda); margin: 18px 0 4px; text-transform: uppercase; }
     .panel .aviso { margin: 0; color: #8a7075; font-style: italic; }
     .obras { display: flex; gap: 24px; flex-wrap: wrap; }
@@ -424,12 +425,78 @@
   </section>
 
 
-  <!-- ===================== ARTESANÍA NACIONAL ===================== -->
-   <section class="seccion" id="artesania">
-    <h2>Artesanía nacional</h2>
+    <!-- ===================== ARTE NACIONAL ===================== -->
+  <section class="seccion" id="arte-nacional">
+    <h2>Arte Nacional</h2>
     <div class="carrusel">
       <button class="flecha prev" aria-label="Anterior">◀</button>
       <div class="escenario">
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAtifVjcAyvNxj4C_PY8T5Zp6PjjAN8XOYQm-GrMIkmbPjuqSDprCmO1I&s=10" alt="Brooke Alfaro" onerror="this.remove()"></div>
+            <span class="etiqueta">Panamá</span>
+            <h3>Brooke Alfaro</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Brooke Alfaro</h3>
+            <h4>¿Quién es?</h4>
+            <p>Pintor panameño nacido en la Ciudad de Panamá en 1949 y considerado uno de los artistas más destacados del país. Hizo su primera exposición individual de pinturas en 1979.</p>
+            <h4>¿Qué hace?</h4>
+            <p>Se dio a conocer por figuras realistas pintadas con un tono surrealista e irreverente, con ironía y crítica social. Sus influencias van de los maestros del Renacimiento a los impresionistas, y también ha trabajado escultura, instalación y video. En 2024 participó en el primer pabellón de Panamá en la Bienal de Venecia.</p>
+            <h4>Obras</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-Ky-5SrcXm2MYr5S4ROS-fDumXZR3RcS8AwoL1Q_u3NLrdfd9nLsMmhCI&s=10" alt="La Ola (óleo sobre tela)" onerror="this.remove()"></div><figcaption>La Ola (óleo sobre tela)</figcaption></figure>
+              <figure><div class="imagen"><img src="https://cdn.sanity.io/images/5o0k7qqm/production/aac1ae65675484dfbfa694dab1c7fa5d88da7272-3168x2276.jpg?w=1500&q=90&auto=format" alt="Archipiélago" onerror="this.remove()"></div><figcaption>Archipiélago</figcaption></figure>
+              <figure><div class="imagen"><img src="imagenes/brooke-3.jpg" alt="Santa del Papo" onerror="this.remove()"></div><figcaption>Santa del Papo</figcaption></figure>
+              <figure><div class="imagen"><img src="imagenes/brooke-4.jpg" alt="La tierra tembló y el mar rugió" onerror="this.remove()"></div><figcaption>La tierra tembló y el mar rugió</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="imagenes/merel-1.jpg" alt="Cisco Merel" onerror="this.remove()"></div>
+            <span class="etiqueta">Panamá</span>
+            <h3>Cisco Merel</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Cisco Merel</h3>
+            <h4>¿Quién es?</h4>
+            <p>Artista visual panameño nacido en la Ciudad de Panamá en 1981, donde vive y trabaja.</p>
+            <h4>¿Qué hace?</h4>
+            <p>Su obra parte de una investigación sobre geometría, color, espacio y abstracción. Usa la abstracción para hablar de arquitectura, contrastes sociales y arte popular. En 2025 debutó en Art Basel Miami Beach con una muestra individual.</p>
+            <h4>Obras</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="imagenes/merel-1.jpg" alt="La Puerta del Sol (MAC Panamá, 2024)" onerror="this.remove()"></div><figcaption>La Puerta del Sol (MAC Panamá, 2024)</figcaption></figure>
+              <figure><div class="imagen"><img src="imagenes/merel-2.jpg" alt="Los panameños del parque de Miami (Art Basel Miami Beach, 2025)" onerror="this.remove()"></div><figcaption>Los panameños del parque de Miami (Art Basel Miami Beach, 2025)</figcaption></figure>
+              <figure><div class="imagen"><img src="imagenes/merel-3.jpg" alt="El Lugar del Regreso, serie Hiperlítica (2025)" onerror="this.remove()"></div><figcaption>El Lugar del Regreso, serie Hiperlítica (2025)</figcaption></figure>
+              <figure><div class="imagen"><img src="imagenes/merel-4.jpg" alt="Obra en el Pabellón de Panamá, Bienal de Venecia (2024)" onerror="this.remove()"></div><figcaption>Obra en el Pabellón de Panamá, Bienal de Venecia (2024)</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="imagenes/dedier-1.jpg" alt="Giana De Dier" onerror="this.remove()"></div>
+            <span class="etiqueta">Panamá</span>
+            <h3>Giana De Dier</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Giana De Dier</h3>
+            <h4>¿Quién es?</h4>
+            <p>Artista visual panameña nacida en 1980 y radicada en la Ciudad de Panamá. Estudió Artes Visuales en la Universidad de Panamá.</p>
+            <h4>¿Qué hace?</h4>
+            <p>Crea collages de técnica mixta y composiciones digitales con fotografías antiguas y actuales de personas negras. Investiga la historia de los migrantes afrocaribeños que trabajaron en el Canal y su huella en la identidad panameña. Fue la primera artista en residencia del Museo del Canal.</p>
+            <h4>Obras</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="imagenes/dedier-1.jpg" alt="Todo lo que es noble y verdadero (2024)" onerror="this.remove()"></div><figcaption>Todo lo que es noble y verdadero (2024)</figcaption></figure>
+              <figure><div class="imagen"><img src="imagenes/dedier-2.jpg" alt="Cuidado comunal radical y liberación (2023)" onerror="this.remove()"></div><figcaption>Cuidado comunal radical y liberación (2023)</figcaption></figure>
+              <figure><div class="imagen"><img src="imagenes/dedier-3.jpg" alt="Conversaciones 4" onerror="this.remove()"></div><figcaption>Conversaciones 4</figcaption></figure>
+              <figure><div class="imagen"><img src="imagenes/dedier-4.jpg" alt="Lived-in (Cocoon)" onerror="this.remove()"></div><figcaption>Lived-in (Cocoon)</figcaption></figure>
+            </div>
+          </div>
+        </article>
 
         <article class="artista">
           <div class="flota">
@@ -445,76 +512,10 @@
             <p>Creó el Temblecuff, que une una orejera (ear cuff) con los tembleques, adornos del folclore panameño. El MAC Panamá la invitó a dar un taller de joyería.</p>
             <h4>Obras</h4>
             <div class="obras">
-              <figure><div class="imagen"><img src="https://erickafrancoshop.com/wp-content/uploads/2026/03/08BD24F6-7364-4058-A4C5-5A94BF628624-scaled.jpg" alt="Temblecuff" onerror="this.remove()"></div><figcaption>Bumblebee Temblecuff</figcaption></figure>
-              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIWcyIAiSJFvDV-MSICGzv0gA-TaronVLSmjJh_6vd5egyrf3dOIA3GqX_&s=10" alt="Accesorios alusivos a la cultura panameña" onerror="this.remove()"></div><figcaption>Heart Temblecuff</figcaption></figure>
-              <figure><div class="imagen"><img src=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwmhxf_mG5fmY8vus54HlQKmnq27cz0gripNBFs0dzS-VybwTMP47l1Z8&s=10" alt="Accesorios personalizados" onerror="this.remove()"></div><figcaption>Hormiga Temblecuff</figcaption></figure>
-              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8_C1PhmkzFzhpRSNjs8hWtY1yTGnrZ6W4YIypUsGe-ZkKrAr76_uYJron&s=10" alt="Anillos en forma de hormiga" onerror="this.remove()"></div><figcaption>Brazalete de Escamas</figcaption></figure>
-            </div>
-          </div>
-        </article>
-
-        <article class="artista">
-          <div class="flota">
-            <div class="imagen"><img src="imagenes/molas-1.jpg" alt="Molas guna" onerror="this.remove()"></div>
-            <span class="etiqueta">Guna Yala</span>
-            <h3>Molas guna</h3>
-          </div>
-          <div class="detalle" hidden>
-            <h3>Molas guna</h3>
-            <h4>¿Quién es?</h4>
-            <p>Textiles hechos a mano por las mujeres del pueblo guna, en Guna Yala, en el Caribe panameño. Forman parte de su ropa tradicional y son un símbolo de la identidad e independencia guna.</p>
-            <h4>¿Qué hace?</h4>
-            <p>Se elaboran con la técnica de aplicación inversa, cortando y cosiendo capas de tela de colores. Una mola puede tardar unas 30 horas y sus diseños representan mitología, plantas medicinales e historias. En 2001 los guna las registraron como propiedad intelectual colectiva.</p>
-            <h4>Obras</h4>
-            <div class="obras">
-              <figure><div class="imagen"><img src="imagenes/molas-1.jpg" alt="Mola del olasu, el aro de nariz guna" onerror="this.remove()"></div><figcaption>Mola del olasu, el aro de nariz guna</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/molas-2.jpg" alt="Mola de doble panel con un juego de béisbol" onerror="this.remove()"></div><figcaption>Mola de doble panel con un juego de béisbol</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/molas-3.jpg" alt="Mola geométrica tradicional" onerror="this.remove()"></div><figcaption>Mola geométrica tradicional</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/molas-4.jpg" alt="Mola con motivos de animales" onerror="this.remove()"></div><figcaption>Mola con motivos de animales</figcaption></figure>
-            </div>
-          </div>
-        </article>
-
-        <article class="artista">
-          <div class="flota">
-            <div class="imagen"><img src="imagenes/sombrero-1.jpg" alt="Sombrero pintao" onerror="this.remove()"></div>
-            <span class="etiqueta">La Pintada, Coclé</span>
-            <h3>Sombrero pintao</h3>
-          </div>
-          <div class="detalle" hidden>
-            <h3>Sombrero pintao</h3>
-            <h4>¿Quién es?</h4>
-            <p>Sombrero tejido a mano, símbolo de la identidad panameña. Su cuna es La Pintada, en Coclé, y la UNESCO lo declaró Patrimonio Cultural Inmaterial de la Humanidad el 7 de diciembre de 2017.</p>
-            <h4>¿Qué hace?</h4>
-            <p>Se teje con fibras de bellota, junco, chonta y pita. La chisná tiñe la fibra de rojo y el lodo de ciénaga la vuelve negra, y así se forman los patrones geométricos. No debe confundirse con el "sombrero Panamá", que es de Ecuador.</p>
-            <h4>Obras</h4>
-            <div class="obras">
-              <figure><div class="imagen"><img src="imagenes/sombrero-1.jpg" alt="Sombrero de faena, hecho en unos cinco días" onerror="this.remove()"></div><figcaption>Sombrero de faena, hecho en unos cinco días</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/sombrero-2.jpg" alt="Sombrero fino por encargo, desde unos 450 dólares" onerror="this.remove()"></div><figcaption>Sombrero fino por encargo, desde unos 450 dólares</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/sombrero-3.jpg" alt="Detalle de las pintas (bandas teñidas)" onerror="this.remove()"></div><figcaption>Detalle de las pintas (bandas teñidas)</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/sombrero-4.jpg" alt="Tejedora trabajando un sombrero" onerror="this.remove()"></div><figcaption>Tejedora trabajando un sombrero</figcaption></figure>
-            </div>
-          </div>
-        </article>
-
-        <article class="artista">
-          <div class="flota">
-            <div class="imagen"><img src="imagenes/cesteria-1.jpg" alt="Cestería emberá y wounaan" onerror="this.remove()"></div>
-            <span class="etiqueta">Darién</span>
-            <h3>Cestería emberá y wounaan</h3>
-          </div>
-          <div class="detalle" hidden>
-            <h3>Cestería emberá y wounaan</h3>
-            <h4>¿Quién es?</h4>
-            <p>Los emberá y los wounaan son dos de los siete pueblos indígenas de Panamá y viven sobre todo en el Darién. Las cestas las tejen principalmente mujeres, en especial wounaan.</p>
-            <h4>¿Qué hace?</h4>
-            <p>Tejen cestas llamadas hösig di con fibras de palma chunga y nahuala, teñidas con pigmentos naturales. Quedan tan apretadas que pueden guardar agua. Una pieza puede tardar años: una tejedora duró dos años y seis meses en una que vendió por 2.000 dólares.</p>
-            <h4>Obras</h4>
-            <div class="obras">
-              <figure><div class="imagen"><img src="imagenes/cesteria-1.jpg" alt="Cesta hösig di" onerror="this.remove()"></div><figcaption>Cesta hösig di</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/cesteria-2.jpg" alt="Plato tejido" onerror="this.remove()"></div><figcaption>Plato tejido</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/cesteria-3.jpg" alt="Máscara tejida de animal" onerror="this.remove()"></div><figcaption>Máscara tejida de animal</figcaption></figure>
-              <figure><div class="imagen"><img src="imagenes/cesteria-4.jpg" alt="Cesta en miniatura" onerror="this.remove()"></div><figcaption>Cesta en miniatura</figcaption></figure>
+              <figure><div class="imagen"><img src="https://erickafrancoshop.com/wp-content/uploads/2026/03/08BD24F6-7364-4058-A4C5-5A94BF628624-scaled.jpg" alt="Temblecuff" onerror="this.remove()"></div><figcaption>Temblecuff</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIWcyIAiSJFvDV-MSICGzv0gA-TaronVLSmjJh_6vd5egyrf3dOIA3GqX_&s=10" alt="Accesorios alusivos a la cultura panameña" onerror="this.remove()"></div><figcaption>Accesorios alusivos a la cultura panameña</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwmhxf_mG5fmY8vus54HlQKmnq27cz0gripNBFs0dzS-VybwTMP47l1Z8&s=10" alt="Accesorios personalizados" onerror="this.remove()"></div><figcaption>Accesorios personalizados</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8_C1PhmkzFzhpRSNjs8hWtY1yTGnrZ6W4YIypUsGe-ZkKrAr76_uYJron&s=10" alt="Anillos en forma de hormiga" onerror="this.remove()"></div><figcaption>Anillos en forma de hormiga</figcaption></figure>
             </div>
           </div>
         </article>
@@ -524,6 +525,7 @@
     </div>
     <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para conocer al artista.</p></div>
   </section>
+  
 
   <!-- FUENTES -->
   <section class="fuentes">
