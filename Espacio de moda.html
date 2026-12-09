@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espacio de Moda - Lumina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --guinda: #6B2737;   /* Vino */
+      --crema: #F5F0E8;    /* Marfil */
+      --beige: #E8E0D0;    /* Marfil un poco más oscuro (para fondos de recuadros) */
+      --rosa: #C48893;     /* Rosa antiguo */
+      --oliva: #6B6B44;    /* Oliva */
+      --texto: #4a3236;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--crema); color: var(--texto); font-family: Georgia, serif; line-height: 1.6; }
+    h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; color: var(--guinda); text-transform: uppercase; margin: 0 0 12px; }
+
+    /* MENÚ */
+    .barra { background: var(--guinda); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px 6vw; flex-wrap: wrap; gap: 10px; }
+    .logo { font-family: 'Cinzel', Georgia, serif; font-size: 1.2rem; font-weight: 700; }
+    .logo small { font-family: Georgia, serif; font-size: 0.75rem; font-weight: normal; margin-left: 8px; }
+    .barra nav a { color: #fff; text-decoration: none; margin-left: 8px; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem; }
+    .barra nav a:hover { background: rgba(255,255,255,0.15); }
+    .barra nav a.activo { background: var(--rosa); color: var(--guinda); font-weight: bold; }
+
+    /* PORTADA */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 60px 6vw; }
+    .hero h1 { font-size: 2.4rem; }
+    .boton { display: inline-block; background: var(--guinda); color: #fff; padding: 10px 20px; border-radius: 4px; text-decoration: none; margin-top: 10px; }
+    .boton:hover { opacity: 0.85; }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 36px 6vw; gap: 24px; }
+      .hero h1 { font-size: 1.9rem; }
+    }
+
+    /* RECUADRO DE IMAGEN (con la X; se reemplaza por <img>) */
+    .imagen { width: 100%; aspect-ratio: 4 / 3; border: 2px solid var(--rosa); border-radius: 6px; overflow: hidden;
+      background:
+        linear-gradient(to top right, transparent calc(50% - 1px), var(--rosa) 50%, transparent calc(50% + 1px)),
+        linear-gradient(to bottom right, transparent calc(50% - 1px), var(--rosa) 50%, transparent calc(50% + 1px)),
+        var(--beige); }
+    .imagen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* SECCIONES */
+    .seccion { padding: 30px 6vw 20px; }
+
+    /* CARRUSEL CIRCULAR (flechas pegadas al carrusel) */
+    .carrusel { display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 820px; margin: 0 auto; }
+    .escenario { position: relative; flex: 1; max-width: 700px; height: 520px; perspective: 1200px; overflow: hidden; }
+    .flecha { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--guinda); color: #fff; font-size: 1.1rem; cursor: pointer; z-index: 20; }
+    .flecha:hover { background: var(--oliva); }
+
+    .artista { position: absolute; top: 40px; left: 50%; width: 270px; cursor: pointer; will-change: transform; transition: transform 0.45s ease, opacity 0.45s ease; }
+
+    /* La tarjeta blanca que flota */
+    .flota { position: relative; background: #fff; padding: 14px 14px 18px; border-radius: 6px;
+      box-shadow: 0 18px 35px rgba(60,20,30,0.28); animation: flotar 4s ease-in-out infinite; }
+    .artista:nth-child(2) .flota { animation-delay: -1.3s; }
+    .artista:nth-child(3) .flota { animation-delay: -2.6s; }
+    .artista:nth-child(4) .flota { animation-delay: -3.2s; }
+    @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .flota .imagen { aspect-ratio: 4 / 5; }
+    .etiqueta { display: inline-block; background: var(--oliva); color: #fff; font-size: 0.75rem; padding: 2px 10px; border-radius: 4px; margin-top: 12px; }
+    .flota h3 { font-size: 1.05rem; margin: 6px 0 0; text-transform: none; font-family: Georgia, serif; color: var(--texto); font-weight: normal; }
+
+    /* Manita de "haz clic" (solo en la tarjeta del frente) */
+    .artista.central .flota::after { content: "👆"; position: absolute; right: 22px; bottom: 70px; font-size: 2rem; animation: toque 1.6s ease-in-out infinite; }
+    @keyframes toque { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-4px, -6px); } }
+
+    /* PANEL DE INFORMACIÓN */
+    .panel { position: relative; background: #fff; border: 2px solid var(--rosa); border-radius: 8px; padding: 24px; margin-top: 16px; }
+    .panel h3 { padding-right: 110px; }
+    .cerrar { position: absolute; top: 14px; right: 14px; background: var(--guinda); color: #fff; border: none; border-radius: 20px; padding: 6px 14px; font-family: Georgia, serif; font-size: 0.85rem; cursor: pointer; }
+    .cerrar:hover { background: var(--oliva); }
+    .panel h4 { font-family: 'Cinzel', Georgia, serif; color: var(--guinda); margin: 18px 0 4px; text-transform: uppercase; }
+    .panel .aviso { margin: 0; color: #8a7075; font-style: italic; }
+    .obras { display: flex; gap: 24px; flex-wrap: wrap; }
+    .obras figure { margin: 0; width: 200px; }
+    .obras figcaption { font-size: 0.9rem; margin-top: 8px; text-align: center; line-height: 1.4; overflow-wrap: break-word; }
+
+    footer { background: var(--guinda); color: #fff; padding: 40px 6vw 24px; font-size: 0.9rem; margin-top: 40px; }
+
+    /* FUENTES (dentro del footer, en columnas) */
+    .fuentes { max-width: 1100px; margin: 0 auto; }
+    .fuentes h2 { color: #fff; font-size: 1.2rem; text-align: center; margin-bottom: 24px; }
+    .lista-fuentes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 36px; }
+    .fuentes h3 { color: #fff; font-size: 1rem; margin: 0 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--rosa); }
+    .fuentes p { margin: 8px 0; font-size: 0.85rem; line-height: 1.5; }
+    .fuentes a { color: var(--crema); text-decoration: underline; text-underline-offset: 2px; }
+    .fuentes a:hover { color: var(--rosa); }
+    .pie { text-align: center; margin: 32px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.25); }
+  </style>
+</head>
+<body>
+
+  <!-- MENÚ (igual en todas las páginas del museo) -->
+  <header class="barra">
+    <div class="logo">Lumina <small>Museo de las Artes</small></div>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="musica.html">Música</a>
+      <a href="espacio-del-arte.html">Arte</a>
+      <a href="moda.html" class="activo">Moda</a>
+      <a href="cine.html">Cine</a>
+      <a href="redes.html">Redes</a>
+      <a href="nosotros.html">Nosotros</a>
+    </nav>
+  </header>
+
+  <!-- PORTADA -->
+  <section class="hero">
+    <div>
+      <h1>Espacio de Moda</h1>
+      <p>Donde el corte, la textura y la silueta cuentan historias que trascienden las temporadas.</p>
+      <a href="#alta-costura" class="boton">Entrar a la sala</a>
+    </div>
+    <div class="imagen">
+      <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80" alt="Atelier de moda y textiles" onerror="this.remove()">
+    </div>
+  </section>
+
+  <!-- ===================== ALTA COSTURA ===================== -->
+  <section class="seccion" id="alta-costura">
+    <h2>Alta Costura</h2>
+    <div class="carrusel">
+      <button class="flecha prev" aria-label="Anterior">◀</button>
+      <div class="escenario">
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Alexander_McQueen_2009.jpg/800px-Alexander_McQueen_2009.jpg" alt="Alexander McQueen" onerror="this.remove()"></div>
+            <span class="etiqueta">Reino Unido</span>
+            <h3>Alexander McQueen</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Alexander McQueen</h3>
+            <h4>¿Quién es?</h4>
+            <p>Diseñador de moda británico nacido en Londres en 1969. Se formó en la sastrería tradicional de Savile Row y en Central Saint Martins.</p>
+            <h4>¿Qué hace?</h4>
+            <p>Combinó sastrería impecable con siluetas teatrales, oscuras y vanguardistas, convirtiendo cada desfile en una puesta en escena narrativa.</p>
+            <h4>Creaciones</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80" alt="Siluetas dramáticas y escenografía de pasarela" onerror="this.remove()"></div><figcaption>Desfiles teatrales y sastrería experimental</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80" alt="Estética gótica y romántica" onerror="this.remove()"></div><figcaption>Contraste entre romanticismo y rebeldía</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Volúmenes y cortes estructurados" onerror="this.remove()"></div><figcaption>Cortes arquitectónicos y alta precisión</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80" alt="Legado en la alta costura contemporánea" onerror="this.remove()"></div><figcaption>Influencia duradera en la moda conceptual</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Iris_van_Herpen_2019.jpg/800px-Iris_van_Herpen_2019.jpg" alt="Iris van Herpen" onerror="this.remove()"></div>
+            <span class="etiqueta">Países Bajos</span>
+            <h3>Iris van Herpen</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Iris van Herpen</h3>
+            <h4>¿Quién es?</h4>
+            <p>Diseñadora neerlandesa nacida en Wamel en 1984. Fundó su casa de moda en Ámsterdam en 2007.</p>
+            <h4>¿Qué hace?</h4>
+            <p>Une la artesanía tradicional con impresión 3D, corte láser y biomateriales, inspirándose en la física, la arquitectura y la naturaleza.</p>
+            <h4>Creaciones</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=800&q=80" alt="Texturas orgánicas y movimiento fluido" onerror="this.remove()"></div><figcaption>Texturas orgánicas inspiradas en el movimiento</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80" alt="Diseño escultórico contemporáneo" onerror="this.remove()"></div><figcaption>Volúmenes esculturales de alta costura</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=800&q=80" alt="Innovación textil y forma" onerror="this.remove()"></div><figcaption>Exploración de nuevos materiales y formas</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80" alt="Vestidos de silueta etérea" onerror="this.remove()"></div><figcaption>Construcción ligera y capas translúcidas</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Rei_Kawakubo_2011.jpg/800px-Rei_Kawakubo_2011.jpg" alt="Rei Kawakubo" onerror="this.remove()"></div>
+            <span class="etiqueta">Japón</span>
+            <h3>Rei Kawakubo</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Rei Kawakubo</h3>
+            <h4>¿Quién es?</h4>
+            <p>Diseñadora japonesa nacida en Tokio en 1942, fundadora de Comme des Garçons y del espacio conceptual Dover Street Market.</p>
+            <h4>¿Qué hace?</h4>
+            <p>Cuestiona las convenciones del cuerpo y la prenda mediante asimetrías, monocromías y estructuras que desafían la noción tradicional de belleza.</p>
+            <h4>Creaciones</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80" alt="Siluetas monocromáticas y asimétricas" onerror="this.remove()"></div><figcaption>Asimetría y exploración monocromática</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="Moda conceptual en pasarela" onerror="this.remove()"></div><figcaption>Prendas como escultura en movimiento</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80" alt="Textiles y proporciones no convencionales" onerror="this.remove()"></div><figcaption>Reinvención de proporciones clásicas</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80" alt="Estilo minimalista y vanguardista" onerror="this.remove()"></div><figcaption>Estética radical y depurada</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt="Carolina Herrera" onerror="this.remove()"></div>
+            <span class="etiqueta">Venezuela / EE. UU.</span>
+            <h3>Carolina Herrera</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Carolina Herrera</h3>
+            <h4>¿Quién es?</h4>
+            <p>Diseñadora nacida en Caracas en 1939, radicada en Nueva York, donde estableció su firma homónima en 1981.</p>
+            <h4>¿Qué hace?</h4>
+            <p>Representa la elegancia atemporal, la camisa blanca impecable, los contrastes limpios y el refinamiento en la sastrería femenina.</p>
+            <h4>Creaciones</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80" alt="Vestidos de noche de línea clásica" onerror="this.remove()"></div><figcaption>Elegancia clásica y caída impecable</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=80" alt="Camisería y cortes limpios" onerror="this.remove()"></div><figcaption>La camisa blanca como pieza icónica</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=800&q=80" alt="Paleta sobria y detalles refinados" onerror="this.remove()"></div><figcaption>Sofisticación en cada acabado</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=800&q=80" alt="Estilo atemporal" onerror="this.remove()"></div><figcaption>Estilo femenino atemporal</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <button class="flecha next" aria-label="Siguiente">▶</button>
+    </div>
+    <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para conocer al diseñador.</p></div>
+  </section>
+
+  <!-- ===================== MODA URBANA Y CULTURA VISUAL ===================== -->
+  <section class="seccion" id="moda-urbana">
+    <h2>Moda Urbana y Cultura</h2>
+    <div class="carrusel">
+      <button class="flecha prev" aria-label="Anterior">◀</button>
+      <div class="escenario">
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" alt="Virgil Abloh" onerror="this.remove()"></div>
+            <span class="etiqueta">Estados Unidos</span>
+            <h3>Virgil Abloh</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Virgil Abloh</h3>
+            <h4>¿Quién es?</h4>
+            <p>Diseñador, arquitecto y director creativo estadounidense (1980–2021), fundador de Off-White y director artístico de menswear en Louis Vuitton.</p>
+            <h4>¿Qué hace?</h4>
+            <p>Conectó el streetwear, la música urbana, el arte contemporáneo y el lujo mediante ironía gráfica, comillas y referencias culturales.</p>
+            <h4>Creaciones</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80" alt="Sudaderas y estética urbana" onerror="this.remove()"></div><figcaption>Diálogo entre calle y lujo contemporáneo</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Calzado urbano icónico" onerror="this.remove()"></div><figcaption>Reinterpretación gráfica del calzado urbano</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80" alt="Gráfica y tipografía en prenda" onerror="this.remove()"></div><figcaption>Gráfica, señalética y cultura juvenil</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=800&q=80" alt="Sastrería con aire urbano" onerror="this.remove()"></div><figcaption>Sastrería relajada y dirección de arte</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" alt="Yohji Yamamoto" onerror="this.remove()"></div>
+            <span class="etiqueta">Japón</span>
+            <h3>Yohji Yamamoto</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Yohji Yamamoto</h3>
+            <h4>¿Quién es?</h4>
+            <p>Diseñador japonés nacido en Tokio en 1943, figura clave de la moda conceptual contemporánea.</p>
+            <h4>¿Qué hace?</h4>
+            <p>Trabaja con prendas amplias, telas fluidas y predominio del negro, priorizando el movimiento libre del cuerpo sobre la rigidez.</p>
+            <h4>Creaciones</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=800&q=80" alt="Siluetas amplias y fluidas" onerror="this.remove()"></div><figcaption>Volúmenes amplios y caída natural</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=80" alt="Sastrería oscura y expresiva" onerror="this.remove()"></div><figcaption>Sastrería expresiva en tonos oscuros</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" alt="Abrigos estructurados" onerror="this.remove()"></div><figcaption>Abrigos de corte envolvente</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=800&q=80" alt="Estilo sobrio y contemporáneo" onerror="this.remove()"></div><figcaption>Equilibrio entre tradición y modernidad</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Vivienne Westwood" onerror="this.remove()"></div>
+            <span class="etiqueta">Reino Unido</span>
+            <h3>Vivienne Westwood</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Vivienne Westwood</h3>
+            <h4>¿Quién es?</h4>
+            <p>Diseñadora y activista británica (1941–2022), impulsora de la estética punk en la moda en los años 70.</p>
+            <h4>¿Qué hace?</h4>
+            <p>Mezcló iconografía punk, tartán escocés, corsetería histórica y activismo ambiental y social dentro de la alta moda.</p>
+            <h4>Creaciones</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=800&q=80" alt="Estética rebelde y de pasarela" onerror="this.remove()"></div><figcaption>Espíritu punk y provocación estética</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=800&q=80" alt="Mezcla de épocas y texturas" onerror="this.remove()"></div><figcaption>Cita a la historia del traje</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80" alt="Piezas de carácter escénico" onerror="this.remove()"></div><figcaption>Prendas con identidad y mensaje</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=80" alt="Moda con postura crítica" onerror="this.remove()"></div><figcaption>Moda vinculada a causas sociales</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" alt="Simon Porte Jacquemus" onerror="this.remove()"></div>
+            <span class="etiqueta">Francia</span>
+            <h3>Simon Porte Jacquemus</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Simon Porte Jacquemus</h3>
+            <h4>¿Quién es?</h4>
+            <p>Diseñador francés nacido en Salon-de-Provence en 1990, fundador de la firma Jacquemus a los 19 años.</p>
+            <h4>¿Qué hace?</h4>
+            <p>Reinterpreta la luz, los paisajes y la memoria del sur de Francia con proporciones lúdicas, siluetas solares y desfiles en escenarios abiertos.</p>
+            <h4>Creaciones</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80" alt="Estilo luminoso y mediterráneo" onerror="this.remove()"></div><figcaption>Imaginario mediterráneo y luz natural</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Proporciones y cortes modernos" onerror="this.remove()"></div><figcaption>Juego de proporciones y siluetas</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80" alt="Dirección visual de pasarela" onerror="this.remove()"></div><figcaption>Puestas en escena en paisajes abiertos</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80" alt="Estética fresca y contemporánea" onerror="this.remove()"></div><figcaption>Frescura visual y narrativa personal</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <button class="flecha next" aria-label="Siguiente">▶</button>
+    </div>
+    <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para conocer al diseñador.</p></div>
+  </section>
+
+  <!-- ===================== PIE Y FUENTES ===================== -->
+  <footer>
+    <div class="fuentes">
+      <h2>Fuentes y referencias</h2>
+      <div class="lista-fuentes">
+        <div>
+          <h3>Alta costura y vanguardia</h3>
+          <p>Victoria and Albert Museum — Alexander McQueen y sastrería británica. <a href="https://www.vam.ac.uk/" target="_blank" rel="noopener">vam.ac.uk</a></p>
+          <p>Iris van Herpen — Archivo de colecciones y exploración de materiales. <a href="https://www.irisvanherpen.com/" target="_blank" rel="noopener">irisvanherpen.com</a></p>
+        </div>
+        <div>
+          <h3>Moda conceptual</h3>
+          <p>Comme des Garçons y la historia de la moda japonesa contemporánea. <a href="https://www.comme-des-garcons.com/" target="_blank" rel="noopener">comme-des-garcons.com</a></p>
+          <p>Carolina Herrera — Historia de la casa y sastrería clásica. <a href="https://www.carolinaherrera.com/" target="_blank" rel="noopener">carolinaherrera.com</a></p>
+        </div>
+        <div>
+          <h3>Cultura urbana y pasarela</h3>
+          <p>Jacquemus — Colecciones, desfiles y narrativa visual. <a href="https://www.jacquemus.com/" target="_blank" rel="noopener">jacquemus.com</a></p>
+          <p>The Metropolitan Museum of Art — The Costume Institute. <a href="https://www.metmuseum.org/about-the-met/curatorial-departments/the-costume-institute" target="_blank" rel="noopener">metmuseum.org</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="pie">Lumina — Museo de las Artes · Espacio de Moda</div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.seccion').forEach((seccion) => {
+      const escenario = seccion.querySelector('.escenario');
+      if (!escenario) return;
+
+      const tarjetas = Array.from(escenario.querySelectorAll('.artista'));
+      const prevBtn = seccion.querySelector('.flecha.prev');
+      const nextBtn = seccion.querySelector('.flecha.next');
+      const panel = seccion.querySelector('.panel');
+      let indiceActual = 0;
+      let panelAbierto = false;
+
+      function renderizarPanel(tarjeta) {
+        if (!panel) return;
+        const detalle = tarjeta.querySelector('.detalle');
+        if (!detalle || !panelAbierto) {
+          panel.innerHTML = '<p class="aviso">Haz clic en la tarjeta del frente para conocer al diseñador.</p>';
+          return;
+        }
+        panel.innerHTML = `<button class="cerrar" type="button">Cerrar</button>${detalle.innerHTML}`;
+        panel.querySelector('.cerrar').addEventListener('click', () => {
+          panelAbierto = false;
+          renderizarPanel(tarjeta);
+        });
+      }
+
+      function actualizarCarrusel() {
+        const total = tarjetas.length;
+        tarjetas.forEach((tarjeta, i) => {
+          let offset = i - indiceActual;
+          if (offset > total / 2) offset -= total;
+          if (offset < -total / 2) offset += total;
+
+          tarjeta.classList.remove('central');
+          if (offset === 0) {
+            tarjeta.classList.add('central');
+            tarjeta.style.transform = 'translateX(-50%) translateZ(0) scale(1)';
+            tarjeta.style.opacity = '1';
+            tarjeta.style.zIndex = '10';
+          } else if (Math.abs(offset) === 1) {
+            const dir = offset > 0 ? 1 : -1;
+            tarjeta.style.transform = `translateX(calc(-50% + ${dir * 195}px)) translateZ(-140px) rotateY(${-dir * 16}deg) scale(0.84)`;
+            tarjeta.style.opacity = '0.78';
+            tarjeta.style.zIndex = '5';
+          } else {
+            const dir = offset > 0 ? 1 : -1;
+            tarjeta.style.transform = `translateX(calc(-50% + ${dir * 320}px)) translateZ(-260px) scale(0.7)`;
+            tarjeta.style.opacity = '0';
+            tarjeta.style.zIndex = '1';
+          }
+        });
+
+        renderizarPanel(tarjetas[indiceActual]);
+      }
+
+      prevBtn?.addEventListener('click', () => {
+        indiceActual = (indiceActual - 1 + tarjetas.length) % tarjetas.length;
+        actualizarCarrusel();
+      });
+
+      nextBtn?.addEventListener('click', () => {
+        indiceActual = (indiceActual + 1) % tarjetas.length;
+        actualizarCarrusel();
+      });
+
+      tarjetas.forEach((tarjeta, i) => {
+        tarjeta.addEventListener('click', () => {
+          if (i === indiceActual) {
+            panelAbierto = !panelAbierto;
+            renderizarPanel(tarjeta);
+          } else {
+            indiceActual = i;
+            actualizarCarrusel();
+          }
+        });
+      });
+
+      actualizarCarrusel();
+    });
+  </script>
+</body>
+</html> 
