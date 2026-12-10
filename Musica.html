@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sala de Música - Lumina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --guinda: #6B2737;   /* Vino */
+      --crema: #F5F0E8;    /* Marfil */
+      --beige: #E8E0D0;    /* Marfil un poco más oscuro (para fondos de recuadros) */
+      --rosa: #C48893;     /* Rosa antiguo */
+      --oliva: #6B6B44;    /* Oliva */
+      --texto: #4a3236;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--crema); color: var(--texto); font-family: Georgia, serif; line-height: 1.6; }
+    h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; color: var(--guinda); text-transform: uppercase; margin: 0 0 12px; }
+
+    /* MENÚ */
+    .barra { background: var(--guinda); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px 6vw; flex-wrap: wrap; gap: 10px; }
+    .logo { font-family: 'Cinzel', Georgia, serif; font-size: 1.2rem; font-weight: 700; }
+    .logo small { font-family: Georgia, serif; font-size: 0.75rem; font-weight: normal; margin-left: 8px; }
+    .barra nav a { color: #fff; text-decoration: none; margin-left: 8px; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem; }
+    .barra nav a:hover { background: rgba(255,255,255,0.15); }
+    .barra nav a.activo { background: var(--rosa); color: var(--guinda); font-weight: bold; }
+
+    /* PORTADA */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 60px 6vw; }
+    .hero h1 { font-size: 2.4rem; }
+    .boton { display: inline-block; background: var(--guinda); color: #fff; padding: 10px 20px; border-radius: 4px; text-decoration: none; margin-top: 10px; }
+    .boton:hover { opacity: 0.85; }
+
+    /* RECUADRO DE IMAGEN (con la X; se reemplaza por <img>) */
+    .imagen { width: 100%; aspect-ratio: 4 / 3; border: 2px solid var(--rosa); border-radius: 6px; overflow: hidden;
+      background:
+        linear-gradient(to top right, transparent calc(50% - 1px), var(--rosa) 50%, transparent calc(50% + 1px)),
+        linear-gradient(to bottom right, transparent calc(50% - 1px), var(--rosa) 50%, transparent calc(50% + 1px)),
+        var(--beige); }
+    .imagen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* SECCIONES */
+    .seccion { padding: 30px 6vw 20px; }
+
+    /* CARRUSEL CIRCULAR (flechas pegadas al carrusel) */
+    .carrusel { display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 820px; margin: 0 auto; }
+    .escenario { position: relative; flex: 1; max-width: 700px; height: 520px; perspective: 1200px; overflow: hidden; }
+    .flecha { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--guinda); color: #fff; font-size: 1.1rem; cursor: pointer; z-index: 20; }
+    .flecha:hover { background: var(--oliva); }
+
+    .artista { position: absolute; top: 40px; left: 50%; width: 270px; cursor: pointer; transition: transform 0.55s ease, opacity 0.55s ease; will-change: transform; }
+
+    /* La tarjeta blanca que flota */
+    .flota { position: relative; background: #fff; padding: 14px 14px 18px; border-radius: 6px;
+      box-shadow: 0 18px 35px rgba(60,20,30,0.28); animation: flotar 4s ease-in-out infinite; }
+    .artista:nth-child(2) .flota { animation-delay: -1.3s; }
+    .artista:nth-child(3) .flota { animation-delay: -2.6s; }
+    .artista:nth-child(4) .flota { animation-delay: -3.2s; }
+    .artista:nth-child(5) .flota { animation-delay: -0.7s; }
+    @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .flota .imagen { aspect-ratio: 4 / 5; }
+    .etiqueta { display: inline-block; background: var(--oliva); color: #fff; font-size: 0.75rem; padding: 2px 10px; border-radius: 4px; margin-top: 12px; }
+    .flota h3 { font-size: 1.05rem; margin: 6px 0 0; text-transform: none; font-family: Georgia, serif; color: var(--texto); font-weight: normal; }
+
+    /* Manita de "haz clic" (solo en la tarjeta del frente) */
+    .artista.central .flota::after { content: "👆"; position: absolute; right: 22px; bottom: 70px; font-size: 2rem; animation: toque 1.6s ease-in-out infinite; }
+    @keyframes toque { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-4px, -6px); } }
+
+    /* PANEL DE INFORMACIÓN */
+    .panel { position: relative; background: #fff; border: 2px solid var(--rosa); border-radius: 8px; padding: 24px; margin-top: 16px; }
+    .panel h3 { padding-right: 110px; }
+    .cerrar { position: absolute; top: 14px; right: 14px; background: var(--guinda); color: #fff; border: none; border-radius: 20px; padding: 6px 14px; font-family: Georgia, serif; font-size: 0.85rem; cursor: pointer; }
+    .cerrar:hover { background: var(--oliva); }
+    .panel h4 { font-family: 'Cinzel', Georgia, serif; color: var(--guinda); margin: 18px 0 4px; text-transform: uppercase; }
+    .panel .aviso { margin: 0; color: #8a7075; font-style: italic; }
+    .obras { display: flex; gap: 24px; flex-wrap: wrap; }
+    .obras figure { margin: 0; width: 200px; }
+    .obras figcaption { font-size: 0.9rem; margin-top: 8px; text-align: center; line-height: 1.4; overflow-wrap: break-word; }
+
+    footer { background: var(--guinda); color: #fff; padding: 40px 6vw 24px; font-size: 0.9rem; margin-top: 40px; }
+
+    /* FUENTES (dentro del footer, en columnas) */
+    .fuentes { max-width: 1100px; margin: 0 auto; }
+    .fuentes h2 { color: #fff; font-size: 1.2rem; text-align: center; margin-bottom: 24px; }
+    .lista-fuentes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 36px; }
+    .fuentes h3 { color: #fff; font-size: 1rem; margin: 0 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--rosa); }
+    .fuentes p { margin: 8px 0; font-size: 0.85rem; line-height: 1.5; }
+    .fuentes a { color: var(--crema); text-decoration: underline; text-underline-offset: 2px; }
+    .fuentes a:hover { color: var(--rosa); }
+    .pie { text-align: center; margin: 32px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.25); }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 36px 6vw; }
+      .escenario { height: 470px; }
+      .artista { width: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MENÚ (igual en todas las páginas del museo) -->
+  <header class="barra">
+    <div class="logo">Lumina <small>Museo de las Artes</small></div>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="musica.html" class="activo">Música</a>
+      <a href="espacio-del-arte.html">Arte</a>
+      <a href="moda.html">Moda</a>
+      <a href="cine.html">Cine</a>
+      <a href="redes.html">Redes</a>
+      <a href="nosotros.html">Nosotros</a>
+    </nav>
+  </header>
+
+  <!-- PORTADA -->
+  <section class="hero">
+    <div>
+      <h1>Sala de Música</h1>
+      <p>Leyendas, álbumes y sonidos del pop y la música popular que transformaron la historia y la cultura mundial.</p>
+      <a href="#artistas" class="boton">Entrar a la sala</a>
+    </div>
+    <div class="imagen">
+      <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1000&q=80" alt="Micrófono clásico en escenario musical" onerror="this.remove()">
+    </div>
+  </section>
+
+  <!-- ===================== LEYENDAS QUE MARCARON ÉPOCA ===================== -->
+  <section class="seccion" id="artistas">
+    <h2>Leyendas que Marcaron Época</h2>
+    <div class="carrusel">
+      <button class="flecha prev" aria-label="Anterior">◀</button>
+      <div class="escenario">
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Michael Jackson" onerror="this.remove()"></div>
+            <span class="etiqueta">Estados Unidos · Rey del Pop</span>
+            <h3>Michael Jackson</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Michael Jackson</h3>
+            <h4>¿Quién es?</h4>
+            <p>Cantante, compositor, bailarín y productor estadounidense nacido en Gary, Indiana, en 1958. Conocido mundialmente como el "Rey del Pop", es uno de los artistas más exitosos e influyentes de todos los tiempos.</p>
+            <h4>¿Qué hace?</h4>
+            <p>Revolucionó la industria musical fusionando pop, soul, funk y rock con coreografías icónicas como el <em>moonwalk</em> y videoclips concebidos como auténticos cortometrajes cinematográficos.</p>
+            <h4>Obras destacadas</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" alt="Thriller (1982)" onerror="this.remove()"></div><figcaption>Thriller (1982), el álbum más vendido en la historia de la música</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="Billie Jean (1983)" onerror="this.remove()"></div><figcaption>Billie Jean (1983), tema que rompió barreras en MTV e inmortalizó el moonwalk</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80" alt="Bad (1987)" onerror="this.remove()"></div><figcaption>Bad (1987), primer álbum en colocar cinco sencillos consecutivos en el #1</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=80" alt="Freddie Mercury" onerror="this.remove()"></div>
+            <span class="etiqueta">Reino Unido · Pop Rock / Queen</span>
+            <h3>Freddie Mercury</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Freddie Mercury</h3>
+            <h4>¿Quién es?</h4>
+            <p>Cantante, pianista y compositor británico nacido en Zanzíbar en 1946. Fue el carismático vocalista y líder creativo de la legendaria banda Queen.</p>
+            <h4>¿Qué hace?</h4>
+            <p>Destacó por su extraordinario rango vocal de cuatro octavas, su presencia teatral en el escenario y composiciones que mezclaron pop, rock, ópera y baladas épicas.</p>
+            <h4>Obras destacadas</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=800&q=80" alt="Bohemian Rhapsody (1975)" onerror="this.remove()"></div><figcaption>Bohemian Rhapsody (1975), suite operística de seis minutos que desafió la radio pop</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80" alt="Live Aid en Wembley (1985)" onerror="this.remove()"></div><figcaption>Live Aid (1985), considerada la mejor actuación en vivo de la historia del rock y pop</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=800&q=80" alt="Don't Stop Me Now (1979)" onerror="this.remove()"></div><figcaption>Don't Stop Me Now (1979), himno energético del pop-rock británico</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" alt="Madonna" onerror="this.remove()"></div>
+            <span class="etiqueta">Estados Unidos · Reina del Pop</span>
+            <h3>Madonna</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Madonna</h3>
+            <h4>¿Quién es?</h4>
+            <p>Cantante, compositora, bailarina y empresaria estadounidense nacida en Bay City, Michigan, en 1958. Reconocida mundialmente como la "Reina del Pop".</p>
+            <h4>¿Qué hace?</h4>
+            <p>Redefinió el rol de la mujer en la música pop mediante la reinvención estética constante, el dominio del videoclip, la moda vanguardista y espectáculos teatrales masivos.</p>
+            <h4>Obras destacadas</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?auto=format&fit=crop&w=800&q=80" alt="Like a Virgin (1984)" onerror="this.remove()"></div><figcaption>Like a Virgin (1984), álbum que la catapultó al estrellato mundial</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=800&q=80" alt="Vogue (1990)" onerror="this.remove()"></div><figcaption>Vogue (1990), fenómeno cultural de danza y estética en blanco y negro</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=80" alt="Ray of Light (1998)" onerror="this.remove()"></div><figcaption>Ray of Light (1998), fusión de pop y música electrónica ganadora de 4 premios Grammy</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=800&q=80" alt="Elvis Presley" onerror="this.remove()"></div>
+            <span class="etiqueta">Estados Unidos · Rey del Rock &amp; Roll</span>
+            <h3>Elvis Presley</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Elvis Presley</h3>
+            <h4>¿Quién es?</h4>
+            <p>Cantante y actor estadounidense nacido en Tupelo, Misisipi, en 1935. Figura central de la cultura popular del siglo XX, conocido como el "Rey del Rock and Roll".</p>
+            <h4>¿Qué hace?</h4>
+            <p>Popularizó el rock and roll fusionando rhythm and blues, country y gospel, transformando para siempre la música juvenil, el baile y la industria discográfica mundial.</p>
+            <h4>Obras destacadas</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1525201548942-d8732f6617a0?auto=format&fit=crop&w=800&q=80" alt="Jailhouse Rock (1957)" onerror="this.remove()"></div><figcaption>Jailhouse Rock (1957), clásico eterno del cine y el rock and roll</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Can't Help Falling in Love (1961)" onerror="this.remove()"></div><figcaption>Can't Help Falling in Love (1961), una de las baladas más interpretadas del mundo</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=800&q=80" alt="Aloha from Hawaii (1973)" onerror="this.remove()"></div><figcaption>Aloha from Hawaii (1973), primer concierto de un solista transmitido vía satélite</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1504898770365-14faca6a7320?auto=format&fit=crop&w=800&q=80" alt="Bob Marley" onerror="this.remove()"></div>
+            <span class="etiqueta">Jamaica · Ícono del Reggae</span>
+            <h3>Bob Marley</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Bob Marley</h3>
+            <h4>¿Quién es?</h4>
+            <p>Cantante, guitarrista y compositor jamaicano nacido en Nine Mile en 1945. Líder de The Wailers y máximo embajador global de la música reggae.</p>
+            <h4>¿Qué hace?</h4>
+            <p>Llevó los ritmos de Jamaica a todos los continentes mediante canciones de paz, unidad, justicia social y espiritualidad que trascendieron fronteras e idiomas.</p>
+            <h4>Obras destacadas</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1461784121038-f088ca1e7714?auto=format&fit=crop&w=800&q=80" alt="One Love (1977)" onerror="this.remove()"></div><figcaption>One Love (1977), himno universal de paz incluido en el álbum Exodus</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1484755560615-a4c64e778a6c?auto=format&fit=crop&w=800&q=80" alt="No Woman, No Cry (1974)" onerror="this.remove()"></div><figcaption>No Woman, No Cry (1974), canción emblemática del álbum Natty Dread</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=800&q=80" alt="Legend (1984)" onerror="this.remove()"></div><figcaption>Legend (1984), el álbum de reggae más vendido de la historia</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <button class="flecha next" aria-label="Siguiente">▶</button>
+    </div>
+    <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para explorar al artista y sus obras más emblemáticas.</p></div>
+  </section>
+
+  <!-- ===================== ÁLBUMES ICÓNICOS ===================== -->
+  <section class="seccion" id="albumes">
+    <h2>Álbumes Icónicos</h2>
+    <div class="carrusel">
+      <button class="flecha prev" aria-label="Anterior">◀</button>
+      <div class="escenario">
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" alt="Thriller - Michael Jackson" onerror="this.remove()"></div>
+            <span class="etiqueta">1982 · Pop / Funk</span>
+            <h3>Thriller</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Thriller — Michael Jackson</h3>
+            <h4>Contexto y lanzamiento</h4>
+            <p>Publicado el 30 de noviembre de 1982 y producido por Quincy Jones. Siete de sus nueve canciones fueron lanzadas como sencillos y todas alcanzaron el Top 10 del Billboard Hot 100.</p>
+            <h4>Impacto cultural</h4>
+            <p>Con más de 70 millones de copias vendidas y 8 premios Grammy en una sola noche, estableció el estándar moderno del álbum pop global y del videoclip musical.</p>
+            <h4>Piezas clave</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="Cortometraje Thriller" onerror="this.remove()"></div><figcaption>Cortometraje de 14 minutos dirigido por John Landis con la icónica chaqueta roja</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80" alt="Beat It y Billie Jean" onerror="this.remove()"></div><figcaption>Sencillos históricos como Billie Jean, Beat It y Human Nature</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=800&q=80" alt="A Night at the Opera - Queen" onerror="this.remove()"></div>
+            <span class="etiqueta">1975 · Pop Rock / Ópera</span>
+            <h3>A Night at the Opera</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>A Night at the Opera — Queen</h3>
+            <h4>Contexto y lanzamiento</h4>
+            <p>Cuarto álbum de estudio de Queen, lanzado en 1975 bajo la producción de Roy Thomas Baker. Fue una de las producciones discográficas más ambiciosas de su época.</p>
+            <h4>Impacto cultural</h4>
+            <p>Demostró que la música pop y rock podía incorporar armonías vocales complejas, instrumentación sinfónica y estructuras teatrales sin perder conexión masiva con el público.</p>
+            <h4>Piezas clave</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80" alt="Bohemian Rhapsody" onerror="this.remove()"></div><figcaption>Bohemian Rhapsody, obra maestra compuesta por Freddie Mercury</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=800&q=80" alt="Love of My Life" onerror="this.remove()"></div><figcaption>Love of My Life, balada acústica coreada en cada estadio del mundo</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?auto=format&fit=crop&w=800&q=80" alt="Like a Virgin - Madonna" onerror="this.remove()"></div>
+            <span class="etiqueta">1984 · Dance Pop</span>
+            <h3>Like a Virgin</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Like a Virgin — Madonna</h3>
+            <h4>Contexto y lanzamiento</h4>
+            <p>Segundo álbum de estudio de Madonna, publicado en noviembre de 1984 y producido por Nile Rodgers. Consolidó su sonido bailable y su imagen visual provocadora.</p>
+            <h4>Impacto cultural</h4>
+            <p>Fue el primer álbum de una artista femenina en superar los cinco millones de copias certificadas en Estados Unidos, marcando la estética pop y juvenil de los años 80.</p>
+            <h4>Piezas clave</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=800&q=80" alt="Material Girl" onerror="this.remove()"></div><figcaption>Material Girl, videoclip inspirado en Marilyn Monroe</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=80" alt="Into the Groove" onerror="this.remove()"></div><figcaption>Into the Groove, éxito internacional de las pistas de baile</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=800&q=80" alt="Exodus - Bob Marley" onerror="this.remove()"></div>
+            <span class="etiqueta">1977 · Reggae</span>
+            <h3>Exodus</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Exodus — Bob Marley &amp; The Wailers</h3>
+            <h4>Contexto y lanzamiento</h4>
+            <p>Grabado en Londres y lanzado en 1977, unió mensajes espirituales y políticos con melodías luminosas de amor y esperanza.</p>
+            <h4>Impacto cultural</h4>
+            <p>Nombrado por la revista <em>Time</em> como el "Mejor Álbum del Siglo XX", internacionalizó el reggae y dejó clásicos eternos en la cultura popular.</p>
+            <h4>Piezas clave</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1461784121038-f088ca1e7714?auto=format&fit=crop&w=800&q=80" alt="Three Little Birds" onerror="this.remove()"></div><figcaption>Three Little Birds y Jamming, dos de los temas más escuchados de su carrera</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1484755560615-a4c64e778a6c?auto=format&fit=crop&w=800&q=80" alt="One Love" onerror="this.remove()"></div><figcaption>One Love, mensaje universal de hermandad</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <button class="flecha next" aria-label="Siguiente">▶</button>
+    </div>
+    <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para ver los detalles del álbum.</p></div>
+  </section>
+
+  <!-- ===================== MOVIMIENTOS Y SONIDOS QUE MARCARON ÉPOCA ===================== -->
+  <section class="seccion" id="eras">
+    <h2>Movimientos y Sonidos que Marcaron Época</h2>
+    <div class="carrusel">
+      <button class="flecha prev" aria-label="Anterior">◀</button>
+      <div class="escenario">
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=800&q=80" alt="Nacimiento del Rock and Roll" onerror="this.remove()"></div>
+            <span class="etiqueta">Años 50 · Elvis Presley</span>
+            <h3>El Nacimiento del Rock &amp; Roll</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>El Nacimiento del Rock and Roll</h3>
+            <h4>Origen y esencia</h4>
+            <p>Surgido en Estados Unidos en la década de 1950 a partir del encuentro entre el rhythm and blues, el gospel y el country, con Elvis Presley como su gran catalizador mediático.</p>
+            <h4>Por qué marcó época</h4>
+            <p>Creó por primera vez una cultura musical propia para la juventud, impulsando la venta de discos de vinilo, la radio portátil y los conciertos masivos.</p>
+            <h4>Elementos icónicos</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1525201548942-d8732f6617a0?auto=format&fit=crop&w=800&q=80" alt="Guitarra y vinilos de los 50" onerror="this.remove()"></div><figcaption>Guitarras eléctricas, discos de 45 RPM y energía escénica sin precedentes</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Era del Videoclip y Pop Global" onerror="this.remove()"></div>
+            <span class="etiqueta">Años 80 · Michael &amp; Madonna</span>
+            <h3>La Era del Videoclip y el Pop Global</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>La Era del Videoclip y el Pop Global</h3>
+            <h4>Origen y esencia</h4>
+            <p>Con el nacimiento de MTV en 1981, la música pop dejó de ser solo sonido para convertirse en una experiencia audiovisual liderada por Michael Jackson y Madonna.</p>
+            <h4>Por qué marcó época</h4>
+            <p>Transformó cada lanzamiento en un estreno televisivo mundial, uniendo coreografía, vestuario, narrativa visual y producción electrónica de vanguardia.</p>
+            <h4>Elementos icónicos</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" alt="Estética pop audiovisual" onerror="this.remove()"></div><figcaption>Superproducciones audiovisuales que definieron la cultura pop mundial</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=80" alt="Rock Teatral y Conciertos de Estadio" onerror="this.remove()"></div>
+            <span class="etiqueta">Años 70–80 · Freddie Mercury</span>
+            <h3>Rock Teatral y Conciertos de Estadio</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Rock Teatral y Conciertos de Estadio</h3>
+            <h4>Origen y esencia</h4>
+            <p>Movimiento encabezado por Queen y Freddie Mercury que convirtió los recintos deportivos en escenarios de ópera rock participativa.</p>
+            <h4>Por qué marcó época</h4>
+            <p>Demostró cómo un solo intérprete podía conectar con decenas de miles de personas mediante himnos corales como <em>We Will Rock You</em> y <em>We Are the Champions</em>.</p>
+            <h4>Elementos icónicos</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80" alt="Estadio lleno en concierto" onerror="this.remove()"></div><figcaption>Interacción vocal masiva con el público en estadios internacionales</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1504898770365-14faca6a7320?auto=format&fit=crop&w=800&q=80" alt="Reggae y Mensaje Universal" onerror="this.remove()"></div>
+            <span class="etiqueta">Años 70 · Bob Marley</span>
+            <h3>Reggae y Mensaje Universal</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Reggae y Mensaje Universal</h3>
+            <h4>Origen y esencia</h4>
+            <p>Género nacido en Kingston, Jamaica, caracterizado por su ritmo sincopado, líneas de bajo profundas y letras centradas en la paz, la libertad y la unidad humana.</p>
+            <h4>Por qué marcó época</h4>
+            <p>Gracias a Bob Marley, el reggae se convirtió en una voz global de resistencia pacífica y esperanza que influyó en el pop, el rock y la música urbana posteriores.</p>
+            <h4>Elementos icónicos</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1461784121038-f088ca1e7714?auto=format&fit=crop&w=800&q=80" alt="Ritmo reggae en vivo" onerror="this.remove()"></div><figcaption>Sincopado característico, bajos envolventes y mensaje de unidad</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <button class="flecha next" aria-label="Siguiente">▶</button>
+    </div>
+    <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para descubrir el impacto de cada movimiento musical.</p></div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="fuentes">
+      <h2>Fuentes y Referencias</h2>
+      <div class="lista-fuentes">
+        <div>
+          <h3>Leyendas Musicales</h3>
+          <p><a href="https://www.rockhall.com/" target="_blank" rel="noopener">Rock &amp; Roll Hall of Fame — Archivos de Inductees</a></p>
+          <p><a href="https://www.grammy.com/" target="_blank" rel="noopener">Recording Academy — Historia de los Premios Grammy</a></p>
+        </div>
+        <div>
+          <h3>Álbumes Icónicos</h3>
+          <p><a href="https://www.riaa.com/" target="_blank" rel="noopener">RIAA — Certificaciones Históricas de Ventas</a></p>
+          <p><a href="https://www.rollingstone.com/music/music-lists/" target="_blank" rel="noopener">Rolling Stone — Listas Históricas de Álbumes y Canciones</a></p>
+        </div>
+        <div>
+          <h3>Historia del Pop y Sonidos</h3>
+          <p><a href="https://www.britannica.com/art/pop-music" target="_blank" rel="noopener">Encyclopædia Britannica — Historia de la Música Pop</a></p>
+          <p><a href="https://www.billboard.com/charts/" target="_blank" rel="noopener">Billboard — Archivos Históricos del Hot 100</a></p>
+        </div>
+      </div>
+    </div>
+    <p class="pie">Lumina · Museo de las Artes — Sala de Música · Proyecto Colaborativo UTP</p>
+  </footer>
+
+  <!-- JAVASCRIPT DEL CARRUSEL Y PANEL INTERACTIVO -->
+  <script>
+    document.querySelectorAll('.seccion').forEach(seccion => {
+      const tarjetas = Array.from(seccion.querySelectorAll('.artista'));
+      const btnPrev = seccion.querySelector('.prev');
+      const btnNext = seccion.querySelector('.next');
+      const panel = seccion.querySelector('.panel');
+      let indice = 0;
+
+      function actualizarCarrusel() {
+        const total = tarjetas.length;
+        tarjetas.forEach((tarjeta, i) => {
+          let offset = (i - indice + total) % total;
+          if (offset > total / 2) offset -= total;
+
+          tarjeta.classList.remove('central');
+          if (offset === 0) {
+            tarjeta.classList.add('central');
+            tarjeta.style.transform = 'translateX(-50%) scale(1)';
+            tarjeta.style.zIndex = 10;
+            tarjeta.style.opacity = '1';
+          } else if (offset === -1) {
+            tarjeta.style.transform = 'translateX(-115%) scale(0.82) rotateY(18deg)';
+            tarjeta.style.zIndex = 5;
+            tarjeta.style.opacity = '0.72';
+          } else if (offset === 1) {
+            tarjeta.style.transform = 'translateX(15%) scale(0.82) rotateY(-18deg)';
+            tarjeta.style.zIndex = 5;
+            tarjeta.style.opacity = '0.72';
+          } else {
+            tarjeta.style.transform = 'translateX(-50%) scale(0.65)';
+            tarjeta.style.zIndex = 1;
+            tarjeta.style.opacity = '0';
+          }
+        });
+      }
+
+      function abrirDetalle(tarjeta) {
+        const detalle = tarjeta.querySelector('.detalle');
+        if (!detalle) return;
+        panel.innerHTML = '<button class="cerrar" type="button">Cerrar ✕</button>' + detalle.innerHTML;
+        panel.querySelector('.cerrar').addEventListener('click', () => {
+          panel.innerHTML = '<p class="aviso">Haz clic en la tarjeta del frente para ver más información.</p>';
+        });
+      }
+
+      btnPrev.addEventListener('click', () => {
+        indice = (indice - 1 + tarjetas.length) % tarjetas.length;
+        actualizarCarrusel();
+      });
+
+      btnNext.addEventListener('click', () => {
+        indice = (indice + 1) % tarjetas.length;
+        actualizarCarrusel();
+      });
+
+      tarjetas.forEach((tarjeta, i) => {
+        tarjeta.addEventListener('click', () => {
+          if (i === indice) {
+            abrirDetalle(tarjeta);
+          } else {
+            indice = i;
+            actualizarCarrusel();
+          }
+        });
+      });
+
+      actualizarCarrusel();
+    });
+  </script>
+
+</body>
+</html>
