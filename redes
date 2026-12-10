@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redes y Cultura Digital - Lumina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --guinda: #6B2737;   /* Vino */
+      --crema: #F5F0E8;    /* Marfil */
+      --beige: #E8E0D0;    /* Marfil un poco más oscuro (para fondos de recuadros) */
+      --rosa: #C48893;     /* Rosa antiguo */
+      --oliva: #6B6B44;    /* Oliva */
+      --texto: #4a3236;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--crema); color: var(--texto); font-family: Georgia, serif; line-height: 1.6; }
+    h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; color: var(--guinda); text-transform: uppercase; margin: 0 0 12px; }
+
+    /* MENÚ */
+    .barra { background: var(--guinda); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px 6vw; flex-wrap: wrap; gap: 10px; }
+    .logo { font-family: 'Cinzel', Georgia, serif; font-size: 1.2rem; font-weight: 700; }
+    .logo small { font-family: Georgia, serif; font-size: 0.75rem; font-weight: normal; margin-left: 8px; }
+    .barra nav a { color: #fff; text-decoration: none; margin-left: 8px; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem; }
+    .barra nav a:hover { background: rgba(255,255,255,0.15); }
+    .barra nav a.activo { background: var(--rosa); color: var(--guinda); font-weight: bold; }
+
+    /* PORTADA */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 60px 6vw; }
+    .hero h1 { font-size: 2.4rem; }
+    .boton { display: inline-block; background: var(--guinda); color: #fff; padding: 10px 20px; border-radius: 4px; text-decoration: none; margin-top: 10px; }
+    .boton:hover { opacity: 0.85; }
+
+    /* RECUADRO DE IMAGEN */
+    .imagen { width: 100%; aspect-ratio: 4 / 3; border: 2px solid var(--rosa); border-radius: 6px; overflow: hidden;
+      background:
+        linear-gradient(to top right, transparent calc(50% - 1px), var(--rosa) 50%, transparent calc(50% + 1px)),
+        linear-gradient(to bottom right, transparent calc(50% - 1px), var(--rosa) 50%, transparent calc(50% + 1px)),
+        var(--beige); }
+    .imagen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* SECCIONES */
+    .seccion { padding: 30px 6vw 20px; }
+
+    /* CARRUSEL CIRCULAR */
+    .carrusel { display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 820px; margin: 0 auto; }
+    .escenario { position: relative; flex: 1; max-width: 700px; height: 520px; perspective: 1200px; overflow: hidden; }
+    .flecha { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--guinda); color: #fff; font-size: 1.1rem; cursor: pointer; z-index: 20; }
+    .flecha:hover { background: var(--oliva); }
+
+    .artista { position: absolute; top: 40px; left: 50%; width: 270px; cursor: pointer; transition: transform 0.55s ease, opacity 0.55s ease; will-change: transform; }
+
+    /* La tarjeta blanca que flota */
+    .flota { position: relative; background: #fff; padding: 14px 14px 18px; border-radius: 6px;
+      box-shadow: 0 18px 35px rgba(60,20,30,0.28); animation: flotar 4s ease-in-out infinite; }
+    .artista:nth-child(2) .flota { animation-delay: -1.3s; }
+    .artista:nth-child(3) .flota { animation-delay: -2.6s; }
+    .artista:nth-child(4) .flota { animation-delay: -3.2s; }
+    @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .flota .imagen { aspect-ratio: 4 / 5; }
+    .etiqueta { display: inline-block; background: var(--oliva); color: #fff; font-size: 0.75rem; padding: 2px 10px; border-radius: 4px; margin-top: 12px; }
+    .flota h3 { font-size: 1.05rem; margin: 6px 0 0; text-transform: none; font-family: Georgia, serif; color: var(--texto); font-weight: normal; }
+
+    /* Manita de "haz clic" (solo en la tarjeta del frente) */
+    .artista.central .flota::after { content: "👆"; position: absolute; right: 22px; bottom: 70px; font-size: 2rem; animation: toque 1.6s ease-in-out infinite; }
+    @keyframes toque { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-4px, -6px); } }
+
+    /* PANEL DE INFORMACIÓN */
+    .panel { position: relative; background: #fff; border: 2px solid var(--rosa); border-radius: 8px; padding: 24px; margin-top: 16px; }
+    .panel h3 { padding-right: 110px; }
+    .cerrar { position: absolute; top: 14px; right: 14px; background: var(--guinda); color: #fff; border: none; border-radius: 20px; padding: 6px 14px; font-family: Georgia, serif; font-size: 0.85rem; cursor: pointer; }
+    .cerrar:hover { background: var(--oliva); }
+    .panel h4 { font-family: 'Cinzel', Georgia, serif; color: var(--guinda); margin: 18px 0 4px; text-transform: uppercase; }
+    .panel .aviso { margin: 0; color: #8a7075; font-style: italic; }
+    .obras { display: flex; gap: 24px; flex-wrap: wrap; }
+    .obras figure { margin: 0; width: 200px; }
+    .obras figcaption { font-size: 0.9rem; margin-top: 8px; text-align: center; line-height: 1.4; overflow-wrap: break-word; }
+
+    footer { background: var(--guinda); color: #fff; padding: 40px 6vw 24px; font-size: 0.9rem; margin-top: 40px; }
+
+    /* FUENTES */
+    .fuentes { max-width: 1100px; margin: 0 auto; }
+    .fuentes h2 { color: #fff; font-size: 1.2rem; text-align: center; margin-bottom: 24px; }
+    .lista-fuentes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 36px; }
+    .fuentes h3 { color: #fff; font-size: 1rem; margin: 0 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--rosa); }
+    .fuentes p { margin: 8px 0; font-size: 0.85rem; line-height: 1.5; }
+    .fuentes a { color: var(--crema); text-decoration: underline; text-underline-offset: 2px; }
+    .fuentes a:hover { color: var(--rosa); }
+    .pie { text-align: center; margin: 32px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.25); }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 36px 6vw; }
+      .escenario { height: 470px; }
+      .artista { width: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MENÚ -->
+  <header class="barra">
+    <div class="logo">Lumina <small>Museo de las Artes</small></div>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="musica.html">Música</a>
+      <a href="espacio-del-arte.html">Arte</a>
+      <a href="moda.html">Moda</a>
+      <a href="cine.html">Cine</a>
+      <a href="redes.html" class="activo">Redes</a>
+      <a href="nosotros.html">Nosotros</a>
+    </nav>
+  </header>
+
+  <!-- PORTADA -->
+  <section class="hero">
+    <div>
+      <h1>Redes y Cultura Digital</h1>
+      <p>Internet, tendencias y creadores que transformaron la forma en que compartimos ideas, humor, estética y comunidad.</p>
+      <a href="#internet" class="boton">Explorar la sala</a>
+    </div>
+    <div class="imagen">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80" alt="Cultura digital y conexión en red" onerror="this.remove()">
+    </div>
+  </section>
+
+  <!-- ===================== INTERNET Y PLATAFORMAS ===================== -->
+  <section class="seccion" id="internet">
+    <h2>Internet y Evolución Digital</h2>
+    <div class="carrusel">
+      <button class="flecha prev" aria-label="Anterior">◀</button>
+      <div class="escenario">
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Web participativa y foros" onerror="this.remove()"></div>
+            <span class="etiqueta">Origen · Participación</span>
+            <h3>Web Participativa</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Web Participativa y Foros</h3>
+            <h4>¿Qué es?</h4>
+            <p>El paso de páginas estáticas de solo lectura hacia espacios donde cualquier usuario podía publicar, comentar, debatir y colaborar en tiempo real.</p>
+            <h4>¿Por qué importa?</h4>
+            <p>Sentó las bases de la cultura participativa en línea: blogs, wikis, foros temáticos y comunidades de nicho que rompieron el monopolio de los medios tradicionales.</p>
+            <h4>Hitos clave</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Redes globales interconectadas" onerror="this.remove()"></div><figcaption>Conexión global y descentralización de la publicación digital</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Arquitectura web abierta" onerror="this.remove()"></div><figcaption>Lenguajes abiertos, RSS, foros y primeras comunidades colaborativas</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80" alt="Redes sociales y algoritmos" onerror="this.remove()"></div>
+            <span class="etiqueta">Conexión · Algoritmo</span>
+            <h3>Redes Sociales</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Redes Sociales y Feeds Algorítmicos</h3>
+            <h4>¿Qué es?</h4>
+            <p>Plataformas construidas alrededor del perfil, la red de contactos y los sistemas de recomendación que ordenan lo que vemos según interacción, tiempo de retención y afinidad.</p>
+            <h4>¿Por qué importa?</h4>
+            <p>Transformó la visibilidad cultural: una idea o creación puede viajar de un rincón local a millones de pantallas en cuestión de horas.</p>
+            <h4>Hitos clave</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80" alt="Ecosistema de aplicaciones sociales" onerror="this.remove()"></div><figcaption>Del cronograma de amigos al feed personalizado por recomendación</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" alt="Dinámica de datos y alcance" onerror="this.remove()"></div><figcaption>Nuevas dinámicas de alcance orgánico, viralidad y atención</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" alt="Video corto y cultura móvil" onerror="this.remove()"></div>
+            <span class="etiqueta">Formato · Inmediatez</span>
+            <h3>Video Corto y Móvil</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Video Corto y Cultura Móvil</h3>
+            <h4>¿Qué es?</h4>
+            <p>El dominio del teléfono vertical, el audio como disparador narrativo y los clips breves de ritmo rápido pensados para consumirse sobre la marcha.</p>
+            <h4>¿Por qué importa?</h4>
+            <p>Aceleró los ciclos de descubrimiento musical, humor visual, tutoriales y micro-relatos, acercando la producción audiovisual a cualquiera con un smartphone.</p>
+            <h4>Hitos clave</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" alt="Pantalla móvil y formato vertical" onerror="this.remove()"></div><figcaption>Formato vertical, edición ágil y consumo instantáneo</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Audio y ritmo digital" onerror="this.remove()"></div><figcaption>El sonido y el ritmo de montaje como lenguaje común</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="Comunidades digitales y fandoms" onerror="this.remove()"></div>
+            <span class="etiqueta">Comunidad · Participación</span>
+            <h3>Comunidades y Fandoms</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Comunidades Digitales y Fandoms</h3>
+            <h4>¿Qué es?</h4>
+            <p>Grupos organizados en torno a intereses compartidos —arte, cine, música, videojuegos o humor— que producen cultura propia mediante memes, edits, análisis y proyectos colectivos.</p>
+            <h4>¿Por qué importa?</h4>
+            <p>El público deja de ser pasivo: interpreta, remezcla y sostiene conversaciones culturales que influyen directamente en lo que se crea y se conversa.</p>
+            <h4>Hitos clave</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="Encuentro de comunidades" onerror="this.remove()"></div><figcaption>Espacios de pertenencia, debate y creación colectiva</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="Colaboración creativa" onerror="this.remove()"></div><figcaption>Remix cultural, códigos compartidos y memoria digital</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <button class="flecha next" aria-label="Siguiente">▶</button>
+    </div>
+    <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para explorar cómo evolucionó internet y la participación en red.</p></div>
+  </section>
+
+  <!-- ===================== TENDENCIAS Y LENGUAJE DIGITAL ===================== -->
+  <section class="seccion" id="tendencias">
+    <h2>Tendencias y Lenguaje Digital</h2>
+    <div class="carrusel">
+      <button class="flecha prev" aria-label="Anterior">◀</button>
+      <div class="escenario">
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Memes y remix cultural" onerror="this.remove()"></div>
+            <span class="etiqueta">Humor · Remix</span>
+            <h3>Memes y Remix</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Memes y Remix Cultural</h3>
+            <h4>¿Qué es?</h4>
+            <p>Imágenes, plantillas, frases o clips que circulan y se adaptan con variaciones humorísticas o críticas sobre situaciones cotidianas y hechos culturales.</p>
+            <h4>¿Por qué marcan época?</h4>
+            <p>Funcionan como un dialecto visual rápido: condensan emociones complejas, ironía y referencias compartidas en segundos.</p>
+            <h4>Claves del fenómeno</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Transformación de referencias" onerror="this.remove()"></div><figcaption>Reinterpretación constante de escenas, gestos y formatos</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Creación visual rápida" onerror="this.remove()"></div><figcaption>Humor colaborativo que nace y muta en comunidad</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Tendencias sonoras y retos" onerror="this.remove()"></div>
+            <span class="etiqueta">Audio · Viralidad</span>
+            <h3>Trends y Audio</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Trends y Cultura del Audio</h3>
+            <h4>¿Qué es?</h4>
+            <p>Dinámicas repetibles en las que miles de personas usan un mismo fragmento de audio, estructura narrativa o encuadre para aportar su propia versión.</p>
+            <h4>¿Por qué marcan época?</h4>
+            <p>Convierten una canción, diálogo o efecto sonoro en hilo conductor global y permiten que canciones clásicas o independientes vuelvan a sonar masivamente.</p>
+            <h4>Claves del fenómeno</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Ritmo y tendencia" onerror="this.remove()"></div><figcaption>Un mismo audio contado desde decenas de miradas distintas</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="Descubrimiento musical" onerror="this.remove()"></div><figcaption>Puente directo entre descubrimientos sonoros y cultura visual</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80" alt="Micro-estéticas y nostalgia" onerror="this.remove()"></div>
+            <span class="etiqueta">Estética · Memoria</span>
+            <h3>Micro-Estéticas</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Micro-Estéticas y Nostalgia Digital</h3>
+            <h4>¿Qué es?</h4>
+            <p>Lenguajes visuales reconocibles —a veces inspirados en los 90, los 2000, lo retro-futurista o lo minimalista— que mezclan paleta de color, tipografía, vestuario y atmósfera.</p>
+            <h4>¿Por qué marcan época?</h4>
+            <p>Demuestran cómo internet rescata y recombina épocas pasadas a gran velocidad, creando identidades visuales compartidas en cuestión de semanas.</p>
+            <h4>Claves del fenómeno</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80" alt="Paleta y estilo visual" onerror="this.remove()"></div><figcaption>Identidad visual que conecta moda, diseño y actitud</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80" alt="Referentes visuales" onerror="this.remove()"></div><figcaption>Nostalgia selectiva y mezcla de referencias históricas</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=800&q=80" alt="Divulgación y narrativa breve" onerror="this.remove()"></div>
+            <span class="etiqueta">Relato · Aprendizaje</span>
+            <h3>Narrativa Breve</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Narrativa Breve y Divulgación</h3>
+            <h4>¿Qué es?</h4>
+            <p>Historias concisas, hilos explicativos, ensayos visuales y cápsulas educativas que traducen temas complejos en formatos claros y cercanos.</p>
+            <h4>¿Por qué marcan época?</h4>
+            <p>Acercaron ciencia, arte, historia, cine y tecnología a públicos amplios mediante un tono directo, visual y conversacional.</p>
+            <h4>Claves del fenómeno</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=800&q=80" alt="Lectura y síntesis" onerror="this.remove()"></div><figcaption>Explicaciones claras sin perder profundidad ni contexto</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80" alt="Contar historias" onerror="this.remove()"></div><figcaption>El arte de enganchar en los primeros segundos</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <button class="flecha next" aria-label="Siguiente">▶</button>
+    </div>
+    <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para ver cómo nacen y circulan las tendencias digitales.</p></div>
+  </section>
+
+  <!-- ===================== CREADORES DE CONTENIDO ===================== -->
+  <section class="seccion" id="creadores">
+    <h2>Creadores y Economías Creativas</h2>
+    <div class="carrusel">
+      <button class="flecha prev" aria-label="Anterior">◀</button>
+      <div class="escenario">
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80" alt="Videoensayo y crítica cultural" onerror="this.remove()"></div>
+            <span class="etiqueta">Crítica · Videoensayo</span>
+            <h3>Videoensayistas</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Videoensayistas y Crítica Cultural</h3>
+            <h4>¿Qué hacen?</h4>
+            <p>Analizan películas, series, videojuegos, música o fenómenos sociales combinando montaje, archivo visual, guion y voz en off.</p>
+            <h4>Su aporte cultural</h4>
+            <p>Enseñan a mirar las obras con mayor detalle, abriendo conversaciones críticas accesibles y rigurosas fuera de las aulas tradicionales.</p>
+            <h4>Formatos habituales</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80" alt="Edición y análisis" onerror="this.remove()"></div><figcaption>Montaje argumental que conecta imagen, sonido y contexto</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80" alt="Lectura audiovisual" onerror="this.remove()"></div><figcaption>Desglose de puesta en escena, narrativa y simbolismo</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" alt="Creadores visuales y fotografía" onerror="this.remove()"></div>
+            <span class="etiqueta">Imagen · Estilo</span>
+            <h3>Creadores Visuales</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Creadores Visuales, Fotografía y Diseño</h3>
+            <h4>¿Qué hacen?</h4>
+            <p>Experimentan con color, iluminación, fotografía, animación, diseño gráfico y dirección de arte para construir universos visuales propios.</p>
+            <h4>Su aporte cultural</h4>
+            <p>Demostraron que una propuesta visual honesta y constante puede destacar incluso con recursos sencillos o independientes.</p>
+            <h4>Formatos habituales</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" alt="Cámara y encuadre" onerror="this.remove()"></div><figcaption>Búsqueda de encuadre, luz y color con sello personal</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Proceso creativo" onerror="this.remove()"></div><figcaption>Bocetos, experimentos y series visuales en evolución</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80" alt="Streaming en vivo y conversación" onerror="this.remove()"></div>
+            <span class="etiqueta">En Vivo · Diálogo</span>
+            <h3>Streaming y Charlas</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Transmisiones en Vivo y Conversación</h3>
+            <h4>¿Qué hacen?</h4>
+            <p>Construyen espacios en directo donde la charla, el juego, el comentario en tiempo real y el chat de la audiencia forman parte del mismo espectáculo.</p>
+            <h4>Su aporte cultural</h4>
+            <p>Recuperaron la espontaneidad del encuentro en vivo y convirtieron la conversación cotidiana en un formato de entretenimiento y comunidad.</p>
+            <h4>Formatos habituales</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80" alt="Micrófono y transmisión" onerror="this.remove()"></div><figcaption>Interacción directa entre anfitrión y comunidad en vivo</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Conversación en equipo" onerror="this.remove()"></div><figcaption>Tertulias, entrevistas y proyectos colaborativos</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="artista">
+          <div class="flota">
+            <div class="imagen"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" alt="Proyectos independientes y autogestión" onerror="this.remove()"></div>
+            <span class="etiqueta">Autogestión · Futuro</span>
+            <h3>Proyectos Independientes</h3>
+          </div>
+          <div class="detalle" hidden>
+            <h3>Proyectos Independientes y Autogestión</h3>
+            <h4>¿Qué hacen?</h4>
+            <p>Impulsan revistas digitales, boletines, podcasts, marcas creativas o piezas artísticas sostenidas por su propia comunidad y múltiples canales.</p>
+            <h4>Su aporte cultural</h4>
+            <p>Muestran cómo los creadores buscan mayor independencia editorial y relación directa con su público más allá de depender de un solo algoritmo.</p>
+            <h4>Formatos habituales</h4>
+            <div class="obras">
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" alt="Trabajo independiente" onerror="this.remove()"></div><figcaption>Sostenibilidad creativa y propiedad de la propia audiencia</figcaption></figure>
+              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Ecosistema multicanal" onerror="this.remove()"></div><figcaption>Conexión entre redes, web propia y proyectos culturales</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <button class="flecha next" aria-label="Siguiente">▶</button>
+    </div>
+    <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para conocer los roles de los creadores digitales.</p></div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="fuentes">
+      <h2>Fuentes y Referencias</h2>
+      <div class="lista-fuentes">
+        <div>
+          <h3>Internet y Cultura Participativa</h3>
+          <p><a href="https://www.w3.org/" target="_blank" rel="noopener">World Wide Web Consortium (W3C) — Estándares y evolución web</a></p>
+          <p><a href="https://pewresearch.org/internet/" target="_blank" rel="noopener">Pew Research Center — Internet &amp; Technology</a></p>
+        </div>
+        <div>
+          <h3>Tendencias y Lenguaje Digital</h3>
+          <p><a href="https://knowyourmeme.com/" target="_blank" rel="noopener">Know Your Meme — Archivo de cultura y memes de internet</a></p>
+          <p><a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report" target="_blank" rel="noopener">Reuters Institute — Digital News Report</a></p>
+        </div>
+        <div>
+          <h3>Creadores y Comunidades</h3>
+          <p><a href="https://www.unesco.org/en/digital-policy/creativity" target="_blank" rel="noopener">UNESCO — Cultura y creatividad en el entorno digital</a></p>
+          <p><a href="https://creators.youtube/" target="_blank" rel="noopener">YouTube Creators — Recursos sobre formato y comunidad</a></p>
+        </div>
+      </div>
+    </div>
+    <p class="pie">Lumina · Museo de las Artes — Redes y Cultura Digital (Héctor Castillo) · Proyecto Colaborativo UTP</p>
+  </footer>
+
+  <!-- JAVASCRIPT DEL CARRUSEL Y PANEL INTERACTIVO -->
+  <script>
+    document.querySelectorAll('.seccion').forEach(seccion => {
+      const tarjetas = Array.from(seccion.querySelectorAll('.artista'));
+      const btnPrev = seccion.querySelector('.prev');
+      const btnNext = seccion.querySelector('.next');
+      const panel = seccion.querySelector('.panel');
+      let indice = 0;
+
+      function actualizarCarrusel() {
+        const total = tarjetas.length;
+        tarjetas.forEach((tarjeta, i) => {
+          let offset = (i - indice + total) % total;
+          if (offset > total / 2) offset -= total;
+
+          tarjeta.classList.remove('central');
+          if (offset === 0) {
+            tarjeta.classList.add('central');
+            tarjeta.style.transform = 'translateX(-50%) scale(1)';
+            tarjeta.style.zIndex = 10;
+            tarjeta.style.opacity = '1';
+          } else if (offset === -1) {
+            tarjeta.style.transform = 'translateX(-115%) scale(0.82) rotateY(18deg)';
+            tarjeta.style.zIndex = 5;
+            tarjeta.style.opacity = '0.72';
+          } else if (offset === 1) {
+            tarjeta.style.transform = 'translateX(15%) scale(0.82) rotateY(-18deg)';
+            tarjeta.style.zIndex = 5;
+            tarjeta.style.opacity = '0.72';
+          } else {
+            tarjeta.style.transform = 'translateX(-50%) scale(0.65)';
+            tarjeta.style.zIndex = 1;
+            tarjeta.style.opacity = '0';
+          }
+        });
+      }
+
+      function abrirDetalle(tarjeta) {
+        const detalle = tarjeta.querySelector('.detalle');
+        if (!detalle) return;
+        panel.innerHTML = '<button class="cerrar" type="button">Cerrar ✕</button>' + detalle.innerHTML;
+        panel.querySelector('.cerrar').addEventListener('click', () => {
+          panel.innerHTML = '<p class="aviso">Haz clic en la tarjeta del frente para ver más información.</p>';
+        });
+      }
+
+      btnPrev.addEventListener('click', () => {
+        indice = (indice - 1 + tarjetas.length) % tarjetas.length;
+        actualizarCarrusel();
+      });
+
+      btnNext.addEventListener('click', () => {
+        indice = (indice + 1) % tarjetas.length;
+        actualizarCarrusel();
+      });
+
+      tarjetas.forEach((tarjeta, i) => {
+        tarjeta.addEventListener('click', () => {
+          if (i === indice) {
+            abrirDetalle(tarjeta);
+          } else {
+            indice = i;
+            actualizarCarrusel();
+          }
+        });
+      });
+
+      actualizarCarrusel();
+    });
+  </script>
+
+</body>
+</html>
