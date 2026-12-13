@@ -20,10 +20,11 @@
     h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; color: var(--guinda); text-transform: uppercase; margin: 0 0 12px; }
 
     /* MENÚ */
-    .barra { background: var(--guinda); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px 6vw; flex-wrap: wrap; gap: 10px; }
+    .barra { background: var(--guinda); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px 6vw; flex-wrap: wrap; gap: 12px; }
     .logo { font-family: 'Cinzel', Georgia, serif; font-size: 1.2rem; font-weight: 700; }
     .logo small { font-family: Georgia, serif; font-size: 0.75rem; font-weight: normal; margin-left: 8px; }
-    .barra nav a { color: #fff; text-decoration: none; margin-left: 8px; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem; }
+    .barra nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .barra nav a { color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 20px; font-size: 0.9rem; transition: background 0.25s ease; }
     .barra nav a:hover { background: rgba(255,255,255,0.15); }
     .barra nav a.activo { background: var(--rosa); color: var(--guinda); font-weight: bold; }
 
@@ -33,7 +34,7 @@
     .boton { display: inline-block; background: var(--guinda); color: #fff; padding: 10px 20px; border-radius: 4px; text-decoration: none; margin-top: 10px; }
     .boton:hover { opacity: 0.85; }
 
-    /* RECUADRO DE IMAGEN (con la X; se reemplaza por <img>) */
+    /* RECUADRO DE IMAGEN */
     .imagen { width: 100%; aspect-ratio: 4 / 3; border: 2px solid var(--rosa); border-radius: 6px; overflow: hidden;
       background:
         linear-gradient(to top right, transparent calc(50% - 1px), var(--rosa) 50%, transparent calc(50% + 1px)),
@@ -44,7 +45,7 @@
     /* SECCIONES */
     .seccion { padding: 30px 6vw 20px; }
 
-    /* CARRUSEL CIRCULAR (flechas pegadas al carrusel) */
+    /* CARRUSEL CIRCULAR */
     .carrusel { display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 820px; margin: 0 auto; }
     .escenario { position: relative; flex: 1; max-width: 700px; height: 520px; perspective: 1200px; overflow: hidden; }
     .flecha { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--guinda); color: #fff; font-size: 1.1rem; cursor: pointer; z-index: 20; }
@@ -81,7 +82,7 @@
 
     footer { background: var(--guinda); color: #fff; padding: 40px 6vw 24px; font-size: 0.9rem; margin-top: 40px; }
 
-    /* FUENTES (dentro del footer, en columnas) */
+    /* FUENTES */
     .fuentes { max-width: 1100px; margin: 0 auto; }
     .fuentes h2 { color: #fff; font-size: 1.2rem; text-align: center; margin-bottom: 24px; }
     .lista-fuentes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 36px; }
@@ -92,6 +93,8 @@
     .pie { text-align: center; margin: 32px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.25); }
 
     @media (max-width: 768px) {
+      .barra { justify-content: center; text-align: center; }
+      .barra nav { justify-content: center; }
       .hero { grid-template-columns: 1fr; padding: 36px 6vw; }
       .escenario { height: 470px; }
       .artista { width: 220px; }
@@ -100,16 +103,16 @@
 </head>
 <body>
 
-  <!-- MENÚ (igual en todas las páginas del museo) -->
+  <!-- MENÚ ENLAZADO CON LOS ARCHIVOS DEL REPOSITORIO -->
   <header class="barra">
     <div class="logo">Lumina <small>Museo de las Artes</small></div>
     <nav>
       <a href="index.html">Inicio</a>
-      <a href="musica.html">Música</a>
-      <a href="espacio-del-arte.html">Arte</a>
-      <a href="moda.html">Moda</a>
+      <a href="Musica.html">Música</a>
+      <a href="Espacio%20del%20arte.html">Arte</a>
+      <a href="Espacio%20de%20moda.html">Moda</a>
       <a href="cine.html" class="activo">Cine</a>
-      <a href="redes.html">Redes</a>
+      <a href="redes">Redes</a>
       <a href="nosotros.html">Nosotros</a>
     </nav>
   </header>
