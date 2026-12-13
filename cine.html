@@ -20,10 +20,11 @@
     h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; color: var(--guinda); text-transform: uppercase; margin: 0 0 12px; }
 
     /* MENÚ */
-    .barra { background: var(--guinda); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px 6vw; flex-wrap: wrap; gap: 10px; }
+    .barra { background: var(--guinda); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px 6vw; flex-wrap: wrap; gap: 12px; }
     .logo { font-family: 'Cinzel', Georgia, serif; font-size: 1.2rem; font-weight: 700; }
     .logo small { font-family: Georgia, serif; font-size: 0.75rem; font-weight: normal; margin-left: 8px; }
-    .barra nav a { color: #fff; text-decoration: none; margin-left: 8px; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem; }
+    .barra nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .barra nav a { color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 20px; font-size: 0.9rem; transition: background 0.25s ease; }
     .barra nav a:hover { background: rgba(255,255,255,0.15); }
     .barra nav a.activo { background: var(--rosa); color: var(--guinda); font-weight: bold; }
 
@@ -33,7 +34,7 @@
     .boton { display: inline-block; background: var(--guinda); color: #fff; padding: 10px 20px; border-radius: 4px; text-decoration: none; margin-top: 10px; }
     .boton:hover { opacity: 0.85; }
 
-    /* RECUADRO DE IMAGEN (con la X; se reemplaza por <img>) */
+    /* RECUADRO DE IMAGEN */
     .imagen { width: 100%; aspect-ratio: 4 / 3; border: 2px solid var(--rosa); border-radius: 6px; overflow: hidden;
       background:
         linear-gradient(to top right, transparent calc(50% - 1px), var(--rosa) 50%, transparent calc(50% + 1px)),
@@ -44,7 +45,7 @@
     /* SECCIONES */
     .seccion { padding: 30px 6vw 20px; }
 
-    /* CARRUSEL CIRCULAR (flechas pegadas al carrusel) */
+    /* CARRUSEL CIRCULAR */
     .carrusel { display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 820px; margin: 0 auto; }
     .escenario { position: relative; flex: 1; max-width: 700px; height: 520px; perspective: 1200px; overflow: hidden; }
     .flecha { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--guinda); color: #fff; font-size: 1.1rem; cursor: pointer; z-index: 20; }
@@ -81,7 +82,7 @@
 
     footer { background: var(--guinda); color: #fff; padding: 40px 6vw 24px; font-size: 0.9rem; margin-top: 40px; }
 
-    /* FUENTES (dentro del footer, en columnas) */
+    /* FUENTES */
     .fuentes { max-width: 1100px; margin: 0 auto; }
     .fuentes h2 { color: #fff; font-size: 1.2rem; text-align: center; margin-bottom: 24px; }
     .lista-fuentes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 36px; }
@@ -92,6 +93,8 @@
     .pie { text-align: center; margin: 32px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.25); }
 
     @media (max-width: 768px) {
+      .barra { justify-content: center; text-align: center; }
+      .barra nav { justify-content: center; }
       .hero { grid-template-columns: 1fr; padding: 36px 6vw; }
       .escenario { height: 470px; }
       .artista { width: 220px; }
@@ -100,16 +103,16 @@
 </head>
 <body>
 
-  <!-- MENÚ (igual en todas las páginas del museo) -->
+  <!-- MENÚ ENLAZADO CON LOS ARCHIVOS DEL REPOSITORIO -->
   <header class="barra">
     <div class="logo">Lumina <small>Museo de las Artes</small></div>
     <nav>
       <a href="index.html">Inicio</a>
-      <a href="musica.html">Música</a>
-      <a href="espacio-del-arte.html">Arte</a>
-      <a href="moda.html">Moda</a>
+      <a href="Musica.html">Música</a>
+      <a href="Espacio%20del%20arte.html">Arte</a>
+      <a href="Espacio%20de%20moda.html">Moda</a>
       <a href="cine.html" class="activo">Cine</a>
-      <a href="redes.html">Redes</a>
+      <a href="redes">Redes</a>
       <a href="nosotros.html">Nosotros</a>
     </nav>
   </header>
@@ -122,7 +125,7 @@
       <a href="#clasicos" class="boton">Entrar a la sala</a>
     </div>
     <div class="imagen">
-      <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=80" alt="Sala de cine clásica con butacas rojas" onerror="this.remove()">
+      <img src="https://st4.depositphotos.com/1942393/19619/i/450/depositphotos_196198694-stock-photo-movie-camera-reel-film-smoke.jpg" alt="Cámara de cine, carrete de película y humo" onerror="this.remove()">
     </div>
   </section>
 
@@ -135,7 +138,7 @@
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80" alt="Christopher Nolan" onerror="this.remove()"></div>
+            <div class="imagen"><img src="https://media.es.wired.com/photos/6491da49e1c13787dd8e34a7/1:1/w_1591,h_1591,c_limit/Nolan%2014.jpg" alt="Christopher Nolan" onerror="this.remove()"></div>
             <span class="etiqueta">Reino Unido</span>
             <h3>Christopher Nolan</h3>
           </div>
@@ -147,17 +150,17 @@
             <p>Ha redefinido el cine comercial contemporáneo combinando espectáculos visuales de gran escala con conceptos filosóficos sobre el tiempo, la memoria y la identidad.</p>
             <h4>Obras destacadas</h4>
             <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80" alt="Inception (2010)" onerror="this.remove()"></div><figcaption>Inception (2010), thriller de ciencia ficción sobre arquitectura de los sueños</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80" alt="Interstellar (2014)" onerror="this.remove()"></div><figcaption>Interstellar (2014), odisea espacial sobre relatividad y supervivencia humana</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" alt="The Dark Knight (2008)" onerror="this.remove()"></div><figcaption>The Dark Knight (2008), referente moderno del cine de superhéroes</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80" alt="Oppenheimer (2023)" onerror="this.remove()"></div><figcaption>Oppenheimer (2023), ganadora de 7 premios Óscar incluyendo Mejor Película</figcaption></figure>
+              <figure><div class="imagen"><img src="https://thumb.wikimedia.org/wikipedia/en/thumb/1/18/Inception_OST.jpg/250px-Inception_OST.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" alt="Inception (2010)" onerror="this.remove()"></div><figcaption>Inception (2010), thriller de ciencia ficción sobre arquitectura de los sueños</figcaption></figure>
+              <figure><div class="imagen"><img src="https://i.blogs.es/5d6fe2/interestelar-hoyo-negro/450_1000.jpg" alt="Interstellar (2014)" onerror="this.remove()"></div><figcaption>Interstellar (2014), odisea espacial sobre relatividad y supervivencia humana</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYtbWG2nFqlaR5hZ1343RMmRSmBO-qGTWJC1pZBN5xeSKmyjzvtZcDWs4&s=10" alt="The Dark Knight (2008)" onerror="this.remove()"></div><figcaption>The Dark Knight (2008), referente moderno del cine de superhéroes</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsmprocMmuENjoFo_7NxXGxvTJSAGXXxHuYnszXQEdXA&s=10" alt="Oppenheimer (2023)" onerror="this.remove()"></div><figcaption>Oppenheimer (2023), ganadora de 7 premios Óscar incluyendo Mejor Película</figcaption></figure>
             </div>
           </div>
         </article>
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=80" alt="Quentin Tarantino" onerror="this.remove()"></div>
+            <div class="imagen"><img src="https://images.mubicdn.net/images/cast_member/1264/cache-85925-1528261523/image-w856.jpg" alt="Quentin Tarantino" onerror="this.remove()"></div>
             <span class="etiqueta">Estados Unidos</span>
             <h3>Quentin Tarantino</h3>
           </div>
@@ -169,17 +172,17 @@
             <p>Sus películas destacan por diálogos afilados, estructuras fragmentadas, bandas sonoras icónicas y homenajes constantes al cine serie B, el spaghetti western y las artes marciales.</p>
             <h4>Obras destacadas</h4>
             <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80" alt="Pulp Fiction (1994)" onerror="this.remove()"></div><figcaption>Pulp Fiction (1994), ganadora de la Palma de Oro en Cannes</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Kill Bill: Vol. 1 (2003)" onerror="this.remove()"></div><figcaption>Kill Bill: Vol. 1 (2003), homenaje estilizado al cine de acción asiático</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?auto=format&fit=crop&w=800&q=80" alt="Inglourious Basterds (2009)" onerror="this.remove()"></div><figcaption>Inglourious Basterds (2009), ucronía bélica cargada de tensión dramática</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1461151304267-38535e780c79?auto=format&fit=crop&w=800&q=80" alt="Django Unchained (2012)" onerror="this.remove()"></div><figcaption>Django Unchained (2012), western moderno ganador de dos premios Óscar</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTddMW8ENzoVBY9Jcu9zbURIQZuHar8t3F4PgnIr1EzUxJARkBGNK6u-ZA&s=10" alt="Pulp Fiction (1994)" onerror="this.remove()"></div><figcaption>Pulp Fiction (1994), ganadora de la Palma de Oro en Cannes</figcaption></figure>
+              <figure><div class="imagen"><img src="https://m.media-amazon.com/images/I/719WJedRkeL._AC_UF1000,1000_QL80_.jpg" alt="Kill Bill: Vol. 1 (2003)" onerror="this.remove()"></div><figcaption>Kill Bill: Vol. 1 (2003), homenaje estilizado al cine de acción asiático</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD_DcL7iVyRLhWat-HccdKlwGb84VrBc1rrznP-jMC1RqMoCgJnhcw40U&s=10" alt="Inglourious Basterds (2009)" onerror="this.remove()"></div><figcaption>Inglourious Basterds (2009), ucronía bélica cargada de tensión dramática</figcaption></figure>
+              <figure><div class="imagen"><img src="https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/2cddf6a2-495f-4361-aec5-e33738340638/d52f856a-1a89-47fe-bfcd-14c707d4075a.jpeg?host=wbd-images.prod-vod.h264.io&partner=beamcom" alt="Django Unchained (2012)" onerror="this.remove()"></div><figcaption>Django Unchained (2012), western moderno ganador de dos premios Óscar</figcaption></figure>
             </div>
           </div>
         </article>
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80" alt="Hayao Miyazaki" onerror="this.remove()"></div>
+            <div class="imagen"><img src="https://images.mubicdn.net/images/cast_member/1419/cache-10-1535963981/image-w856.jpg" alt="Hayao Miyazaki" onerror="this.remove()"></div>
             <span class="etiqueta">Japón</span>
             <h3>Hayao Miyazaki</h3>
           </div>
@@ -191,17 +194,17 @@
             <p>Crea mundos dibujados a mano con gran sensibilidad artística, abordando temas como el ecologismo, el pacifismo, el vuelo y el paso de la infancia a la madurez.</p>
             <h4>Obras destacadas</h4>
             <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=80" alt="El viaje de Chihiro (2001)" onerror="this.remove()"></div><figcaption>El viaje de Chihiro (2001), primera película de anime en ganar el Óscar</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="Mi vecino Totoro (1988)" onerror="this.remove()"></div><figcaption>Mi vecino Totoro (1988), ícono cultural de la animación japonesa</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="La princesa Mononoke (1997)" onerror="this.remove()"></div><figcaption>La princesa Mononoke (1997), fábula épica sobre naturaleza e industria</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="El increíble castillo vagabundo (2004)" onerror="this.remove()"></div><figcaption>El increíble castillo vagabundo (2004), fantasía steampunk antibélica</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGiuDqh96oKFPLxN_M6bHGVK6Mh3ndcBuMcJ2Xx78ymsWSgyOSWvNnDE0h&s=10" alt="El viaje de Chihiro (2001)" onerror="this.remove()"></div><figcaption>El viaje de Chihiro (2001), primera película de anime en ganar el Óscar</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQitvEpzRWZ8IBdBOUkrxRQWyvrWoeMKGYvcEFH6IyUeGEFMgB7AQT3UrB4&s=10" alt="Mi vecino Totoro (1988)" onerror="this.remove()"></div><figcaption>Mi vecino Totoro (1988), ícono cultural de la animación japonesa</figcaption></figure>
+              <figure><div class="imagen"><img src="https://cintilatio.com/wp-content/uploads/2022/07/La-princesa-Mononoke-Destacada.jpg" alt="La princesa Mononoke (1997)" onerror="this.remove()"></div><figcaption>La princesa Mononoke (1997), fábula épica sobre naturaleza e industria</figcaption></figure>
+              <figure><div class="imagen"><img src="https://es.hollywoodreporter.com/wp-content/uploads/2026/03/Critica-El-increible-castillo-vagabundo-Hauru-no-ugoku-shiro.jpg" alt="El increíble castillo vagabundo (2004)" onerror="this.remove()"></div><figcaption>El increíble castillo vagabundo (2004), fantasía steampunk antibélica</figcaption></figure>
             </div>
           </div>
         </article>
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=80" alt="Guillermo del Toro" onerror="this.remove()"></div>
+            <div class="imagen"><img src="https://imagenes.elpais.com/resizer/v2/I346CJHRYUK6HF4SCZGMAQPLMQ.jpg?auth=ea941b4a55ea4f6d4ac67f4d531d16e5ca09e96e62870081b8373d0335d82a16&width=414" alt="Guillermo del Toro" onerror="this.remove()"></div>
             <span class="etiqueta">México</span>
             <h3>Guillermo del Toro</h3>
           </div>
@@ -213,10 +216,10 @@
             <p>Construye cuentos de hadas oscuros con diseño de criaturas artesanales, explorando la humanidad detrás de los monstruos y la memoria histórica.</p>
             <h4>Obras destacadas</h4>
             <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="El laberinto del fauno (2006)" onerror="this.remove()"></div><figcaption>El laberinto del fauno (2006), obra maestra del realismo mágico oscuro</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80" alt="La forma del agua (2017)" onerror="this.remove()"></div><figcaption>La forma del agua (2017), ganadora del Óscar a Mejor Película y Dirección</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Pinocho de Guillermo del Toro (2022)" onerror="this.remove()"></div><figcaption>Pinocho (2022), largometraje stop-motion premiado con el Óscar</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="Cronos (1993)" onerror="this.remove()"></div><figcaption>Cronos (1993), ópera prima que reinventó el mito vampírico en México</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTspGlVfSkVa7YUyWZGKEm9jY8bJIS1q-I-FsW7wortUdL1JyW5w_2zddE&s=10" alt="El laberinto del fauno (2006)" onerror="this.remove()"></div><figcaption>El laberinto del fauno (2006), obra maestra del realismo mágico oscuro</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5DOzFQSvaQ3xyNJWzQd3Tglck_rtqPVYxnnQL4BpBd1sM4qvJXyXiEk2T&s=10" alt="La forma del agua (2017)" onerror="this.remove()"></div><figcaption>La forma del agua (2017), ganadora del Óscar a Mejor Película y Dirección</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6KXTxhWRbWZz2aoOL6_OQyhbJYNep4m5cdWNG1CICvQ&s=10" alt="Pinocho de Guillermo del Toro (2022)" onerror="this.remove()"></div><figcaption>Pinocho (2022), largometraje stop-motion premiado con el Óscar</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSClVHVaP20qig_WvWriVjrh8o8BOa2chGCJ6uleH4Nw5XiFONMYZgePyyg&s=10" alt="Cronos (1993)" onerror="this.remove()"></div><figcaption>Cronos (1993), ópera prima que reinventó el mito vampírico en México</figcaption></figure>
             </div>
           </div>
         </article>
@@ -236,7 +239,7 @@
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=800&q=80" alt="El Padrino" onerror="this.remove()"></div>
+            <div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-xJHkwR7HfcCP-NufRdIOiJEa0P10VZ2ss4foaCcQ7Q&s=10" alt="El Padrino" onerror="this.remove()"></div>
             <span class="etiqueta">1972 · Drama</span>
             <h3>El Padrino</h3>
           </div>
@@ -248,8 +251,8 @@
             <p>Su fotografía en claroscuros de Gordon Willis, la música de Nino Rota y las actuaciones de Marlon Brando y Al Pacino la convirtieron en pilar de la historia del cine.</p>
             <h4>Escenas y piezas clave</h4>
             <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=800&q=80" alt="Estética clásica de El Padrino" onerror="this.remove()"></div><figcaption>Cartel oficial con la tipografía de marioneta creada por S. Neil Fujita</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80" alt="El Padrino Parte II (1974)" onerror="this.remove()"></div><figcaption>El Padrino Parte II (1974), considerada una de las mejores secuelas jamás hechas</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl7IAdbhZXpvepM81_F2ZfHQRxSAKZMs1UL5SmZmPVkHw-DzG1t1EYs3CT&s=10" alt="Estética clásica de El Padrino" onerror="this.remove()"></div><figcaption>Cartel oficial con la tipografía de marioneta creada por S. Neil Fujita</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSKmV3IrPPNg9dHTUDz8IOEh5vjS6_jQ-2hdbJKfu9o9wHgJ9uGQf6nFM&s=10" alt="El Padrino Parte II (1974)" onerror="this.remove()"></div><figcaption>El Padrino Parte II (1974), considerada una de las mejores secuelas jamás hechas</figcaption></figure>
             </div>
           </div>
         </article>
@@ -268,15 +271,15 @@
             <p>Popularizó el efecto visual "bullet time" (tiempo bala), influyó en la moda urbana y redefinió el cine de acción y ciencia ficción del siglo XXI.</p>
             <h4>Piezas clave</h4>
             <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" alt="Estética digital de The Matrix" onerror="this.remove()"></div><figcaption>Estética verde digital y gabardinas negras que definieron toda una generación</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="The Matrix Reloaded (2003)" onerror="this.remove()"></div><figcaption>Expansión de la trilogía en 2003 con secuencias de acción a gran escala</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1Q1XCZ9ADEwb7ficzM9O-eExYPSGlh__ZfntKrKXZSA&s=10" alt="Estética digital de The Matrix" onerror="this.remove()"></div><figcaption>Estética verde digital y gabardinas negras que definieron toda una generación</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0Vn1tGFLv8O9NKzNrnIvqj1kYGj9DmgrV0Vy1MSTNzTPR0Z0g7Yk-2AY&s=10" alt="The Matrix Reloaded (2003)" onerror="this.remove()"></div><figcaption>Expansión de la trilogía en 2003 con secuencias de acción a gran escala</figcaption></figure>
             </div>
           </div>
         </article>
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=800&q=80" alt="Parásitos" onerror="this.remove()"></div>
+            <div class="imagen"><img src="https://i.ytimg.com/vi/-PtU49Aol00/maxresdefault.jpg" alt="Parásitos" onerror="this.remove()"></div>
             <span class="etiqueta">2019 · Thriller Social</span>
             <h3>Parásitos</h3>
           </div>
@@ -288,15 +291,15 @@
             <p>Hizo historia al convertirse en la primera película de habla no inglesa en ganar el premio Óscar a Mejor Película, además de la Palma de Oro en Cannes.</p>
             <h4>Piezas clave</h4>
             <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=800&q=80" alt="Póster internacional de Parásitos" onerror="this.remove()"></div><figcaption>Cartel oficial con las icónicas franjas sobre los ojos de los protagonistas</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80" alt="Memories of Murder (2003)" onerror="this.remove()"></div><figcaption>Memories of Murder (2003), obra previa fundamental de Bong Joon-ho</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQI3h0VngvI46jHg4Vjk4Y_VwsGjFaPK_FTTDQ8Qv3o_kshfjRgTYIJUL0&s=10" alt="Póster internacional de Parásitos" onerror="this.remove()"></div><figcaption>Cartel oficial con las icónicas franjas sobre los ojos de los protagonistas</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMnmW2oJEv2eKblOBsWTWu88aigNcYW0_7UT6LR12Ytw&s=10" alt="Memories of Murder (2003)" onerror="this.remove()"></div><figcaption>Memories of Murder (2003), obra previa fundamental de Bong Joon-ho</figcaption></figure>
             </div>
           </div>
         </article>
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80" alt="Volver al Futuro" onerror="this.remove()"></div>
+            <div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSegcDBFIdbmq_xulz51sUHXt8zCBk6QEzfoSufHctgr6WXyve3_FkkVec&s=10" alt="Volver al Futuro" onerror="this.remove()"></div>
             <span class="etiqueta">1985 · Aventura</span>
             <h3>Volver al Futuro</h3>
           </div>
@@ -308,8 +311,8 @@
             <p>Con su DeLorean convertido en máquina del tiempo y su guion milimétrico, se volvió el estándar de la comedia de aventuras familiares de los años 80.</p>
             <h4>Piezas clave</h4>
             <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80" alt="Póster ilustrado por Drew Struzan" onerror="this.remove()"></div><figcaption>Icónico cartel ilustrado por Drew Struzan en 1985</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80" alt="Volver al Futuro II (1989)" onerror="this.remove()"></div><figcaption>Volver al Futuro Parte II (1989), célebre por su visión futurista de 2015</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRks0b7ZYV-UIk4ljyvPT9p45Iid3whwGVuhQRS0r83UnNIHcXKVvCw2inK&s=10" alt="Póster ilustrado por Drew Struzan" onerror="this.remove()"></div><figcaption>Icónico cartel ilustrado por Drew Struzan en 1985</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0XvM0x-FSyk88FRnkGE0WPlI3yDDfetnw53baHi04PQ&s=10" alt="Volver al Futuro II (1989)" onerror="this.remove()"></div><figcaption>Volver al Futuro Parte II (1989), célebre por su visión futurista de 2015</figcaption></figure>
             </div>
           </div>
         </article>
@@ -329,7 +332,7 @@
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=800&q=80" alt="Breaking Bad" onerror="this.remove()"></div>
+            <div class="imagen"><img src="https://i.redd.it/07z0eayem1ed1.jpg" alt="Breaking Bad" onerror="this.remove()"></div>
             <span class="etiqueta">2008–2013 · Drama</span>
             <h3>Breaking Bad</h3>
           </div>
@@ -341,15 +344,15 @@
             <p>Consolidó la llamada "Edad de Oro de la Televisión" gracias a su arco dramático impecable, simbolismo visual y el auge del consumo en streaming.</p>
             <h4>Universo televisivo</h4>
             <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=800&q=80" alt="Breaking Bad" onerror="this.remove()"></div><figcaption>Identidad visual inspirada en los elementos químicos Bromo (Br) y Bario (Ba)</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=80" alt="Better Call Saul (2015–2022)" onerror="this.remove()"></div><figcaption>Better Call Saul (2015–2022), precuela aclamada por la crítica</figcaption></figure>
+              <figure><div class="imagen"><img src="https://elpingo.com/wp-content/uploads/2024/11/P8-092-Breaking-Bad.png" alt="Breaking Bad" onerror="this.remove()"></div><figcaption>Identidad visual inspirada en los elementos químicos Bromo (Br) y Bario (Ba)</figcaption></figure>
+              <figure><div class="imagen"><img src="https://diarioanticipos.com/wp-content/uploads/2020/09/Better-Call-Saul-TAPA.jpg" alt="Better Call Saul (2015–2022)" onerror="this.remove()"></div><figcaption>Better Call Saul (2015–2022), precuela aclamada por la crítica</figcaption></figure>
             </div>
           </div>
         </article>
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Stranger Things" onerror="this.remove()"></div>
+            <div class="imagen"><img src="https://dnm.nflximg.net/api/v6/HNFRnomk78VMaptsfvNUgeCgI0o/AAAABQSR2V-_svHesRytgX1mIdAwNjHUty_qOs30ufkGAN9t3Ju3T2vFg5kJzfinzpa0DZYnHEBLkZygSBiVvUAOjhBtNnOrjV0uABYD.jpg?r=94b" alt="Stranger Things" onerror="this.remove()"></div>
             <span class="etiqueta">2016–2025 · Ciencia Ficción</span>
             <h3>Stranger Things</h3>
           </div>
@@ -361,14 +364,14 @@
             <p>Se convirtió en un fenómeno global del streaming, reviviendo la estética ochentera, los sintetizadores y canciones clásicas en listas mundiales.</p>
             <h4>Elementos icónicos</h4>
             <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Stranger Things" onerror="this.remove()"></div><figcaption>Tipografía inspirada en las portadas de novelas de Stephen King</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL613gdXV8t6K3yDP7OY4FmbkJbV6neJG9hKgLU5cwvFKDhl9yJYH70qg&s=10" alt="Stranger Things" onerror="this.remove()"></div><figcaption>Tipografía inspirada en las portadas de novelas de Stephen King</figcaption></figure>
             </div>
           </div>
         </article>
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80" alt="Game of Thrones" onerror="this.remove()"></div>
+            <div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1WejSt6Y50nBlVxLC0DPIvPxB8Gs7XilMbSkNAk-kFg&s=10" alt="Game of Thrones" onerror="this.remove()"></div>
             <span class="etiqueta">2011–2019 · Fantasía Épica</span>
             <h3>Game of Thrones</h3>
           </div>
@@ -380,14 +383,14 @@
             <p>Llevó presupuestos y escala cinematográfica a la televisión semanal, convirtiendo cada estreno en un evento social comentado en tiempo real en todo el planeta.</p>
             <h4>Elementos icónicos</h4>
             <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80" alt="Game of Thrones" onerror="this.remove()"></div><figcaption>Secuencia de apertura con el mapa mecánico de Poniente y Essos</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSB35v9C88pQiBfqoFf_4cafgLfmcA-bDD-HdxrEJw0LigffdPJuacZCYZK&s=10" alt="Game of Thrones" onerror="this.remove()"></div><figcaption>Secuencia de apertura con el mapa mecánico de Poniente y Essos</figcaption></figure>
             </div>
           </div>
         </article>
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="Friends" onerror="this.remove()"></div>
+            <div class="imagen"><img src="https://i.pinimg.com/originals/71/90/f1/7190f125cb687ea5792676fd23928753.jpg" alt="Friends" onerror="this.remove()"></div>
             <span class="etiqueta">1994–2004 · Sitcom</span>
             <h3>Friends</h3>
           </div>
@@ -399,7 +402,7 @@
             <p>Definió la cultura pop de los años 90, influyó en la moda y el lenguaje cotidiano, y sigue siendo una de las series más vistas por nuevas generaciones.</p>
             <h4>Elementos icónicos</h4>
             <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="Friends" onerror="this.remove()"></div><figcaption>Logotipo clásico acompañado por el tema "I'll Be There for You"</figcaption></figure>
+              <figure><div class="imagen"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzj_9InG0sV_t8SUAxAbKze1YHGqg-SQ-ydlX7TjJloAxW8CuhubfTt3wm&s=10" alt="Friends" onerror="this.remove()"></div><figcaption>Logotipo clásico acompañado por el tema "I'll Be There for You"</figcaption></figure>
             </div>
           </div>
         </article>
@@ -504,6 +507,10 @@
 
       actualizarCarrusel();
     });
+  </script>
+
+</body>
+</html>
   </script>
 
 </body>
