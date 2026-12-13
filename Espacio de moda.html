@@ -29,16 +29,17 @@
     .barra nav a.activo { background: var(--rosa); color: var(--guinda); font-weight: bold; }
 
     /* PORTADA */
-    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 60px 6vw; }
-    .hero h1 { font-size: 2.4rem; }
-    .boton { display: inline-block; background: var(--guinda); color: #fff; padding: 10px 20px; border-radius: 4px; text-decoration: none; margin-top: 10px; }
-    .boton:hover { opacity: 0.85; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 50px 6vw 36px; }
+    .hero h1 { font-size: 2.3rem; }
+    .subtitulo-eje { display: inline-block; background: var(--oliva); color: #fff; font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
+    .boton { display: inline-block; background: var(--guinda); color: #fff; padding: 10px 20px; border-radius: 4px; text-decoration: none; margin-top: 10px; border: none; font-family: Georgia, serif; font-size: 0.95rem; cursor: pointer; }
+    .boton:hover { opacity: 0.88; }
     @media (max-width: 768px) {
-      .hero { grid-template-columns: 1fr; padding: 36px 6vw; gap: 24px; }
-      .hero h1 { font-size: 1.9rem; }
+      .hero { grid-template-columns: 1fr; padding: 36px 6vw 24px; gap: 24px; }
+      .hero h1 { font-size: 1.85rem; }
     }
 
-    /* RECUADRO DE IMAGEN (con la X; se reemplaza por <img>) */
+    /* RECUADRO DE IMAGEN */
     .imagen { width: 100%; aspect-ratio: 4 / 3; border: 2px solid var(--rosa); border-radius: 6px; overflow: hidden;
       background:
         linear-gradient(to top right, transparent calc(50% - 1px), var(--rosa) 50%, transparent calc(50% + 1px)),
@@ -46,10 +47,36 @@
         var(--beige); }
     .imagen img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* SECCIONES */
-    .seccion { padding: 30px 6vw 20px; }
+    /* SELECTOR DE SUBCATEGORÍAS (VISTA PRINCIPAL) */
+    .selector-salas { padding: 10px 6vw 40px; }
+    .selector-encabezado { text-align: center; max-width: 720px; margin: 0 auto 28px; }
+    .selector-encabezado p { margin: 0; color: var(--texto); }
+    .grid-salas { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 22px; }
+    .tarjeta-sala { background: #fff; border: 2px solid var(--rosa); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+    .tarjeta-sala:hover { transform: translateY(-5px); border-color: var(--guinda); box-shadow: 0 12px 26px rgba(107, 39, 55, 0.16); }
+    .tarjeta-sala .imagen { aspect-ratio: 16 / 10; margin-bottom: 14px; }
+    .numero-sala { display: inline-block; background: var(--beige); color: var(--guinda); font-family: 'Cinzel', Georgia, serif; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 4px; margin-bottom: 8px; width: fit-content; }
+    .tarjeta-sala h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .tarjeta-sala p { font-size: 0.92rem; margin: 0 0 16px; }
+    .tarjeta-sala .entrar-link { font-weight: bold; color: var(--guinda); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; }
+    .tarjeta-sala:hover .entrar-link { color: var(--oliva); }
 
-    /* CARRUSEL CIRCULAR (flechas pegadas al carrusel) */
+    /* BARRA DE NAVEGACIÓN ENTRE SUBCATEGORÍAS (CUANDO HAY UNA SALA ABIERTA) */
+    .nav-salas { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 18px 6vw; background: var(--beige); border-bottom: 1px solid var(--rosa); }
+    .btn-volver { background: var(--guinda); color: #fff; border: none; border-radius: 20px; padding: 7px 16px; font-family: Georgia, serif; font-size: 0.88rem; cursor: pointer; }
+    .btn-volver:hover { background: var(--oliva); }
+    .tabs-salas { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-sala { background: #fff; color: var(--guinda); border: 1px solid var(--rosa); border-radius: 20px; padding: 6px 14px; font-family: Georgia, serif; font-size: 0.85rem; cursor: pointer; transition: background 0.2s, color 0.2s; }
+    .tab-sala:hover { background: var(--rosa); color: #fff; }
+    .tab-sala.activa { background: var(--guinda); color: #fff; border-color: var(--guinda); font-weight: bold; }
+
+    /* SECCIONES DE SUBCATEGORÍA */
+    .seccion { padding: 34px 6vw 24px; }
+    .intro-sala { background: #fff; border-left: 4px solid var(--guinda); border-radius: 6px; padding: 18px 22px; margin-bottom: 26px; box-shadow: 0 4px 14px rgba(74, 50, 54, 0.06); }
+    .intro-sala h2 { margin-bottom: 6px; }
+    .intro-sala p { margin: 0; font-style: italic; }
+
+    /* CARRUSEL CIRCULAR */
     .carrusel { display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 820px; margin: 0 auto; }
     .escenario { position: relative; flex: 1; max-width: 700px; height: 520px; perspective: 1200px; overflow: hidden; }
     .flecha { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--guinda); color: #fff; font-size: 1.1rem; cursor: pointer; z-index: 20; }
@@ -80,13 +107,16 @@
     .cerrar:hover { background: var(--oliva); }
     .panel h4 { font-family: 'Cinzel', Georgia, serif; color: var(--guinda); margin: 18px 0 4px; text-transform: uppercase; }
     .panel .aviso { margin: 0; color: #8a7075; font-style: italic; }
-    .obras { display: flex; gap: 24px; flex-wrap: wrap; }
+    .dato-curatorial { background: var(--crema); border-left: 3px solid var(--oliva); padding: 10px 14px; border-radius: 4px; margin-top: 12px; font-size: 0.94rem; }
+    .obras { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 10px; }
     .obras figure { margin: 0; width: 200px; }
     .obras figcaption { font-size: 0.9rem; margin-top: 8px; text-align: center; line-height: 1.4; overflow-wrap: break-word; }
 
+    [hidden] { display: none !important; }
+
     footer { background: var(--guinda); color: #fff; padding: 40px 6vw 24px; font-size: 0.9rem; margin-top: 40px; }
 
-    /* FUENTES (dentro del footer, en columnas) */
+    /* FUENTES */
     .fuentes { max-width: 1100px; margin: 0 auto; }
     .fuentes h2 { color: #fff; font-size: 1.2rem; text-align: center; margin-bottom: 24px; }
     .lista-fuentes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 36px; }
@@ -113,219 +143,386 @@
     </nav>
   </header>
 
-  <!-- PORTADA -->
-  <section class="hero">
-    <div>
-      <h1>Espacio de Moda</h1>
-      <p>Donde el corte, la textura y la silueta cuentan historias que trascienden las temporadas.</p>
-      <a href="#alta-costura" class="boton">Entrar a la sala</a>
-    </div>
-    <div class="imagen">
-      <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80" alt="Atelier de moda y textiles" onerror="this.remove()">
-    </div>
-  </section>
-
-  <!-- ===================== ALTA COSTURA ===================== -->
-  <section class="seccion" id="alta-costura">
-    <h2>Alta Costura</h2>
-    <div class="carrusel">
-      <button class="flecha prev" aria-label="Anterior">◀</button>
-      <div class="escenario">
-
-        <article class="artista">
-          <div class="flota">
-            <div class="imagen"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Alexander_McQueen_2009.jpg/800px-Alexander_McQueen_2009.jpg" alt="Alexander McQueen" onerror="this.remove()"></div>
-            <span class="etiqueta">Reino Unido</span>
-            <h3>Alexander McQueen</h3>
-          </div>
-          <div class="detalle" hidden>
-            <h3>Alexander McQueen</h3>
-            <h4>¿Quién es?</h4>
-            <p>Diseñador de moda británico nacido en Londres en 1969. Se formó en la sastrería tradicional de Savile Row y en Central Saint Martins.</p>
-            <h4>¿Qué hace?</h4>
-            <p>Combinó sastrería impecable con siluetas teatrales, oscuras y vanguardistas, convirtiendo cada desfile en una puesta en escena narrativa.</p>
-            <h4>Creaciones</h4>
-            <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80" alt="Siluetas dramáticas y escenografía de pasarela" onerror="this.remove()"></div><figcaption>Desfiles teatrales y sastrería experimental</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80" alt="Estética gótica y romántica" onerror="this.remove()"></div><figcaption>Contraste entre romanticismo y rebeldía</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Volúmenes y cortes estructurados" onerror="this.remove()"></div><figcaption>Cortes arquitectónicos y alta precisión</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80" alt="Legado en la alta costura contemporánea" onerror="this.remove()"></div><figcaption>Influencia duradera en la moda conceptual</figcaption></figure>
-            </div>
-          </div>
-        </article>
-
-        <article class="artista">
-          <div class="flota">
-            <div class="imagen"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Iris_van_Herpen_2019.jpg/800px-Iris_van_Herpen_2019.jpg" alt="Iris van Herpen" onerror="this.remove()"></div>
-            <span class="etiqueta">Países Bajos</span>
-            <h3>Iris van Herpen</h3>
-          </div>
-          <div class="detalle" hidden>
-            <h3>Iris van Herpen</h3>
-            <h4>¿Quién es?</h4>
-            <p>Diseñadora neerlandesa nacida en Wamel en 1984. Fundó su casa de moda en Ámsterdam en 2007.</p>
-            <h4>¿Qué hace?</h4>
-            <p>Une la artesanía tradicional con impresión 3D, corte láser y biomateriales, inspirándose en la física, la arquitectura y la naturaleza.</p>
-            <h4>Creaciones</h4>
-            <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=800&q=80" alt="Texturas orgánicas y movimiento fluido" onerror="this.remove()"></div><figcaption>Texturas orgánicas inspiradas en el movimiento</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80" alt="Diseño escultórico contemporáneo" onerror="this.remove()"></div><figcaption>Volúmenes esculturales de alta costura</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=800&q=80" alt="Innovación textil y forma" onerror="this.remove()"></div><figcaption>Exploración de nuevos materiales y formas</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80" alt="Vestidos de silueta etérea" onerror="this.remove()"></div><figcaption>Construcción ligera y capas translúcidas</figcaption></figure>
-            </div>
-          </div>
-        </article>
-
-        <article class="artista">
-          <div class="flota">
-            <div class="imagen"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Rei_Kawakubo_2011.jpg/800px-Rei_Kawakubo_2011.jpg" alt="Rei Kawakubo" onerror="this.remove()"></div>
-            <span class="etiqueta">Japón</span>
-            <h3>Rei Kawakubo</h3>
-          </div>
-          <div class="detalle" hidden>
-            <h3>Rei Kawakubo</h3>
-            <h4>¿Quién es?</h4>
-            <p>Diseñadora japonesa nacida en Tokio en 1942, fundadora de Comme des Garçons y del espacio conceptual Dover Street Market.</p>
-            <h4>¿Qué hace?</h4>
-            <p>Cuestiona las convenciones del cuerpo y la prenda mediante asimetrías, monocromías y estructuras que desafían la noción tradicional de belleza.</p>
-            <h4>Creaciones</h4>
-            <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80" alt="Siluetas monocromáticas y asimétricas" onerror="this.remove()"></div><figcaption>Asimetría y exploración monocromática</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="Moda conceptual en pasarela" onerror="this.remove()"></div><figcaption>Prendas como escultura en movimiento</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80" alt="Textiles y proporciones no convencionales" onerror="this.remove()"></div><figcaption>Reinvención de proporciones clásicas</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80" alt="Estilo minimalista y vanguardista" onerror="this.remove()"></div><figcaption>Estética radical y depurada</figcaption></figure>
-            </div>
-          </div>
-        </article>
-
-        <article class="artista">
-          <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt="Carolina Herrera" onerror="this.remove()"></div>
-            <span class="etiqueta">Venezuela / EE. UU.</span>
-            <h3>Carolina Herrera</h3>
-          </div>
-          <div class="detalle" hidden>
-            <h3>Carolina Herrera</h3>
-            <h4>¿Quién es?</h4>
-            <p>Diseñadora nacida en Caracas en 1939, radicada en Nueva York, donde estableció su firma homónima en 1981.</p>
-            <h4>¿Qué hace?</h4>
-            <p>Representa la elegancia atemporal, la camisa blanca impecable, los contrastes limpios y el refinamiento en la sastrería femenina.</p>
-            <h4>Creaciones</h4>
-            <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80" alt="Vestidos de noche de línea clásica" onerror="this.remove()"></div><figcaption>Elegancia clásica y caída impecable</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=80" alt="Camisería y cortes limpios" onerror="this.remove()"></div><figcaption>La camisa blanca como pieza icónica</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=800&q=80" alt="Paleta sobria y detalles refinados" onerror="this.remove()"></div><figcaption>Sofisticación en cada acabado</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=800&q=80" alt="Estilo atemporal" onerror="this.remove()"></div><figcaption>Estilo femenino atemporal</figcaption></figure>
-            </div>
-          </div>
-        </article>
-
+  <!-- ===================== VISTA PRINCIPAL DE MODA ===================== -->
+  <main id="vista-principal">
+    <section class="hero">
+      <div>
+        <span class="subtitulo-eje">Revoluciones y expresiones de estilo</span>
+        <h1>Espacio de Moda</h1>
+        <p>Donde el corte, la textura y la silueta cuentan historias que trascienden las temporadas. Explora cuatro salas temáticas sobre cómo la ropa dialoga con la cultura, la calle y la identidad personal.</p>
+        <a href="#salas-moda" class="boton">Explorar salas</a>
       </div>
-      <button class="flecha next" aria-label="Siguiente">▶</button>
-    </div>
-    <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para conocer al diseñador.</p></div>
-  </section>
-
-  <!-- ===================== MODA URBANA Y CULTURA VISUAL ===================== -->
-  <section class="seccion" id="moda-urbana">
-    <h2>Moda Urbana y Cultura</h2>
-    <div class="carrusel">
-      <button class="flecha prev" aria-label="Anterior">◀</button>
-      <div class="escenario">
-
-        <article class="artista">
-          <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" alt="Virgil Abloh" onerror="this.remove()"></div>
-            <span class="etiqueta">Estados Unidos</span>
-            <h3>Virgil Abloh</h3>
-          </div>
-          <div class="detalle" hidden>
-            <h3>Virgil Abloh</h3>
-            <h4>¿Quién es?</h4>
-            <p>Diseñador, arquitecto y director creativo estadounidense (1980–2021), fundador de Off-White y director artístico de menswear en Louis Vuitton.</p>
-            <h4>¿Qué hace?</h4>
-            <p>Conectó el streetwear, la música urbana, el arte contemporáneo y el lujo mediante ironía gráfica, comillas y referencias culturales.</p>
-            <h4>Creaciones</h4>
-            <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80" alt="Sudaderas y estética urbana" onerror="this.remove()"></div><figcaption>Diálogo entre calle y lujo contemporáneo</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Calzado urbano icónico" onerror="this.remove()"></div><figcaption>Reinterpretación gráfica del calzado urbano</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80" alt="Gráfica y tipografía en prenda" onerror="this.remove()"></div><figcaption>Gráfica, señalética y cultura juvenil</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=800&q=80" alt="Sastrería con aire urbano" onerror="this.remove()"></div><figcaption>Sastrería relajada y dirección de arte</figcaption></figure>
-            </div>
-          </div>
-        </article>
-
-        <article class="artista">
-          <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" alt="Yohji Yamamoto" onerror="this.remove()"></div>
-            <span class="etiqueta">Japón</span>
-            <h3>Yohji Yamamoto</h3>
-          </div>
-          <div class="detalle" hidden>
-            <h3>Yohji Yamamoto</h3>
-            <h4>¿Quién es?</h4>
-            <p>Diseñador japonés nacido en Tokio en 1943, figura clave de la moda conceptual contemporánea.</p>
-            <h4>¿Qué hace?</h4>
-            <p>Trabaja con prendas amplias, telas fluidas y predominio del negro, priorizando el movimiento libre del cuerpo sobre la rigidez.</p>
-            <h4>Creaciones</h4>
-            <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=800&q=80" alt="Siluetas amplias y fluidas" onerror="this.remove()"></div><figcaption>Volúmenes amplios y caída natural</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=80" alt="Sastrería oscura y expresiva" onerror="this.remove()"></div><figcaption>Sastrería expresiva en tonos oscuros</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" alt="Abrigos estructurados" onerror="this.remove()"></div><figcaption>Abrigos de corte envolvente</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=800&q=80" alt="Estilo sobrio y contemporáneo" onerror="this.remove()"></div><figcaption>Equilibrio entre tradición y modernidad</figcaption></figure>
-            </div>
-          </div>
-        </article>
-
-        <article class="artista">
-          <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Vivienne Westwood" onerror="this.remove()"></div>
-            <span class="etiqueta">Reino Unido</span>
-            <h3>Vivienne Westwood</h3>
-          </div>
-          <div class="detalle" hidden>
-            <h3>Vivienne Westwood</h3>
-            <h4>¿Quién es?</h4>
-            <p>Diseñadora y activista británica (1941–2022), impulsora de la estética punk en la moda en los años 70.</p>
-            <h4>¿Qué hace?</h4>
-            <p>Mezcló iconografía punk, tartán escocés, corsetería histórica y activismo ambiental y social dentro de la alta moda.</p>
-            <h4>Creaciones</h4>
-            <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=800&q=80" alt="Estética rebelde y de pasarela" onerror="this.remove()"></div><figcaption>Espíritu punk y provocación estética</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=800&q=80" alt="Mezcla de épocas y texturas" onerror="this.remove()"></div><figcaption>Cita a la historia del traje</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80" alt="Piezas de carácter escénico" onerror="this.remove()"></div><figcaption>Prendas con identidad y mensaje</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=80" alt="Moda con postura crítica" onerror="this.remove()"></div><figcaption>Moda vinculada a causas sociales</figcaption></figure>
-            </div>
-          </div>
-        </article>
-
-        <article class="artista">
-          <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" alt="Simon Porte Jacquemus" onerror="this.remove()"></div>
-            <span class="etiqueta">Francia</span>
-            <h3>Simon Porte Jacquemus</h3>
-          </div>
-          <div class="detalle" hidden>
-            <h3>Simon Porte Jacquemus</h3>
-            <h4>¿Quién es?</h4>
-            <p>Diseñador francés nacido en Salon-de-Provence en 1990, fundador de la firma Jacquemus a los 19 años.</p>
-            <h4>¿Qué hace?</h4>
-            <p>Reinterpreta la luz, los paisajes y la memoria del sur de Francia con proporciones lúdicas, siluetas solares y desfiles en escenarios abiertos.</p>
-            <h4>Creaciones</h4>
-            <div class="obras">
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80" alt="Estilo luminoso y mediterráneo" onerror="this.remove()"></div><figcaption>Imaginario mediterráneo y luz natural</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Proporciones y cortes modernos" onerror="this.remove()"></div><figcaption>Juego de proporciones y siluetas</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80" alt="Dirección visual de pasarela" onerror="this.remove()"></div><figcaption>Puestas en escena en paisajes abiertos</figcaption></figure>
-              <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80" alt="Estética fresca y contemporánea" onerror="this.remove()"></div><figcaption>Frescura visual y narrativa personal</figcaption></figure>
-            </div>
-          </div>
-        </article>
-
+      <div class="imagen">
+        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80" alt="Atelier de moda y textiles" onerror="this.remove()">
       </div>
-      <button class="flecha next" aria-label="Siguiente">▶</button>
+    </section>
+
+    <section class="selector-salas" id="salas-moda">
+      <div class="selector-encabezado">
+        <h2>Selecciona una sala para recorrer</h2>
+        <p>Elige una subcategoría para descubrir sus piezas curatoriales, su contexto visual y su impacto en la cultura contemporánea.</p>
+      </div>
+
+      <div class="grid-salas">
+        <article class="tarjeta-sala" data-abrir="cultura-pop">
+          <div>
+            <div class="imagen">
+              <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80" alt="Íconos de la cultura pop" onerror="this.remove()">
+            </div>
+            <span class="numero-sala">Sala 01</span>
+            <h3>Íconos de la cultura pop</h3>
+            <p>Vestuarios que nacieron en el cine, la televisión y la música y se convirtieron en parte de la memoria colectiva.</p>
+          </div>
+          <span class="entrar-link">Entrar a la sala →</span>
+        </article>
+
+        <article class="tarjeta-sala" data-abrir="calle-pasarela">
+          <div>
+            <div class="imagen">
+              <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" alt="La calle como pasarela" onerror="this.remove()">
+            </div>
+            <span class="numero-sala">Sala 02</span>
+            <h3>La calle como pasarela</h3>
+            <p>Movimientos urbanos, subculturas juveniles y streetwear que dictaron tendencia desde la vida cotidiana.</p>
+          </div>
+          <span class="entrar-link">Entrar a la sala →</span>
+        </article>
+
+        <article class="tarjeta-sala" data-abrir="rompieron-reglas">
+          <div>
+            <div class="imagen">
+              <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80" alt="Prendas que rompieron reglas" onerror="this.remove()">
+            </div>
+            <span class="numero-sala">Sala 03</span>
+            <h3>Prendas que rompieron reglas</h3>
+            <p>Piezas y proporciones que desafiaron normas de su época y redefinieron la libertad de movimiento.</p>
+          </div>
+          <span class="entrar-link">Entrar a la sala →</span>
+        </article>
+
+        <article class="tarjeta-sala" data-abrir="identidad-reinvencion">
+          <div>
+            <div class="imagen">
+              <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80" alt="Identidad, color y reinvención" onerror="this.remove()">
+            </div>
+            <span class="numero-sala">Sala 04</span>
+            <h3>Identidad, color y reinvención</h3>
+            <p>Cómo hoy la moda mezcla pasado y presente, upcycling, paletas de color y detalles con firma propia.</p>
+          </div>
+          <span class="entrar-link">Entrar a la sala →</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== VISTA DE SUBCATEGORÍAS INDIVIDUALES ===================== -->
+  <div id="vista-salas" hidden>
+    <div class="nav-salas">
+      <button type="button" class="btn-volver" id="btn-volver-inicio">← Volver a Espacio de Moda</button>
+      <div class="tabs-salas">
+        <button type="button" class="tab-sala" data-abrir="cultura-pop">01. Cultura Pop</button>
+        <button type="button" class="tab-sala" data-abrir="calle-pasarela">02. La Calle</button>
+        <button type="button" class="tab-sala" data-abrir="rompieron-reglas">03. Rompieron Reglas</button>
+        <button type="button" class="tab-sala" data-abrir="identidad-reinvencion">04. Identidad y Color</button>
+      </div>
     </div>
-    <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para conocer al diseñador.</p></div>
-  </section>
+
+    <!-- SALA 1: ÍCONOS DE LA CULTURA POP -->
+    <section class="seccion" id="cultura-pop" hidden>
+      <div class="intro-sala">
+        <h2>01. Íconos de la cultura pop</h2>
+        <p>A veces una prenda deja de ser solo ropa y se convierte en parte del guion de una época. En esta sala reunimos atuendos, siluetas y guiños estéticos nacidos en el cine, la televisión y la música que lograron quedarse en la memoria colectiva.</p>
+      </div>
+
+      <div class="carrusel">
+        <button class="flecha prev" aria-label="Anterior">◀</button>
+        <div class="escenario">
+
+          <article class="artista">
+            <div class="flota">
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80" alt="El look que define una era" onerror="this.remove()"></div>
+              <span class="etiqueta">Cine y TV</span>
+              <h3>El look que define un personaje o una era</h3>
+            </div>
+            <div class="detalle" hidden>
+              <h3>El look que define un personaje o una era</h3>
+              <h4>Contexto curatorial</h4>
+              <p>Cuando una serie, película o presentación musical conecta con el público, su vestuario suele convertirse en un código instantáneo. Un corte reconocible, una combinación de colores o un accesorio repetido basta para evocar toda una atmósfera cultural.</p>
+              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> La repetición en pantalla y en redes convierte una prenda específica en un símbolo compartido por toda una generación.</div>
+              <h4>Referencias visuales</h4>
+              <div class="obras">
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80" alt="Siluetas icónicas" onerror="this.remove()"></div><figcaption>Siluetas que trascienden la pantalla</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Paletas memorables" onerror="this.remove()"></div><figcaption>Combinaciones cromáticas reconocibles al instante</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="artista">
+            <div class="flota">
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80" alt="Vestuario de escenario" onerror="this.remove()"></div>
+              <span class="etiqueta">Música y Giras</span>
+              <h3>La estética de escenario y videoclip</h3>
+            </div>
+            <div class="detalle" hidden>
+              <h3>La estética de escenario y videoclip</h3>
+              <h4>Contexto curatorial</h4>
+              <p>En la música pop, el vestuario funciona como una extensión visual del sonido. Cada era musical construye su propia identidad mediante brillos, botas altas, sastrería reinventada o guiños retro que los fans adoptan y reinterpretan en cada concierto.</p>
+              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> El vestuario escénico transforma cada gira o lanzamiento en un universo estético fácil de identificar.</div>
+              <h4>Referencias visuales</h4>
+              <div class="obras">
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80" alt="Brillo y presencia escénica" onerror="this.remove()"></div><figcaption>Texturas luminosas pensadas para el escenario</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80" alt="Narrativa visual musical" onerror="this.remove()"></div><figcaption>Coherencia visual entre música e imagen</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="artista">
+            <div class="flota">
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80" alt="Nostalgia pop" onerror="this.remove()"></div>
+              <span class="etiqueta">Archivo Pop</span>
+              <h3>Nostalgia y guiños a décadas pasadas</h3>
+            </div>
+            <div class="detalle" hidden>
+              <h3>Nostalgia y guiños a décadas pasadas</h3>
+              <h4>Contexto curatorial</h4>
+              <p>La cultura pop recicla constantemente referencias de los años 70, 80, 90 y 2000. En lugar de hacer una copia exacta, toma elementos icónicos —gafas diminutas, chaquetas de cuero, estampados llamativos— y los mezcla con códigos actuales.</p>
+              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> La nostalgia funciona cuando dialoga con el presente y se adapta a nuevas formas de expresión.</div>
+              <h4>Referencias visuales</h4>
+              <div class="obras">
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="Relectura retro" onerror="this.remove()"></div><figcaption>Elementos clásicos reinterpretados hoy</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=800&q=80" alt="Accesorios con historia" onerror="this.remove()"></div><figcaption>Accesorios que evocan épocas enteras</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <button class="flecha next" aria-label="Siguiente">▶</button>
+      </div>
+      <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para leer la ficha curatorial.</p></div>
+    </section>
+
+    <!-- SALA 2: LA CALLE COMO PASARELA -->
+    <section class="seccion" id="calle-pasarela" hidden>
+      <div class="intro-sala">
+        <h2>02. La calle como pasarela</h2>
+        <p>Muchas de las corrientes más influyentes no empezaron en grandes desfiles, sino en las calles, los escenarios alternativos, las pistas de skate y las comunidades juveniles. Aquí celebramos la moda que nace del movimiento, la actitud y la vida cotidiana.</p>
+      </div>
+
+      <div class="carrusel">
+        <button class="flecha prev" aria-label="Anterior">◀</button>
+        <div class="escenario">
+
+          <article class="artista">
+            <div class="flota">
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" alt="Cultura urbana y estética juvenil" onerror="this.remove()"></div>
+              <span class="etiqueta">Streetwear</span>
+              <h3>Cultura urbana y estética juvenil</h3>
+            </div>
+            <div class="detalle" hidden>
+              <h3>Cultura urbana y estética juvenil</h3>
+              <h4>Contexto curatorial</h4>
+              <p>El streetwear y las subculturas juveniles transformaron prendas funcionales —como sudaderas amplias, tenis, camisetas gráficas o capas cómodas— en piezas cargadas de identidad. Es una moda que prioriza la comodidad sin renunciar a destacar.</p>
+              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> El contraste entre lo desenfadado y lo llamativo suele ser el sello de estos estilos.</div>
+              <h4>Referencias visuales</h4>
+              <div class="obras">
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80" alt="Prendas amplias y cómodas" onerror="this.remove()"></div><figcaption>Sudaderas y capas nacidas de la rutina urbana</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80" alt="Gráfica callejera" onerror="this.remove()"></div><figcaption>Gráfica y tipografía como expresión directa</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="artista">
+            <div class="flota">
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="El calzado como ancla del look" onerror="this.remove()"></div>
+              <span class="etiqueta">Calzado Urbano</span>
+              <h3>El calzado como ancla del atuendo</h3>
+            </div>
+            <div class="detalle" hidden>
+              <h3>El calzado como ancla del atuendo</h3>
+              <h4>Contexto curatorial</h4>
+              <p>En la cultura de calle, los tenis clásicos, las zapatillas de skate y las botas robustas dejaron de ser un simple complemento práctico para convertirse en el centro del atuendo, conectando deporte, música y coleccionismo.</p>
+              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> Cambiar únicamente el calzado puede transformar una base sencilla en un look urbano con mucha presencia.</div>
+              <h4>Referencias visuales</h4>
+              <div class="obras">
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=800&q=80" alt="Dinamismo urbano" onerror="this.remove()"></div><figcaption>Comodidad y carácter en movimiento</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=800&q=80" alt="Actitud callejera" onerror="this.remove()"></div><figcaption>Suelas marcadas y estética alternativa</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="artista">
+            <div class="flota">
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Subculturas y tribus urbanas" onerror="this.remove()"></div>
+              <span class="etiqueta">Subculturas</span>
+              <h3>Subculturas: punk, grunge y Y2K</h3>
+            </div>
+            <div class="detalle" hidden>
+              <h3>Subculturas: punk, grunge y Y2K</h3>
+              <h4>Contexto curatorial</h4>
+              <p>Desde la rebeldía del punk y las camisas a cuadros del grunge hasta los contrastes brillantes del Y2K, las comunidades juveniles han usado la ropa para señalar pertenencia, cuestionar lo establecido y crear códigos propios fuera de las pasarelas tradicionales.</p>
+              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> Las subculturas demuestran que la autenticidad y la actitud pesan más que el lujo.</div>
+              <h4>Referencias visuales</h4>
+              <div class="obras">
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=800&q=80" alt="Mezcla de texturas urbanas" onerror="this.remove()"></div><figcaption>Capas superpuestas y contraste de texturas</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=80" alt="Expresión juvenil" onerror="this.remove()"></div><figcaption>Estética libre nacida de escenas musicales</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <button class="flecha next" aria-label="Siguiente">▶</button>
+      </div>
+      <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para leer la ficha curatorial.</p></div>
+    </section>
+
+    <!-- SALA 3: PRENDAS QUE ROMPIERON REGLAS -->
+    <section class="seccion" id="rompieron-reglas" hidden>
+      <div class="intro-sala">
+        <h2>03. Prendas que rompieron reglas</h2>
+        <p>Toda transformación en la moda tiene momentos de ruptura: prendas o proporciones que en su origen parecían atrevidas o poco convencionales y que terminaron redefiniendo lo que se consideraba normal o elegante.</p>
+      </div>
+
+      <div class="carrusel">
+        <button class="flecha prev" aria-label="Anterior">◀</button>
+        <div class="escenario">
+
+          <article class="artista">
+            <div class="flota">
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80" alt="Proporciones y libertad de movimiento" onerror="this.remove()"></div>
+              <span class="etiqueta">Siluetas</span>
+              <h3>Proporciones y libertad de movimiento</h3>
+            </div>
+            <div class="detalle" hidden>
+              <h3>Proporciones y libertad de movimiento</h3>
+              <h4>Contexto curatorial</h4>
+              <p>Pasar de estructuras rígidas a cortes más libres, amplios o versátiles cambió no solo cómo se ve el cuerpo, sino cómo se habita el espacio. Ya sea jugando con volúmenes oversized o mezclando códigos tradicionalmente separados, estas piezas abrieron paso a mayor libertad expresiva.</p>
+              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> Romper una regla estética suele funcionar mejor cuando se hace con intención y equilibrio entre volumen y línea.</div>
+              <h4>Referencias visuales</h4>
+              <div class="obras">
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=800&q=80" alt="Volúmenes oversized" onerror="this.remove()"></div><figcaption>Siluetas amplias que priorizan el movimiento</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80" alt="Cortes asimétricos" onerror="this.remove()"></div><figcaption>Asimetrías que desafían el molde clásico</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="artista">
+            <div class="flota">
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=80" alt="Del trabajo pesado al uso cotidiano" onerror="this.remove()"></div>
+              <span class="etiqueta">Denim y Sastrería</span>
+              <h3>Del uniforme de trabajo al ícono diario</h3>
+            </div>
+            <div class="detalle" hidden>
+              <h3>Del uniforme de trabajo al ícono diario</h3>
+              <h4>Contexto curatorial</h4>
+              <p>Prendas como los jeans de mezclilla, las chaquetas utilitarias y los trajes sastre adaptados a nuevos contextos rompieron barreras de clase y etiqueta, pasando de ropa estrictamente laboral o formal a básicos universales del guardarropa.</p>
+              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> La resistencia y versatilidad del denim lo convirtieron en el lienzo favorito de varias generaciones.</div>
+              <h4>Referencias visuales</h4>
+              <div class="obras">
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" alt="Abrigos y sastrería libre" onerror="this.remove()"></div><figcaption>Sastrería relajada fuera de códigos rígidos</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80" alt="Básicos reinventados" onerror="this.remove()"></div><figcaption>Piezas funcionales convertidas en emblemas</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="artista">
+            <div class="flota">
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=800&q=80" alt="Moda fluida y sin etiquetas" onerror="this.remove()"></div>
+              <span class="etiqueta">Expresión Libre</span>
+              <h3>Siluetas fluidas y moda sin etiquetas</h3>
+            </div>
+            <div class="detalle" hidden>
+              <h3>Siluetas fluidas y moda sin etiquetas</h3>
+              <h4>Contexto curatorial</h4>
+              <p>El cuestionamiento de las divisiones estrictas en el vestir permitió que cortes, colores y prendas circularan con total libertad, enfocándose en la caída de la tela y en cómo cada persona desea proyectarse.</p>
+              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> El diseño contemporáneo entiende la prenda como un espacio abierto de expresión personal.</div>
+              <h4>Referencias visuales</h4>
+              <div class="obras">
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=80" alt="Cortes versátiles" onerror="this.remove()"></div><figcaption>Líneas limpias adaptables a distintos cuerpos</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=800&q=80" alt="Libertad estética" onerror="this.remove()"></div><figcaption>Combinaciones libres sin reglas fijas</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <button class="flecha next" aria-label="Siguiente">▶</button>
+      </div>
+      <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para leer la ficha curatorial.</p></div>
+    </section>
+
+    <!-- SALA 4: IDENTIDAD, COLOR Y REINVENCIÓN -->
+    <section class="seccion" id="identidad-reinvencion" hidden>
+      <div class="intro-sala">
+        <h2>04. Identidad, color y reinvención</h2>
+        <p>Hoy la moda funciona como un archivo abierto donde conviven la memoria y la experimentación. Reutilizar, transformar prendas existentes (upcycling), jugar con paletas de color y elegir detalles personales convierten cada atuendo en una declaración individual.</p>
+      </div>
+
+      <div class="carrusel">
+        <button class="flecha prev" aria-label="Anterior">◀</button>
+        <div class="escenario">
+
+          <article class="artista">
+            <div class="flota">
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80" alt="Reinventar lo existente y firmar el estilo" onerror="this.remove()"></div>
+              <span class="etiqueta">Upcycling y Vintage</span>
+              <h3>Reinventar lo existente y firmar el estilo</h3>
+            </div>
+            <div class="detalle" hidden>
+              <h3>Reinventar lo existente y firmar el estilo</h3>
+              <h4>Contexto curatorial</h4>
+              <p>Dar una segunda vida a una prenda, combinar piezas de distintas épocas o apostar por tonos y accesorios con carácter permite construir un estilo propio sin depender de lo efímero. Aquí el detalle personal es el verdadero protagonista.</p>
+              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> Un buen toque de color, textura o accesorio puede darle vida nueva a una base sencilla.</div>
+              <h4>Referencias visuales</h4>
+              <div class="obras">
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=800&q=80" alt="Texturas y detalles" onerror="this.remove()"></div><figcaption>Mezcla de texturas y prendas intervenidas</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80" alt="Estilo con sello propio" onerror="this.remove()"></div><figcaption>Piezas vintage integradas al presente</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="artista">
+            <div class="flota">
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=800&q=80" alt="Paletas vibrantes y contrastes suaves" onerror="this.remove()"></div>
+              <span class="etiqueta">Color y Emoción</span>
+              <h3>Paletas de color como lenguaje visual</h3>
+            </div>
+            <div class="detalle" hidden>
+              <h3>Paletas de color como lenguaje visual</h3>
+              <h4>Contexto curatorial</h4>
+              <p>El color comunica estado de ánimo antes que cualquier palabra. Los tonos intensos —como violetas, fucsias, borgoñas o acentos vivos— proyectan energía y audacia, mientras que las combinaciones suaves y limpias transmiten calma, orden o estética minimalista.</p>
+              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> Elegir una paleta intencional hace que cualquier atuendo o colección se sienta cohesivo.</div>
+              <h4>Referencias visuales</h4>
+              <div class="obras">
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt="Acentos cromáticos" onerror="this.remove()"></div><figcaption>Contrastes de color con intención estética</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" alt="Armonía visual" onerror="this.remove()"></div><figcaption>Tonos suaves y luminosos</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="artista">
+            <div class="flota">
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" alt="Accesorios y detalles personales" onerror="this.remove()"></div>
+              <span class="etiqueta">Sello Personal</span>
+              <h3>Accesorios y detalles que narran quién eres</h3>
+            </div>
+            <div class="detalle" hidden>
+              <h3>Accesorios y detalles que narran quién eres</h3>
+              <h4>Contexto curatorial</h4>
+              <p>Gafas, joyería, cinturones, lazos, pañuelos o cambios en el cabello cumplen la función de firmar el conjunto. Concentran la mirada y refuerzan la personalidad de quien los lleva sin necesidad de recargar el resto del vestuario.</p>
+              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> Los pequeños contrastes de textura o color suelen ser lo que más se recuerda de una imagen.</div>
+              <h4>Referencias visuales</h4>
+              <div class="obras">
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Detalles que destacan" onerror="this.remove()"></div><figcaption>Pequeños acentos con gran impacto visual</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80" alt="Identidad auténtica" onerror="this.remove()"></div><figcaption>El estilo como extensión de la identidad</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <button class="flecha next" aria-label="Siguiente">▶</button>
+      </div>
+      <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para leer la ficha curatorial.</p></div>
+    </section>
+  </div>
 
   <!-- ===================== PIE Y FUENTES ===================== -->
   <footer>
@@ -333,19 +530,19 @@
       <h2>Fuentes y referencias</h2>
       <div class="lista-fuentes">
         <div>
-          <h3>Alta costura y vanguardia</h3>
-          <p>Victoria and Albert Museum — Alexander McQueen y sastrería británica. <a href="https://www.vam.ac.uk/" target="_blank" rel="noopener">vam.ac.uk</a></p>
-          <p>Iris van Herpen — Archivo de colecciones y exploración de materiales. <a href="https://www.irisvanherpen.com/" target="_blank" rel="noopener">irisvanherpen.com</a></p>
-        </div>
-        <div>
-          <h3>Moda conceptual</h3>
-          <p>Comme des Garçons y la historia de la moda japonesa contemporánea. <a href="https://www.comme-des-garcons.com/" target="_blank" rel="noopener">comme-des-garcons.com</a></p>
-          <p>Carolina Herrera — Historia de la casa y sastrería clásica. <a href="https://www.carolinaherrera.com/" target="_blank" rel="noopener">carolinaherrera.com</a></p>
-        </div>
-        <div>
-          <h3>Cultura urbana y pasarela</h3>
-          <p>Jacquemus — Colecciones, desfiles y narrativa visual. <a href="https://www.jacquemus.com/" target="_blank" rel="noopener">jacquemus.com</a></p>
+          <h3>Cultura pop e historia del traje</h3>
           <p>The Metropolitan Museum of Art — The Costume Institute. <a href="https://www.metmuseum.org/about-the-met/curatorial-departments/the-costume-institute" target="_blank" rel="noopener">metmuseum.org</a></p>
+          <p>Victoria and Albert Museum — Colecciones de moda y cultura visual. <a href="https://www.vam.ac.uk/" target="_blank" rel="noopener">vam.ac.uk</a></p>
+        </div>
+        <div>
+          <h3>Moda urbana y subculturas</h3>
+          <p>Museo del Traje — Historia de la indumentaria contemporánea. <a href="https://www.cultura.gob.es/mtraje/" target="_blank" rel="noopener">cultura.gob.es/mtraje</a></p>
+          <p>Fashion Institute of Technology (FIT) — Archivo de exhibiciones. <a href="https://www.fitnyc.edu/museum/" target="_blank" rel="noopener">fitnyc.edu/museum</a></p>
+        </div>
+        <div>
+          <h3>Sostenibilidad y reinvención</h3>
+          <p>Fashion Revolution — Cultura textil consciente y reutilización creativa. <a href="https://www.fashionrevolution.org/" target="_blank" rel="noopener">fashionrevolution.org</a></p>
+          <p>Europeana Fashion — Archivo digital de patrimonio de moda. <a href="https://www.europeana.eu/" target="_blank" rel="noopener">europeana.eu</a></p>
         </div>
       </div>
     </div>
@@ -353,7 +550,16 @@
   </footer>
 
   <script>
-    document.querySelectorAll('.seccion').forEach((seccion) => {
+    const vistaPrincipal = document.getElementById('vista-principal');
+    const vistaSalas = document.getElementById('vista-salas');
+    const seccionesSalas = Array.from(vistaSalas.querySelectorAll('.seccion'));
+    const tabsSalas = Array.from(document.querySelectorAll('.tab-sala'));
+    const btnVolverInicio = document.getElementById('btn-volver-inicio');
+
+    // Controladores de carrusel por cada sala
+    const controladoresCarrusel = {};
+
+    seccionesSalas.forEach((seccion) => {
       const escenario = seccion.querySelector('.escenario');
       if (!escenario) return;
 
@@ -368,7 +574,7 @@
         if (!panel) return;
         const detalle = tarjeta.querySelector('.detalle');
         if (!detalle || !panelAbierto) {
-          panel.innerHTML = '<p class="aviso">Haz clic en la tarjeta del frente para conocer al diseñador.</p>';
+          panel.innerHTML = '<p class="aviso">Haz clic en la tarjeta del frente para leer la ficha curatorial.</p>';
           return;
         }
         panel.innerHTML = `<button class="cerrar" type="button">Cerrar</button>${detalle.innerHTML}`;
@@ -429,8 +635,49 @@
         });
       });
 
+      controladoresCarrusel[seccion.id] = () => {
+        indiceActual = 0;
+        panelAbierto = false;
+        actualizarCarrusel();
+      };
+
       actualizarCarrusel();
     });
+
+    // Abrir una subcategoría específica
+    function abrirSala(idSala) {
+      vistaPrincipal.hidden = true;
+      vistaSalas.hidden = false;
+
+      seccionesSalas.forEach((sec) => {
+        sec.hidden = sec.id !== idSala;
+      });
+
+      tabsSalas.forEach((tab) => {
+        tab.classList.toggle('activa', tab.dataset.abrir === idSala);
+      });
+
+      if (controladoresCarrusel[idSala]) {
+        controladoresCarrusel[idSala]();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Volver a la vista principal de Espacio de Moda
+    function volverAPrincipal() {
+      vistaSalas.hidden = true;
+      vistaPrincipal.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-abrir]').forEach((elemento) => {
+      elemento.addEventListener('click', () => {
+        abrirSala(elemento.dataset.abrir);
+      });
+    });
+
+    btnVolverInicio.addEventListener('click', volverAPrincipal);
   </script>
 </body>
 </html> 
