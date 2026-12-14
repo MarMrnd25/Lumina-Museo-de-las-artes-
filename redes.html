@@ -54,6 +54,8 @@
         var(--beige); }
     .imagen img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
     .artista:hover .imagen img { transform: scale(1.03); }
+    .imagen.meme-arte { display: flex; align-items: center; justify-content: center; background: #fff; }
+    .imagen.tarjeta-tema { display: flex; align-items: center; justify-content: center; background: var(--crema); }
 
     /* SECCIONES */
     .seccion { padding: 34px 6vw 22px; scroll-margin-top: 76px; }
@@ -299,7 +301,16 @@
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Memes y remix cultural" onerror="this.remove()"></div>
+            <div class="imagen meme-arte"><svg viewBox="0 0 120 120" width="84%" height="84%" role="img" aria-label="Ilustración estilo Trollface">
+      <ellipse cx="60" cy="60" rx="44" ry="48" fill="#ffffff" stroke="#1b1416" stroke-width="4" />
+      <path d="M28 44 Q42 36 53 45" fill="none" stroke="#1b1416" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M67 45 Q78 36 92 44" fill="none" stroke="#1b1416" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="42" cy="51" r="4" fill="#1b1416" />
+      <circle cx="78" cy="51" r="4" fill="#1b1416" />
+      <path d="M58 52 L54 67 L63 68" fill="none" stroke="#1b1416" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M26 76 Q60 98 94 74 Q82 92 60 92 Q38 92 26 76 Z" fill="#1b1416" />
+      <path d="M34 80 L40 87 M46 83 L50 90 M58 84 L60 91 M70 83 L74 90 M82 80 L86 87" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+    </svg></div>
             <span class="etiqueta">Humor · Remix</span>
             <h3>Memes y Remix</h3>
           </div>
@@ -311,11 +322,22 @@
             <p>Funcionan como un dialecto visual rápido: condensan emociones complejas, ironía y referencias compartidas en segundos.</p>
             <h4>Ejemplos y casos reales</h4>
             <ul>
+              <li><strong>Trollface y cómics de internet:</strong> personajes y plantillas clásicas de foros que se convirtieron en un lenguaje universal de bromas, ironía y troleo.</li>
               <li><strong>Plantillas visuales reutilizables:</strong> fotogramas o escenas de películas y series adaptados a chistes sobre estudio, trabajo o vida diaria.</li>
               <li><strong>Humor local y referencias compartidas:</strong> variaciones que mezclan modismos, cultura pop y situaciones reconocibles al instante.</li>
             </ul>
             <h4>Claves del fenómeno</h4>
             <div class="obras">
+              <figure><div class="imagen meme-arte"><svg viewBox="0 0 120 120" width="84%" height="84%" role="img" aria-label="Ilustración estilo Trollface">
+      <ellipse cx="60" cy="60" rx="44" ry="48" fill="#ffffff" stroke="#1b1416" stroke-width="4" />
+      <path d="M28 44 Q42 36 53 45" fill="none" stroke="#1b1416" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M67 45 Q78 36 92 44" fill="none" stroke="#1b1416" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="42" cy="51" r="4" fill="#1b1416" />
+      <circle cx="78" cy="51" r="4" fill="#1b1416" />
+      <path d="M58 52 L54 67 L63 68" fill="none" stroke="#1b1416" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M26 76 Q60 98 94 74 Q82 92 60 92 Q38 92 26 76 Z" fill="#1b1416" />
+      <path d="M34 80 L40 87 M46 83 L50 90 M58 84 L60 91 M70 83 L74 90 M82 80 L86 87" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+    </svg></div><figcaption>Trollface: icono clásico de memes y bromas en red</figcaption></figure>
               <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Transformación de referencias" onerror="this.remove()"></div><figcaption>Reinterpretación constante de escenas, gestos y formatos</figcaption></figure>
               <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Creación visual rápida" onerror="this.remove()"></div><figcaption>Humor colaborativo que nace y muta en comunidad</figcaption></figure>
             </div>
@@ -324,23 +346,51 @@
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Tendencias sonoras y retos" onerror="this.remove()"></div>
-            <span class="etiqueta">Audio · Viralidad</span>
-            <h3>Trends y Audio</h3>
+            <div class="imagen tarjeta-tema"><svg viewBox="0 0 200 220" width="100%" height="100%" role="img" aria-label="Trend viral 67">
+      <defs>
+        <linearGradient id="bg67" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6B2737"/>
+          <stop offset="100%" stop-color="#2c1118"/>
+        </linearGradient>
+      </defs>
+      <rect width="200" height="220" fill="url(#bg67)"/>
+      <circle cx="100" cy="105" r="74" fill="none" stroke="#C48893" stroke-width="2" stroke-dasharray="6 5" opacity="0.7"/>
+      <text x="100" y="52" text-anchor="middle" fill="#F5F0E8" font-family="Cinzel, Georgia, serif" font-size="13" letter-spacing="3">TREND VIRAL</text>
+      <text x="100" y="132" text-anchor="middle" fill="#F5F0E8" font-family="Cinzel, Georgia, serif" font-size="76" font-weight="700">6-7</text>
+      <rect x="44" y="154" width="112" height="24" rx="12" fill="#6B6B44"/>
+      <text x="100" y="170" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="11" font-weight="bold">AUDIO &amp; EDITS</text>
+    </svg></div>
+            <span class="etiqueta">Audio · Trend 6-7</span>
+            <h3>Trends y Audio (6-7)</h3>
           </div>
           <div class="detalle" hidden>
-            <h3>Trends y Cultura del Audio</h3>
+            <h3>Trends, Audio Viral y el Fenómeno "6-7"</h3>
             <h4>¿Qué es?</h4>
-            <p>Dinámicas repetibles en las que miles de personas usan un mismo fragmento de audio, estructura narrativa o encuadre para aportar su propia versión.</p>
+            <p>Dinámicas repetibles donde un fragmento de audio, una cifra o un gesto —como el trend viral del <strong>"6-7"</strong>— se convierte en remate universal para clips, edits deportivos y humor cotidiano.</p>
             <h4>¿Por qué marcan época?</h4>
-            <p>Convierten una canción, diálogo o efecto sonoro en hilo conductor global y permiten que canciones clásicas o independientes vuelvan a sonar masivamente.</p>
+            <p>Demuestran cómo un sonido o frase corta salta de una canción o clip aislado a convertirse en código compartido por millones de jóvenes en cuestión de días.</p>
             <h4>Ejemplos y casos reales</h4>
             <ul>
-              <li><strong>Rescate de temas musicales:</strong> canciones de décadas pasadas o artistas independientes que regresan a listas por acompañar videos creativos.</li>
+              <li><strong>El trend del "6-7" (Six-Seven):</strong> nacido de un corte musical y edits de baloncesto, pasó a usarse como reacción humorística cada vez que aparecen los números 6 y 7 en clase, juegos o conversaciones.</li>
+              <li><strong>Rescate de temas musicales:</strong> canciones de décadas pasadas o artistas independientes que vuelven a sonar masivamente al acompañar videos creativos.</li>
               <li><strong>Remates sonoros y montaje sincronizado:</strong> cortes de audio usados para rematar chistes, transiciones o historias breves.</li>
             </ul>
             <h4>Claves del fenómeno</h4>
             <div class="obras">
+              <figure><div class="imagen tarjeta-tema"><svg viewBox="0 0 200 220" width="100%" height="100%" role="img" aria-label="Trend viral 67">
+      <defs>
+        <linearGradient id="bg67" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6B2737"/>
+          <stop offset="100%" stop-color="#2c1118"/>
+        </linearGradient>
+      </defs>
+      <rect width="200" height="220" fill="url(#bg67)"/>
+      <circle cx="100" cy="105" r="74" fill="none" stroke="#C48893" stroke-width="2" stroke-dasharray="6 5" opacity="0.7"/>
+      <text x="100" y="52" text-anchor="middle" fill="#F5F0E8" font-family="Cinzel, Georgia, serif" font-size="13" letter-spacing="3">TREND VIRAL</text>
+      <text x="100" y="132" text-anchor="middle" fill="#F5F0E8" font-family="Cinzel, Georgia, serif" font-size="76" font-weight="700">6-7</text>
+      <rect x="44" y="154" width="112" height="24" rx="12" fill="#6B6B44"/>
+      <text x="100" y="170" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="11" font-weight="bold">AUDIO &amp; EDITS</text>
+    </svg></div><figcaption>Trend "6-7": ejemplo de cómo un audio y una cifra se vuelven código viral</figcaption></figure>
               <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Ritmo y tendencia" onerror="this.remove()"></div><figcaption>Un mismo audio contado desde decenas de miradas distintas</figcaption></figure>
               <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="Descubrimiento musical" onerror="this.remove()"></div><figcaption>Puente directo entre descubrimientos sonoros y cultura visual</figcaption></figure>
             </div>
@@ -441,23 +491,65 @@
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" alt="Creadores visuales y fotografía" onerror="this.remove()"></div>
-            <span class="etiqueta">Imagen · Estilo</span>
+            <div class="imagen tarjeta-tema"><svg viewBox="0 0 200 220" width="100%" height="100%" role="img" aria-label="Referente visual estilo Fernanfloo">
+      <defs>
+        <linearGradient id="bgFernan" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2e7d32"/>
+          <stop offset="100%" stop-color="#1b4332"/>
+        </linearGradient>
+      </defs>
+      <rect width="200" height="220" fill="url(#bgFernan)"/>
+      <!-- Gorra verde estilo icónico -->
+      <path d="M58 76 Q100 42 142 76 Z" fill="#4caf50" stroke="#111" stroke-width="3"/>
+      <rect x="92" y="70" width="60" height="10" rx="5" fill="#2e7d32" stroke="#111" stroke-width="2.5"/>
+      <!-- Rostro estilizado -->
+      <circle cx="100" cy="102" r="32" fill="#f2c6a0" stroke="#111" stroke-width="3"/>
+      <circle cx="89" cy="98" r="3.5" fill="#111"/>
+      <circle cx="111" cy="98" r="3.5" fill="#111"/>
+      <path d="M87 112 Q100 124 113 112" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+      <!-- Etiqueta inferior -->
+      <rect x="26" y="152" width="148" height="44" rx="8" fill="#111814" opacity="0.88"/>
+      <text x="100" y="171" text-anchor="middle" fill="#81c784" font-family="Cinzel, Georgia, serif" font-size="13" font-weight="700">FERNANFLOO</text>
+      <text x="100" y="187" text-anchor="middle" fill="#F5F0E8" font-family="Georgia, serif" font-size="9.5">EDICIÓN DINÁMICA &amp; VFX</text>
+    </svg></div>
+            <span class="etiqueta">Imagen · Edición</span>
             <h3>Creadores Visuales</h3>
           </div>
           <div class="detalle" hidden>
-            <h3>Creadores Visuales, Fotografía y Diseño</h3>
+            <h3>Creadores Visuales, Edición Dinámica y Diseño</h3>
             <h4>¿Qué hacen?</h4>
-            <p>Experimentan con color, iluminación, fotografía, animación, diseño gráfico y dirección de arte para construir universos visuales propios.</p>
+            <p>Experimentan con montaje rápido, efectos visuales (VFX), pantalla verde, fotografía, animación y dirección de arte para construir un sello visual inconfundible.</p>
             <h4>Su aporte cultural</h4>
-            <p>Demostraron que una propuesta visual honesta y constante puede destacar incluso con recursos sencillos o independientes.</p>
+            <p>Demostraron que una identidad visual propia —desde el ritmo de edición hasta una paleta o personaje reconocible— marca generaciones enteras en internet.</p>
             <h4>Ejemplos y casos reales</h4>
             <ul>
+              <li><strong>Fernanfloo y la edición expresiva:</strong> referente histórico en Latinoamérica por convertir cortes rápidos, efectos de sonido, pantalla verde y su estética verde en un lenguaje visual propio.</li>
               <li><strong>Portafolios vivos en redes:</strong> ilustradores, fotógrafos y diseñadores que muestran procesos, bocetos y resultados finales.</li>
               <li><strong>Animación y dirección de arte independiente:</strong> piezas cortas con identidad propia que circulan sin depender de grandes estudios.</li>
             </ul>
             <h4>Formatos habituales</h4>
             <div class="obras">
+              <figure><div class="imagen tarjeta-tema"><svg viewBox="0 0 200 220" width="100%" height="100%" role="img" aria-label="Referente visual estilo Fernanfloo">
+      <defs>
+        <linearGradient id="bgFernan" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2e7d32"/>
+          <stop offset="100%" stop-color="#1b4332"/>
+        </linearGradient>
+      </defs>
+      <rect width="200" height="220" fill="url(#bgFernan)"/>
+      <!-- Gorra verde estilo icónico -->
+      <path d="M58 76 Q100 42 142 76 Z" fill="#4caf50" stroke="#111" stroke-width="3"/>
+      <rect x="92" y="70" width="60" height="10" rx="5" fill="#2e7d32" stroke="#111" stroke-width="2.5"/>
+      <!-- Rostro estilizado -->
+      <circle cx="100" cy="102" r="32" fill="#f2c6a0" stroke="#111" stroke-width="3"/>
+      <circle cx="89" cy="98" r="3.5" fill="#111"/>
+      <circle cx="111" cy="98" r="3.5" fill="#111"/>
+      <path d="M87 112 Q100 124 113 112" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+      <!-- Etiqueta inferior -->
+      <rect x="26" y="152" width="148" height="44" rx="8" fill="#111814" opacity="0.88"/>
+      <text x="100" y="171" text-anchor="middle" fill="#81c784" font-family="Cinzel, Georgia, serif" font-size="13" font-weight="700">FERNANFLOO</text>
+      <text x="100" y="187" text-anchor="middle" fill="#F5F0E8" font-family="Georgia, serif" font-size="9.5">EDICIÓN DINÁMICA &amp; VFX</text>
+    </svg></div><figcaption>Fernanfloo: edición frenética, efectos visuales y estética verde icónica</figcaption></figure>
               <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" alt="Cámara y encuadre" onerror="this.remove()"></div><figcaption>Búsqueda de encuadre, luz y color con sello personal</figcaption></figure>
               <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Proceso creativo" onerror="this.remove()"></div><figcaption>Bocetos, experimentos y series visuales en evolución</figcaption></figure>
             </div>
@@ -466,23 +558,65 @@
 
         <article class="artista">
           <div class="flota">
-            <div class="imagen"><img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80" alt="Streaming en vivo y conversación" onerror="this.remove()"></div>
+            <div class="imagen tarjeta-tema"><svg viewBox="0 0 200 220" width="100%" height="100%" role="img" aria-label="Referente de charlas y podcasts Farid Dieck">
+      <defs>
+        <linearGradient id="bgFarid" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3b262a"/>
+          <stop offset="100%" stop-color="#1d1315"/>
+        </linearGradient>
+      </defs>
+      <rect width="200" height="220" fill="url(#bgFarid)"/>
+      <!-- Micrófono de podcast y ondas -->
+      <rect x="88" y="44" width="24" height="44" rx="12" fill="#C48893" stroke="#F5F0E8" stroke-width="2"/>
+      <path d="M78 72 A22 22 0 0 0 122 72" fill="none" stroke="#F5F0E8" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="100" y1="94" x2="100" y2="116" stroke="#F5F0E8" stroke-width="2.5"/>
+      <line x1="84" y1="116" x2="116" y2="116" stroke="#F5F0E8" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Ondas laterales -->
+      <path d="M62 56 Q54 68 62 80" fill="none" stroke="#C48893" stroke-width="2" stroke-linecap="round"/>
+      <path d="M138 56 Q146 68 138 80" fill="none" stroke="#C48893" stroke-width="2" stroke-linecap="round"/>
+      <!-- Etiqueta inferior -->
+      <rect x="24" y="144" width="152" height="48" rx="8" fill="#6B2737"/>
+      <text x="100" y="165" text-anchor="middle" fill="#F5F0E8" font-family="Cinzel, Georgia, serif" font-size="13" font-weight="700">FARID DIECK</text>
+      <text x="100" y="182" text-anchor="middle" fill="#E8E0D0" font-family="Georgia, serif" font-size="9.5">CHARLAS, CINE Y PODCAST</text>
+    </svg></div>
             <span class="etiqueta">En Vivo · Diálogo</span>
             <h3>Streaming y Charlas</h3>
           </div>
           <div class="detalle" hidden>
-            <h3>Transmisiones en Vivo y Conversación</h3>
+            <h3>Streaming, Podcasts y Charlas Reflexivas</h3>
             <h4>¿Qué hacen?</h4>
-            <p>Construyen espacios en directo donde la charla, el juego, el comentario en tiempo real y el chat de la audiencia forman parte del mismo espectáculo.</p>
+            <p>Construyen espacios de conversación —en directo o en formato podcast— donde las historias, el análisis de películas, la filosofía cotidiana y el diálogo con la audiencia son el centro.</p>
             <h4>Su aporte cultural</h4>
-            <p>Recuperaron la espontaneidad del encuentro en vivo y convirtieron la conversación cotidiana en un formato de entretenimiento y comunidad.</p>
+            <p>Demostraron que internet también tiene espacio para la pausa, la empatía y las conversaciones profundas que conectan emocionalmente con millones de personas.</p>
             <h4>Ejemplos y casos reales</h4>
             <ul>
-              <li><strong>Directos participativos y chat en vivo:</strong> transmisiones donde las preguntas, bromas y reacciones del público guían el ritmo.</li>
-              <li><strong>Sesiones creativas y charlas abiertas:</strong> espacios para comentar lanzamientos, dibujar, programar o conversar sin guion rígido.</li>
+              <li><strong>Farid Dieck y la narrativa reflexiva:</strong> referente por sus análisis de cine, mensajes humanos y charlas en podcasts donde conecta historias cotidianas con reflexión personal.</li>
+              <li><strong>Directos participativos y chat en vivo:</strong> transmisiones donde las preguntas, historias y reacciones del público guían la conversación.</li>
+              <li><strong>Tertulias y entrevistas abiertas:</strong> espacios de diálogo largo donde creadores e invitados conversan sin prisa.</li>
             </ul>
             <h4>Formatos habituales</h4>
             <div class="obras">
+              <figure><div class="imagen tarjeta-tema"><svg viewBox="0 0 200 220" width="100%" height="100%" role="img" aria-label="Referente de charlas y podcasts Farid Dieck">
+      <defs>
+        <linearGradient id="bgFarid" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3b262a"/>
+          <stop offset="100%" stop-color="#1d1315"/>
+        </linearGradient>
+      </defs>
+      <rect width="200" height="220" fill="url(#bgFarid)"/>
+      <!-- Micrófono de podcast y ondas -->
+      <rect x="88" y="44" width="24" height="44" rx="12" fill="#C48893" stroke="#F5F0E8" stroke-width="2"/>
+      <path d="M78 72 A22 22 0 0 0 122 72" fill="none" stroke="#F5F0E8" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="100" y1="94" x2="100" y2="116" stroke="#F5F0E8" stroke-width="2.5"/>
+      <line x1="84" y1="116" x2="116" y2="116" stroke="#F5F0E8" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Ondas laterales -->
+      <path d="M62 56 Q54 68 62 80" fill="none" stroke="#C48893" stroke-width="2" stroke-linecap="round"/>
+      <path d="M138 56 Q146 68 138 80" fill="none" stroke="#C48893" stroke-width="2" stroke-linecap="round"/>
+      <!-- Etiqueta inferior -->
+      <rect x="24" y="144" width="152" height="48" rx="8" fill="#6B2737"/>
+      <text x="100" y="165" text-anchor="middle" fill="#F5F0E8" font-family="Cinzel, Georgia, serif" font-size="13" font-weight="700">FARID DIECK</text>
+      <text x="100" y="182" text-anchor="middle" fill="#E8E0D0" font-family="Georgia, serif" font-size="9.5">CHARLAS, CINE Y PODCAST</text>
+    </svg></div><figcaption>Farid Dieck: charlas, análisis de historias y conversación en podcast</figcaption></figure>
               <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80" alt="Micrófono y transmisión" onerror="this.remove()"></div><figcaption>Interacción directa entre anfitrión y comunidad en vivo</figcaption></figure>
               <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Conversación en equipo" onerror="this.remove()"></div><figcaption>Tertulias, entrevistas y proyectos colaborativos</figcaption></figure>
             </div>
