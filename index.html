@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumina — Museo de las Artes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --guinda: #6B2737;   /* Vino */
+      --crema: #F5F0E8;    /* Marfil */
+      --beige: #E8E0D0;    /* Marfil un poco más oscuro */
+      --rosa: #C48893;     /* Rosa antiguo */
+      --oliva: #6B6B44;    /* Oliva */
+      --texto: #4a3236;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--crema);
+      color: var(--texto);
+      font-family: Georgia, serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cinzel', Georgia, serif;
+      color: var(--guinda);
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    /* MENÚ */
+    .barra {
+      background: var(--guinda);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 6vw;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+    .logo small {
+      font-family: Georgia, serif;
+      font-size: 0.75rem;
+      font-weight: normal;
+      margin-left: 8px;
+    }
+    .barra nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .barra nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      transition: background 0.25s ease;
+    }
+    .barra nav a:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+    .barra nav a.activo {
+      background: var(--rosa);
+      color: var(--guinda);
+      font-weight: bold;
+    }
+
+    /* PORTADA */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      padding: 60px 6vw 44px;
+    }
+    .subtitulo-eje {
+      display: inline-block;
+      background: var(--oliva);
+      color: #fff;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      line-height: 1.15;
+    }
+    .acciones-hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .boton {
+      display: inline-block;
+      background: var(--guinda);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 24px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .boton:hover {
+      background: var(--oliva);
+      transform: translateY(-2px);
+    }
+    .boton-secundario {
+      background: transparent;
+      color: var(--guinda);
+      border: 2px solid var(--guinda);
+    }
+    .boton-secundario:hover {
+      background: var(--beige);
+      color: var(--guinda);
+    }
+
+    /* RECUADRO DE IMAGEN */
+    .imagen {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border: 2px solid var(--rosa);
+      border-radius: 8px;
+      overflow: hidden;
+      background:
+        linear-gradient(to top right, transparent calc(50% - 1px), var(--rosa) 50%, transparent calc(50% + 1px)),
+        linear-gradient(to bottom right, transparent calc(50% - 1px), var(--rosa) 50%, transparent calc(50% + 1px)),
+        var(--beige);
+    }
+    .imagen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* SALAS DEL MUSEO */
+    .seccion {
+      padding: 28px 6vw 36px;
+    }
+    .encabezado-seccion {
+      max-width: 720px;
+      margin-bottom: 26px;
+    }
+    .encabezado-seccion p {
+      margin: 0;
+    }
+
+    .grid-salas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .tarjeta-sala {
+      background: #fff;
+      border: 2px solid var(--rosa);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(60, 20, 30, 0.06);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tarjeta-sala:hover {
+      transform: translateY(-5px);
+      border-color: var(--guinda);
+      box-shadow: 0 14px 28px rgba(107, 39, 55, 0.14);
+    }
+    .tarjeta-sala .imagen {
+      margin-bottom: 14px;
+    }
+    .etiqueta {
+      display: inline-block;
+      background: var(--oliva);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+    .tarjeta-sala h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+    .tarjeta-sala p {
+      margin: 0 0 16px;
+      font-size: 0.92rem;
+    }
+    .enlace-sala {
+      color: var(--guinda);
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 0.92rem;
+      margin-top: auto;
+    }
+    .enlace-sala:hover {
+      color: var(--oliva);
+      text-decoration: underline;
+    }
+
+    /* PIE DE PÁGINA */
+    footer {
+      background: var(--guinda);
+      color: #fff;
+      padding: 36px 6vw 24px;
+      font-size: 0.9rem;
+      margin-top: 32px;
+    }
+    .pie-contenido {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .pie-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .pie-links a {
+      color: var(--crema);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-size: 0.88rem;
+    }
+    .pie-links a:hover {
+      color: var(--rosa);
+    }
+    .pie {
+      text-align: center;
+      margin: 18px 0 0;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .barra { justify-content: center; text-align: center; }
+      .barra nav { justify-content: center; }
+      .hero { grid-template-columns: 1fr; padding: 36px 6vw 24px; gap: 24px; }
+      .hero h1 { font-size: 1.9rem; }
+      .pie-contenido { justify-content: center; text-align: center; }
+      .pie-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MENÚ UNIFICADO -->
+  <header class="barra">
+    <a href="index.html" class="logo">Lumina <small>Museo de las Artes</small></a>
+    <nav aria-label="Navegación principal">
+      <a href="index.html" class="activo">Inicio</a>
+      <a href="musica.html">Música</a>
+      <a href="espacio%20del%20arte.html">Arte</a>
+      <a href="espacio%20de%20moda.html">Moda</a>
+      <a href="cine.html">Cine</a>
+      <a href="redes.html">Redes</a>
+      <a href="nosotros.html">Nosotros</a>
+    </nav>
+  </header>
+
+  <!-- PORTADA -->
+  <section class="hero">
+    <div>
+      <span class="subtitulo-eje">Exhibición Cultural Interactiva</span>
+      <h1>Lumina · Museo de las Artes</h1>
+      <p>Un recorrido virtual por distintas disciplinas y expresiones que han marcado época: música, artes visuales y escénicas, moda, cine y cultura digital.</p>
+      <div class="acciones-hero">
+        <a href="#salas" class="boton">Explorar salas</a>
+        <a href="nosotros.html" class="boton boton-secundario">Conocer al equipo</a>
+      </div>
+    </div>
+    <div class="imagen">
+      <img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1000&q=80" alt="Galería y exhibición artística en Lumina" onerror="this.remove()">
+    </div>
+  </section>
+
+  <!-- SALAS DEL MUSEO -->
+  <section class="seccion" id="salas">
+    <div class="encabezado-seccion">
+      <h2>Salas de Exhibición</h2>
+      <p>Selecciona cualquiera de las salas del museo para explorar referentes, obras, movimientos y espacios interactivos.</p>
+    </div>
+
+    <div class="grid-salas">
+      <article class="tarjeta-sala">
+        <div>
+          <div class="imagen">
+            <img src="https://elsurco.ec/wp-content/uploads/2026/09/el-surco-tienda-vinilos-1200x1200.webp" alt="Sala de Música" onerror="this.remove()">
+          </div>
+          <span class="etiqueta">Sonido y Pop</span>
+          <h3>Sala de Música</h3>
+          <p>Leyendas, álbumes icónicos y movimientos sonoros que transformaron la historia de la música popular.</p>
+        </div>
+        <a href="musica.html" class="enlace-sala">Entrar a Música →</a>
+      </article>
+
+      <article class="tarjeta-sala">
+        <div>
+          <div class="imagen">
+            <img src="https://i.pinimg.com/736x/d0/ac/35/d0ac352038ebf0d9f4e9827083194f9a.jpg" alt="Rincón del Arte" onerror="this.remove()">
+          </div>
+          <span class="etiqueta">Visual y Escénico</span>
+          <h3>Rincón del Arte</h3>
+          <p>Pintura, escultura y danza a través de creadores y piezas que amplían la mirada más allá del lienzo.</p>
+        </div>
+        <a href="espacio%20del%20arte.html" class="enlace-sala">Entrar a Arte →</a>
+      </article>
+
+      <article class="tarjeta-sala">
+        <div>
+          <div class="imagen">
+            <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=80" alt="Espacio de Moda" onerror="this.remove()">
+          </div>
+          <span class="etiqueta">Estilo y Textil</span>
+          <h3>Espacio de Moda</h3>
+          <p>Salas temáticas sobre producción, segmentos, estilos, ocasiones, complementos y combinación interactiva de looks.</p>
+        </div>
+        <a href="espacio%20de%20moda.html" class="enlace-sala">Entrar a Moda →</a>
+      </article>
+
+      <article class="tarjeta-sala">
+        <div>
+          <div class="imagen">
+            <img src="https://st4.depositphotos.com/1942393/19619/i/450/depositphotos_196198694-stock-photo-movie-camera-reel-film-smoke.jpg" alt="Sala de Cine" onerror="this.remove()">
+          </div>
+          <span class="etiqueta">Pantalla Grande y Chica</span>
+          <h3>Sala de Cine</h3>
+          <p>Directores de culto, películas emblemáticas y series que marcaron época en el audiovisual.</p>
+        </div>
+        <a href="cine.html" class="enlace-sala">Entrar a Cine →</a>
+      </article>
+
+      <article class="tarjeta-sala">
+        <div>
+          <div class="imagen">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Redes y Cultura Digital" onerror="this.remove()">
+          </div>
+          <span class="etiqueta">Internet y Comunidad</span>
+          <h3>Redes y Cultura Digital</h3>
+          <p>Evolución de la web, tendencias, memes, audio, estética digital y creadores en red.</p>
+        </div>
+        <a href="redes.html" class="enlace-sala">Entrar a Redes →</a>
+      </article>
+
+      <article class="tarjeta-sala">
+        <div>
+          <div class="imagen">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Nosotros" onerror="this.remove()">
+          </div>
+          <span class="etiqueta">Equipo del Proyecto</span>
+          <h3>Nosotros</h3>
+          <p>Conoce el propósito de Lumina y a los integrantes responsables de cada sección del museo.</p>
+        </div>
+        <a href="nosotros.html" class="enlace-sala">Ir a Nosotros →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="pie-contenido">
+      <div><strong>Lumina · Museo de las Artes</strong></div>
+      <div class="pie-links">
+        <a href="musica.html">Música</a>
+        <a href="espacio%20del%20arte.html">Arte</a>
+        <a href="espacio%20de%20moda.html">Moda</a>
+        <a href="cine.html">Cine</a>
+        <a href="redes.html">Redes</a>
+        <a href="nosotros.html">Nosotros</a>
+      </div>
+    </div>
+    <p class="pie">Lumina · Museo de las Artes · Proyecto Colaborativo UTP</p>
+  </footer>
+
+</body>
+</html>
