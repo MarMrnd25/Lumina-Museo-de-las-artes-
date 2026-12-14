@@ -31,7 +31,7 @@
       margin: 0 0 12px;
     }
 
-    /* MENÚ SUPERIOR (rutas relativas desde /nosotros/) */
+    /* MENÚ SUPERIOR */
     .barra {
       background: var(--guinda);
       color: #fff;
@@ -163,12 +163,17 @@
       margin: 0 0 14px;
       font-size: 0.92rem;
     }
+    .enlaces-sala {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: auto;
+    }
     .enlace-sala {
       color: var(--guinda);
       font-weight: bold;
       text-decoration: none;
       font-size: 0.9rem;
-      margin-top: auto;
     }
     .enlace-sala:hover {
       text-decoration: underline;
@@ -192,7 +197,6 @@
 </head>
 <body>
 
-  <!-- MENÚ SUPERIOR -->
   <header class="barra">
     <a href="../index.html" class="logo">Lumina <small>Museo de las Artes</small></a>
     <nav aria-label="Navegación principal">
@@ -207,20 +211,17 @@
   </header>
 
   <main class="contenedor">
-    <!-- PRESENTACIÓN -->
     <section class="caja hero-nosotros">
       <h1>Sobre Lumina</h1>
       <p><strong>Lumina · Museo de las Artes</strong> es una exhibición web colaborativa donde cada sala explora una expresión cultural que ha marcado época. Nuestro equipo reunió distintas miradas para construir un recorrido visual e interactivo.</p>
       <a href="../index.html" class="boton">Volver a la página principal</a>
     </section>
 
-    <!-- EQUIPO DE DESARROLLADORES -->
     <section class="caja">
       <h2>Desarrolladores</h2>
       <p>Conoce a quienes desarrollaron cada sección y sala del museo:</p>
 
       <div class="grid-equipo">
-        <!-- PÁGINA PRINCIPAL -->
         <article class="tarjeta-dev">
           <div>
             <div class="avatar">EE</div>
@@ -228,10 +229,11 @@
             <h3>Emily Escobar</h3>
             <p>Desarrollo de la página principal del museo.</p>
           </div>
-          <a href="../index.html" class="enlace-sala">Ver Página Principal →</a>
+          <div class="enlaces-sala">
+            <a href="../index.html" class="enlace-sala">Ver Página Principal →</a>
+          </div>
         </article>
 
-        <!-- EL ESPACIO DE ARTE Y MODA -->
         <article class="tarjeta-dev">
           <div>
             <div class="avatar">EM</div>
@@ -239,10 +241,12 @@
             <h3>Evelyn Mata</h3>
             <p>Desarrollo de las secciones de El Espacio de Arte y Moda.</p>
           </div>
-          <a href="../espacio-del-arte.html" class="enlace-sala">Visitar Espacio de Arte →</a>
+          <div class="enlaces-sala">
+            <a href="../espacio-del-arte.html" class="enlace-sala">Visitar Espacio de Arte →</a>
+            <a href="../moda.html" class="enlace-sala">Visitar Moda →</a>
+          </div>
         </article>
 
-        <!-- CINE -->
         <article class="tarjeta-dev">
           <div>
             <div class="avatar">HC</div>
@@ -250,10 +254,11 @@
             <h3>Héctor Castillo</h3>
             <p>Desarrollo de la sala de Cine.</p>
           </div>
-          <a href="../cine.html" class="enlace-sala">Visitar Cine →</a>
+          <div class="enlaces-sala">
+            <a href="../cine.html" class="enlace-sala">Visitar Cine →</a>
+          </div>
         </article>
 
-        <!-- MÚSICA -->
         <article class="tarjeta-dev">
           <div>
             <div class="avatar">MM</div>
@@ -261,10 +266,11 @@
             <h3>Mariel Miranda</h3>
             <p>Desarrollo de la sala de Música.</p>
           </div>
-          <a href="../musica.html" class="enlace-sala">Visitar Música →</a>
+          <div class="enlaces-sala">
+            <a href="../musica.html" class="enlace-sala">Visitar Música →</a>
+          </div>
         </article>
 
-        <!-- REDES Y CULTURA SOCIAL -->
         <article class="tarjeta-dev">
           <div>
             <div class="avatar">AR</div>
@@ -272,7 +278,9 @@
             <h3>Alfredo Reigosa</h3>
             <p>Desarrollo de la sección de Redes y Cultura Social.</p>
           </div>
-          <a href="../redes.html" class="enlace-sala">Visitar Redes y Cultura Social →</a>
+          <div class="enlaces-sala">
+            <a href="../redes.html" class="enlace-sala">Visitar Redes y Cultura Social →</a>
+          </div>
         </article>
       </div>
     </section>
