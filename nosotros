@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nosotros — Lumina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --guinda: #6B2737;
+      --crema: #F5F0E8;
+      --beige: #E8E0D0;
+      --rosa: #C48893;
+      --oliva: #6B6B44;
+      --texto: #4a3236;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--crema);
+      color: var(--texto);
+      font-family: Georgia, serif;
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      font-family: 'Cinzel', Georgia, serif;
+      color: var(--guinda);
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    /* MENÚ SUPERIOR (rutas relativas desde /nosotros/) */
+    .barra {
+      background: var(--guinda);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 6vw;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+    .logo small {
+      font-family: Georgia, serif;
+      font-size: 0.75rem;
+      font-weight: normal;
+      margin-left: 8px;
+    }
+    .barra nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .barra nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    .barra nav a:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+    .barra nav a.activo {
+      background: var(--rosa);
+      color: var(--guinda);
+      font-weight: bold;
+    }
+
+    /* CONTENIDO PRINCIPAL */
+    .contenedor {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 6vw 32px;
+    }
+    .caja {
+      background: #fff;
+      border: 2px solid var(--rosa);
+      border-radius: 8px;
+      padding: 28px;
+      margin-bottom: 26px;
+      box-shadow: 0 10px 24px rgba(60, 20, 30, 0.06);
+    }
+    .hero-nosotros h1 {
+      font-size: 2.2rem;
+      line-height: 1.15;
+    }
+    .boton {
+      display: inline-block;
+      background: var(--guinda);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+    .boton:hover {
+      background: var(--oliva);
+    }
+
+    /* TARJETAS DEL EQUIPO */
+    .grid-equipo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 18px;
+    }
+    .tarjeta-dev {
+      background: var(--crema);
+      border: 1.5px solid var(--rosa);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--guinda);
+      color: #fff;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      border: 2px solid var(--rosa);
+    }
+    .etiqueta {
+      display: inline-block;
+      background: var(--oliva);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+    .tarjeta-dev h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      text-transform: none;
+      font-family: Georgia, serif;
+    }
+    .tarjeta-dev p {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+    }
+    .enlace-sala {
+      color: var(--guinda);
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+    .enlace-sala:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: var(--guinda);
+      color: #fff;
+      padding: 32px 6vw 22px;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-nosotros h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MENÚ SUPERIOR -->
+  <header class="barra">
+    <a href="../index.html" class="logo">Lumina <small>Museo de las Artes</small></a>
+    <nav aria-label="Navegación principal">
+      <a href="../index.html">Inicio</a>
+      <a href="../musica.html">Música</a>
+      <a href="../espacio-del-arte.html">Arte</a>
+      <a href="../moda.html">Moda</a>
+      <a href="../cine.html">Cine</a>
+      <a href="../redes.html">Redes</a>
+      <a href="index.html" class="activo">Nosotros</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <!-- PRESENTACIÓN -->
+    <section class="caja hero-nosotros">
+      <h1>Sobre Lumina</h1>
+      <p><strong>Lumina · Museo de las Artes</strong> es una exhibición web colaborativa donde cada sala explora una expresión cultural que ha marcado época. Nuestro equipo reunió distintas miradas para construir un recorrido visual e interactivo.</p>
+      <a href="../index.html" class="boton">Volver a la página principal</a>
+    </section>
+
+    <!-- EQUIPO DE DESARROLLADORES -->
+    <section class="caja">
+      <h2>Desarrolladores</h2>
+      <p>Conoce a quienes desarrollaron cada sección y sala del museo:</p>
+
+      <div class="grid-equipo">
+        <!-- PÁGINA PRINCIPAL -->
+        <article class="tarjeta-dev">
+          <div>
+            <div class="avatar">EE</div>
+            <span class="etiqueta">Página Principal</span>
+            <h3>Emily Escobar</h3>
+            <p>Desarrollo de la página principal del museo.</p>
+          </div>
+          <a href="../index.html" class="enlace-sala">Ver Página Principal →</a>
+        </article>
+
+        <!-- EL ESPACIO DE ARTE Y MODA -->
+        <article class="tarjeta-dev">
+          <div>
+            <div class="avatar">EM</div>
+            <span class="etiqueta">El Espacio de Arte · Moda</span>
+            <h3>Evelyn Mata</h3>
+            <p>Desarrollo de las secciones de El Espacio de Arte y Moda.</p>
+          </div>
+          <a href="../espacio-del-arte.html" class="enlace-sala">Visitar Espacio de Arte →</a>
+        </article>
+
+        <!-- CINE -->
+        <article class="tarjeta-dev">
+          <div>
+            <div class="avatar">HC</div>
+            <span class="etiqueta">Cine</span>
+            <h3>Héctor Castillo</h3>
+            <p>Desarrollo de la sala de Cine.</p>
+          </div>
+          <a href="../cine.html" class="enlace-sala">Visitar Cine →</a>
+        </article>
+
+        <!-- MÚSICA -->
+        <article class="tarjeta-dev">
+          <div>
+            <div class="avatar">MM</div>
+            <span class="etiqueta">Música</span>
+            <h3>Mariel Miranda</h3>
+            <p>Desarrollo de la sala de Música.</p>
+          </div>
+          <a href="../musica.html" class="enlace-sala">Visitar Música →</a>
+        </article>
+
+        <!-- REDES Y CULTURA SOCIAL -->
+        <article class="tarjeta-dev">
+          <div>
+            <div class="avatar">AR</div>
+            <span class="etiqueta">Redes y Cultura Social</span>
+            <h3>Alfredo Reigosa</h3>
+            <p>Desarrollo de la sección de Redes y Cultura Social.</p>
+          </div>
+          <a href="../redes.html" class="enlace-sala">Visitar Redes y Cultura Social →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Lumina · Museo de las Artes · Proyecto Colaborativo UTP
+  </footer>
+
+</body>
+</html>
