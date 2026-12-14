@@ -32,8 +32,8 @@
     .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 50px 6vw 36px; }
     .hero h1 { font-size: 2.3rem; }
     .subtitulo-eje { display: inline-block; background: var(--oliva); color: #fff; font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
-    .boton { display: inline-block; background: var(--guinda); color: #fff; padding: 10px 20px; border-radius: 4px; text-decoration: none; margin-top: 10px; border: none; font-family: Georgia, serif; font-size: 0.95rem; cursor: pointer; }
-    .boton:hover { opacity: 0.88; }
+    .boton { display: inline-block; background: var(--guinda); color: #fff; padding: 10px 22px; border-radius: 24px; text-decoration: none; margin-top: 10px; border: none; font-family: Georgia, serif; font-size: 0.95rem; cursor: pointer; transition: transform 0.2s, background 0.2s; }
+    .boton:hover { background: var(--oliva); transform: translateY(-2px); }
     @media (max-width: 768px) {
       .hero { grid-template-columns: 1fr; padding: 36px 6vw 24px; gap: 24px; }
       .hero h1 { font-size: 1.85rem; }
@@ -49,16 +49,16 @@
 
     /* SELECTOR DE SUBCATEGORÍAS (VISTA PRINCIPAL) */
     .selector-salas { padding: 10px 6vw 40px; }
-    .selector-encabezado { text-align: center; max-width: 720px; margin: 0 auto 28px; }
+    .selector-encabezado { text-align: center; max-width: 740px; margin: 0 auto 28px; }
     .selector-encabezado p { margin: 0; color: var(--texto); }
-    .grid-salas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
-    .tarjeta-sala { background: #fff; border: 2px solid var(--rosa); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+    .grid-salas { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 22px; }
+    .tarjeta-sala { background: #fff; border: 2px solid var(--rosa); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
     .tarjeta-sala:hover { transform: translateY(-5px); border-color: var(--guinda); box-shadow: 0 12px 26px rgba(107, 39, 55, 0.16); }
     .tarjeta-sala .imagen { aspect-ratio: 16 / 10; margin-bottom: 14px; }
-    .numero-sala { display: inline-block; background: var(--beige); color: var(--guinda); font-family: 'Cinzel', Georgia, serif; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 4px; margin-bottom: 8px; width: fit-content; }
-    .tarjeta-sala.interactiva-card { border-color: var(--oliva); background: linear-gradient(180deg, #ffffff 0%, #f9f6f0 100%); }
+    .numero-sala { display: inline-block; background: var(--beige); color: var(--guinda); font-family: 'Cinzel', Georgia, serif; font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; width: fit-content; }
+    .tarjeta-sala.interactiva-card { border-color: var(--oliva); background: linear-gradient(180deg, #ffffff 0%, #f7f3ea 100%); }
     .tarjeta-sala.interactiva-card .numero-sala { background: var(--oliva); color: #fff; }
-    .tarjeta-sala h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .tarjeta-sala h3 { font-size: 1.04rem; margin-bottom: 8px; }
     .tarjeta-sala p { font-size: 0.92rem; margin: 0 0 16px; }
     .tarjeta-sala .entrar-link { font-weight: bold; color: var(--guinda); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; }
     .tarjeta-sala:hover .entrar-link { color: var(--oliva); }
@@ -74,7 +74,7 @@
 
     /* SECCIONES DE SUBCATEGORÍA */
     .seccion { padding: 34px 6vw 24px; }
-    .intro-sala { background: #fff; border-left: 4px solid var(--guinda); border-radius: 6px; padding: 18px 22px; margin-bottom: 26px; box-shadow: 0 4px 14px rgba(74, 50, 54, 0.06); }
+    .intro-sala { background: #fff; border-left: 4px solid var(--guinda); border-radius: 8px; padding: 18px 22px; margin-bottom: 26px; box-shadow: 0 4px 14px rgba(74, 50, 54, 0.06); }
     .intro-sala h2 { margin-bottom: 6px; }
     .intro-sala p { margin: 0; font-style: italic; }
 
@@ -87,7 +87,7 @@
     .artista { position: absolute; top: 40px; left: 50%; width: 270px; cursor: pointer; will-change: transform; transition: transform 0.45s ease, opacity 0.45s ease; }
 
     /* La tarjeta blanca que flota */
-    .flota { position: relative; background: #fff; padding: 14px 14px 18px; border-radius: 6px;
+    .flota { position: relative; background: #fff; padding: 14px 14px 18px; border-radius: 8px;
       box-shadow: 0 18px 35px rgba(60,20,30,0.28); animation: flotar 4s ease-in-out infinite; }
     .artista:nth-child(2) .flota { animation-delay: -1.3s; }
     .artista:nth-child(3) .flota { animation-delay: -2.6s; }
@@ -103,46 +103,56 @@
     @keyframes toque { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-4px, -6px); } }
 
     /* PANEL DE INFORMACIÓN */
-    .panel { position: relative; background: #fff; border: 2px solid var(--rosa); border-radius: 8px; padding: 24px; margin-top: 16px; }
+    .panel { position: relative; background: #fff; border: 2px solid var(--rosa); border-radius: 10px; padding: 24px; margin-top: 18px; }
     .panel h3 { padding-right: 110px; }
     .cerrar { position: absolute; top: 14px; right: 14px; background: var(--guinda); color: #fff; border: none; border-radius: 20px; padding: 6px 14px; font-family: Georgia, serif; font-size: 0.85rem; cursor: pointer; }
     .cerrar:hover { background: var(--oliva); }
-    .panel h4 { font-family: 'Cinzel', Georgia, serif; color: var(--guinda); margin: 18px 0 4px; text-transform: uppercase; }
+    .panel h4 { font-family: 'Cinzel', Georgia, serif; color: var(--guinda); margin: 18px 0 6px; text-transform: uppercase; }
     .panel .aviso { margin: 0; color: #8a7075; font-style: italic; }
     .dato-curatorial { background: var(--crema); border-left: 3px solid var(--oliva); padding: 10px 14px; border-radius: 4px; margin-top: 12px; font-size: 0.94rem; }
-    .obras { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 10px; }
-    .obras figure { margin: 0; width: 200px; }
-    .obras figcaption { font-size: 0.9rem; margin-top: 8px; text-align: center; line-height: 1.4; overflow-wrap: break-word; }
+    .obras { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px; }
+    .obras figure { margin: 0; width: 185px; }
+    .obras figcaption { font-size: 0.88rem; margin-top: 8px; text-align: center; line-height: 1.35; overflow-wrap: break-word; }
 
-    /* SALA 5: INTERACTIVA (FRASES + LIBRO DE VISITAS) */
-    .grid-interactiva { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
-    @media (max-width: 850px) {
-      .grid-interactiva { grid-template-columns: 1fr; }
+    /* SALA 5: ESTACIÓN CREATIVA DE MUSEO */
+    .vitrina-creativa { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: start; }
+    @media (max-width: 900px) {
+      .vitrina-creativa { grid-template-columns: 1fr; }
     }
-    .caja-interactiva { background: #fff; border: 2px solid var(--rosa); border-radius: 8px; padding: 24px; box-shadow: 0 8px 20px rgba(74, 50, 54, 0.06); }
-    .caja-interactiva h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .lista-frases { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
-    .opcion-frase { text-align: left; background: var(--crema); border: 1.5px solid var(--rosa); border-radius: 6px; padding: 12px 14px; font-family: Georgia, serif; font-size: 0.94rem; color: var(--texto); cursor: pointer; transition: all 0.2s ease; }
-    .opcion-frase:hover { background: var(--beige); border-color: var(--guinda); }
+    .estacion-paso { background: #fff; border: 2px solid var(--rosa); border-radius: 12px; padding: 24px; margin-bottom: 22px; box-shadow: 0 8px 22px rgba(74, 50, 54, 0.06); }
+    .paso-badge { display: inline-block; background: var(--rosa); color: var(--guinda); font-family: 'Cinzel', Georgia, serif; font-size: 0.76rem; font-weight: 700; padding: 3px 12px; border-radius: 20px; margin-bottom: 10px; }
+    .estacion-paso h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .lista-frases { display: flex; flex-direction: column; gap: 9px; margin: 14px 0; }
+    .opcion-frase { text-align: left; background: var(--crema); border: 1.5px solid var(--rosa); border-radius: 8px; padding: 11px 14px; font-family: Georgia, serif; font-size: 0.92rem; color: var(--texto); cursor: pointer; transition: all 0.2s ease; }
+    .opcion-frase:hover { background: var(--beige); border-color: var(--guinda); transform: translateX(3px); }
     .opcion-frase.seleccionada { background: var(--guinda); color: #fff; border-color: var(--guinda); }
-    .tarjeta-postal { background: var(--beige); border: 2px dashed var(--oliva); border-radius: 8px; padding: 18px; margin-top: 16px; text-align: center; }
-    .tarjeta-postal blockquote { margin: 0 0 10px; font-size: 1.05rem; font-style: italic; color: var(--guinda); }
+
+    .chips-emocion { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .chip-emocion { background: var(--beige); color: var(--texto); border: 1.5px solid var(--rosa); border-radius: 20px; padding: 6px 13px; font-family: Georgia, serif; font-size: 0.85rem; cursor: pointer; transition: all 0.2s ease; }
+    .chip-emocion:hover { border-color: var(--oliva); background: var(--crema); }
+    .chip-emocion.activa { background: var(--oliva); color: #fff; border-color: var(--oliva); font-weight: bold; }
+
+    .ficha-creativa-input { width: 100%; padding: 10px 13px; border: 1.5px dashed var(--guinda); border-radius: 8px; background: var(--crema); color: var(--texto); font-family: Georgia, serif; font-size: 0.93rem; margin-bottom: 12px; }
+    .ficha-creativa-input:focus { outline: none; border-style: solid; background: #fff; }
+    .fila-controles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    @media (max-width: 540px) {
+      .fila-controles { grid-template-columns: 1fr; }
+    }
+
+    .tarjeta-postal { background: var(--beige); border: 2px dashed var(--oliva); border-radius: 10px; padding: 18px; margin-top: 14px; text-align: center; }
+    .tarjeta-postal blockquote { margin: 0 0 8px; font-size: 1.02rem; font-style: italic; color: var(--guinda); }
     .tarjeta-postal small { display: block; color: var(--oliva); font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
 
-    .campo-form { margin-bottom: 14px; }
-    .campo-form label { display: block; font-size: 0.9rem; font-weight: bold; color: var(--guinda); margin-bottom: 5px; }
-    .campo-form input, .campo-form select, .campo-form textarea {
-      width: 100%; padding: 10px 12px; border: 1.5px solid var(--rosa); border-radius: 6px;
-      background: var(--crema); color: var(--texto); font-family: Georgia, serif; font-size: 0.94rem;
-    }
-    .campo-form input:focus, .campo-form select:focus, .campo-form textarea:focus { outline: none; border-color: var(--guinda); background: #fff; }
-    .muro-comentarios { margin-top: 22px; display: flex; flex-direction: column; gap: 12px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
-    .comentario-item { background: var(--crema); border-left: 4px solid var(--oliva); border-radius: 6px; padding: 12px 14px; }
-    .comentario-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; font-size: 0.85rem; }
-    .comentario-autor { font-weight: bold; color: var(--guinda); }
-    .comentario-sala-tag { background: var(--beige); color: var(--texto); padding: 2px 8px; border-radius: 12px; font-size: 0.78rem; }
-    .comentario-texto { margin: 0; font-size: 0.93rem; }
-    .comentario-frase-cita { margin: 6px 0 0; font-size: 0.84rem; font-style: italic; color: var(--oliva); }
+    .muro-exhibicion { background: #fff; border: 2px solid var(--oliva); border-radius: 12px; padding: 24px; box-shadow: 0 8px 22px rgba(74, 50, 54, 0.06); }
+    .muro-lista { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; max-height: 540px; overflow-y: auto; padding-right: 4px; }
+    .nota-museo { background: var(--crema); border: 1.5px solid var(--rosa); border-top: 4px solid var(--guinda); border-radius: 8px; padding: 14px 16px; position: relative; }
+    .nota-museo.estilo-oliva { border-top-color: var(--oliva); }
+    .nota-museo.estilo-rosa { border-top-color: var(--rosa); }
+    .nota-cabecera { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .nota-autor { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 0.9rem; color: var(--guinda); }
+    .nota-sello { background: var(--beige); color: var(--oliva); font-size: 0.78rem; font-weight: bold; padding: 2px 10px; border-radius: 20px; }
+    .nota-texto { margin: 4px 0 8px; font-size: 0.94rem; }
+    .nota-pie { font-size: 0.82rem; font-style: italic; color: var(--texto); border-top: 1px solid rgba(196, 136, 147, 0.45); padding-top: 6px; margin: 0; }
 
     [hidden] { display: none !important; }
 
@@ -181,7 +191,7 @@
       <div>
         <span class="subtitulo-eje">Revoluciones y expresiones de estilo</span>
         <h1>Espacio de Moda</h1>
-        <p>Desde los escenarios legendarios de los años 80 y 90 hasta las tendencias virales de hoy: descubre cómo cada generación convierte la ropa en música, cine, rebeldía e identidad personal.</p>
+        <p>Desde chaquetas de cuero, tenis clásicos y jeans de toda la vida hasta vestidos icónicos y prendas vintage: recorre cada sala viendo qué prenda marcó la historia y qué estilo te representa.</p>
         <a href="#salas-moda" class="boton">Explorar salas</a>
       </div>
       <div class="imagen">
@@ -192,18 +202,18 @@
     <section class="selector-salas" id="salas-moda">
       <div class="selector-encabezado">
         <h2>Selecciona una sala para recorrer</h2>
-        <p>Elige una subcategoría para explorar íconos que marcaron a jóvenes y adultos, o entra a nuestra sala interactiva para dejar tu huella en el museo.</p>
+        <p>Elige una subcategoría para ver prendas reconocibles, historias que unen generaciones o entra a la estación creativa para dejar tu marca en el muro.</p>
       </div>
 
       <div class="grid-salas">
         <article class="tarjeta-sala" data-abrir="cultura-pop">
           <div>
             <div class="imagen">
-              <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Íconos de la cultura pop" onerror="this.remove()">
+              <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80" alt="Chaquetas, vestidos y looks icónicos de la cultura pop" onerror="this.remove()">
             </div>
             <span class="numero-sala">Sala 01</span>
             <h3>Íconos de la cultura pop</h3>
-            <p>De Michael Jackson y Madonna hasta Clueless, Matrix y Euphoria: looks de cine, series y música que todos reconocemos.</p>
+            <p>Chaquetas de cuero, vestidos de escenario, conjuntos a cuadros y looks de cine y música que todos reconocen.</p>
           </div>
           <span class="entrar-link">Entrar a la sala →</span>
         </article>
@@ -211,11 +221,11 @@
         <article class="tarjeta-sala" data-abrir="calle-pasarela">
           <div>
             <div class="imagen">
-              <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" alt="La calle como pasarela" onerror="this.remove()">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Tenis clásicos, sudaderas y ropa urbana" onerror="this.remove()">
             </div>
             <span class="numero-sala">Sala 02</span>
             <h3>La calle como pasarela</h3>
-            <p>Del grunge de los 90 y los tenis clásicos hasta el streetwear y la estética Y2K que nacieron en la calle.</p>
+            <p>Tenis de siempre, sudaderas amplias, camisas a cuadros y ropa urbana que nació en la calle y unió generaciones.</p>
           </div>
           <span class="entrar-link">Entrar a la sala →</span>
         </article>
@@ -223,11 +233,11 @@
         <article class="tarjeta-sala" data-abrir="rompieron-reglas">
           <div>
             <div class="imagen">
-              <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80" alt="Prendas que rompieron reglas" onerror="this.remove()">
+              <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80" alt="Jeans, camisetas blancas y blazers" onerror="this.remove()">
             </div>
             <span class="numero-sala">Sala 03</span>
             <h3>Prendas que rompieron reglas</h3>
-            <p>Los jeans eternos, las chaquetas de cuero y las siluetas oversized que desafiaron etiquetas generacionales.</p>
+            <p>Los jeans eternos, la camiseta blanca básica, los blazers amplios y piezas que cambiaron cómo nos vestimos.</p>
           </div>
           <span class="entrar-link">Entrar a la sala →</span>
         </article>
@@ -235,11 +245,11 @@
         <article class="tarjeta-sala" data-abrir="identidad-reinvencion">
           <div>
             <div class="imagen">
-              <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80" alt="Identidad, color y reinvención" onerror="this.remove()">
+              <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80" alt="Vestidos vintage, tejidos y accesorios" onerror="this.remove()">
             </div>
             <span class="numero-sala">Sala 04</span>
             <h3>Identidad, color y reinvención</h3>
-            <p>Moda vintage, upcycling, paletas vibrantes y accesorios con historia que conectan generaciones.</p>
+            <p>Prendas vintage heredadas, tejidos con historia, paletas de color y accesorios que le dan firma a cada persona.</p>
           </div>
           <span class="entrar-link">Entrar a la sala →</span>
         </article>
@@ -247,13 +257,13 @@
         <article class="tarjeta-sala interactiva-card" data-abrir="sala-interactiva">
           <div>
             <div class="imagen">
-              <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80" alt="Sala interactiva y libro de visitas" onerror="this.remove()">
+              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" alt="Estación creativa interactiva de moda" onerror="this.remove()">
             </div>
             <span class="numero-sala">Sala 05 · Interactiva</span>
             <h3>Tu estilo, tu voz</h3>
-            <p>Elige la frase de moda que mejor te representa y deja tu comentario en el libro de visitas del museo.</p>
+            <p>Elige tu frase de estilo, marca tu recuerdo y pega tu nota creativa en el muro para niños, jóvenes y adultos.</p>
           </div>
-          <span class="entrar-link">Participar ahora →</span>
+          <span class="entrar-link">Crear mi tarjeta →</span>
         </article>
       </div>
     </section>
@@ -268,7 +278,7 @@
         <button type="button" class="tab-sala" data-abrir="calle-pasarela">02. La Calle</button>
         <button type="button" class="tab-sala" data-abrir="rompieron-reglas">03. Rompieron Reglas</button>
         <button type="button" class="tab-sala" data-abrir="identidad-reinvencion">04. Identidad y Color</button>
-        <button type="button" class="tab-sala" data-abrir="sala-interactiva">05. Sala Interactiva</button>
+        <button type="button" class="tab-sala" data-abrir="sala-interactiva">05. Estación Creativa</button>
       </div>
     </div>
 
@@ -276,7 +286,7 @@
     <section class="seccion" id="cultura-pop" hidden>
       <div class="intro-sala">
         <h2>01. Íconos de la cultura pop</h2>
-        <p>Hay atuendos que no necesitan presentación: basta ver una chaqueta roja de cuero, unos lentes oscuros futuristas o un conjunto a cuadros de los 90 para recordar una canción, una película o toda una época compartida entre padres, hijos y nuevas generaciones.</p>
+        <p>Chaquetas de cuero, vestidos de gala o conjuntos de cine y música: son prendas y looks que todos reconocemos de inmediato y que despiertan recuerdos en distintas generaciones.</p>
       </div>
 
       <div class="carrusel">
@@ -285,57 +295,60 @@
 
           <article class="artista">
             <div class="flota">
-              <div class="imagen"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Leyendas del escenario pop" onerror="this.remove()"></div>
-              <span class="etiqueta">Años 80 y 90 · Música</span>
-              <h3>El poder del escenario: chaquetas, guantes y actitud</h3>
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80" alt="Chaqueta de cuero de estética pop" onerror="this.remove()"></div>
+              <span class="etiqueta">Chaqueta de Cuero · Música Pop</span>
+              <h3>La chaqueta de cuero de escenario</h3>
             </div>
             <div class="detalle" hidden>
-              <h3>El poder del escenario: chaquetas, guantes y actitud</h3>
-              <h4>Contexto curatorial</h4>
-              <p>Figuras como Michael Jackson, Madonna o Prince convirtieron cada videoclip en un fenómeno visual. Las chaquetas militares con hombreras, el cuero rojo de <em>Thriller</em>, los guantes brillantes y las mezclas de encaje con crucifijos marcaron tanto a quienes vivieron los 80 como a los jóvenes que hoy los redescubren en redes sociales.</p>
-              <div class="dato-curatorial"><strong>Por qué conecta con todos:</strong> Son siluetas tan reconocibles que hoy siguen inspirando desde disfraces y conciertos hasta colecciones de pasarela y videoclips actuales.</div>
-              <h4>Referencias visuales</h4>
+              <h3>La chaqueta de cuero de escenario</h3>
+              <h4>La prenda y su historia</h4>
+              <p>Inspirada en los íconos musicales de los 80 y 90 (como Michael Jackson o las estrellas del pop y rock), la chaqueta de cuero con cierres, hombreras o detalles marcados pasó de las giras y videoclips a ser un clásico que jóvenes y adultos siguen usando.</p>
+              <div class="dato-curatorial"><strong>Por qué se reconoce al instante:</strong> El brillo del cuero y el corte estructurado hacen que sea una de las prendas más icónicas de la música pop.</div>
+              <h4>Prendas y looks relacionados</h4>
               <div class="obras">
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80" alt="Chaqueta de cuero icónica" onerror="this.remove()"></div><figcaption>La chaqueta de cuero estructurada como emblema pop</figcaption></figure>
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" alt="Escenario y presencia musical" onerror="this.remove()"></div><figcaption>Estética teatral nacida en los grandes conciertos</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=800&q=80" alt="Chaqueta oscura con actitud" onerror="this.remove()"></div><figcaption>Chaquetas oscuras con presencia escénica</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" alt="Estética de concierto" onerror="this.remove()"></div><figcaption>Vestuarios nacidos bajo las luces del escenario</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80" alt="Abrigos y cortes dramáticos" onerror="this.remove()"></div><figcaption>Gabanes y cortes de cine de culto</figcaption></figure>
               </div>
             </div>
           </article>
 
           <article class="artista">
             <div class="flota">
-              <div class="imagen"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80" alt="Cine que dictó tendencia" onerror="this.remove()"></div>
-              <span class="etiqueta">Cine Icónico · 90s y 2000s</span>
-              <h3>De <em>Clueless</em> a <em>Matrix</em>: películas que vistieron generaciones</h3>
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Conjunto de estilo juvenil y color" onerror="this.remove()"></div>
+              <span class="etiqueta">Conjuntos y Estampados · Cine</span>
+              <h3>Conjuntos coordinados y estilo de película</h3>
             </div>
             <div class="detalle" hidden>
-              <h3>De <em>Clueless</em> a <em>Matrix</em>: películas que vistieron generaciones</h3>
-              <h4>Contexto curatorial</h4>
-              <p>El cine ha creado códigos de vestuario inolvidables: los conjuntos amarillos a cuadros de <em>Clueless (Ni idea)</em>, los gabanes negros y gafas diminutas de <em>Matrix</em>, o la explosión rosa de <em>Barbie</em>. Cada película transformó la forma en que el público joven y adulto entendía el color, la elegancia o el futuro.</p>
-              <div class="dato-curatorial"><strong>Por qué conecta con todos:</strong> Cada generación tiene "su" película de referencia cuyo vestuario sigue volviendo cada pocos años.</div>
-              <h4>Referencias visuales</h4>
+              <h3>Conjuntos coordinados y estilo de película</h3>
+              <h4>La prenda y su historia</h4>
+              <p>Películas como <em>Clueless</em> (los conjuntos a cuadros y faldas/blazers coordinados), las estéticas vibrantes de los 90 y 2000 o los looks coloridos de <em>Barbie</em> convirtieron los conjuntos a juego en un sello inolvidable de la pantalla.</p>
+              <div class="dato-curatorial"><strong>Por qué se reconoce al instante:</strong> Combinar blusa, falda o chaqueta en el mismo tono o estampado crea un look completo y muy fotogénico.</div>
+              <h4>Prendas y looks relacionados</h4>
               <div class="obras">
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80" alt="Gabardinas y estética futurista" onerror="this.remove()"></div><figcaption>Negro total y gafas oscuras al estilo cine de culto</figcaption></figure>
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Conjuntos coordinados" onerror="this.remove()"></div><figcaption>Sastrería juvenil a cuadros y colores vibrantes</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80" alt="Look coordinado de pasarela y cine" onerror="this.remove()"></div><figcaption>Conjuntos que definen una época</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=800&q=80" alt="Conjunto casual con estilo" onerror="this.remove()"></div><figcaption>Combinaciones frescas y juveniles</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80" alt="Estilo de serie y redes" onerror="this.remove()"></div><figcaption>Estilos de serie que saltan a la calle</figcaption></figure>
               </div>
             </div>
           </article>
 
           <article class="artista">
             <div class="flota">
-              <div class="imagen"><img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80" alt="Series y giras contemporáneas" onerror="this.remove()"></div>
-              <span class="etiqueta">Era Digital · Hoy</span>
-              <h3>Series virales y giras globales de hoy</h3>
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80" alt="Vestido llamativo de gala y música" onerror="this.remove()"></div>
+              <span class="etiqueta">Vestidos de Impacto · Pop y Gala</span>
+              <h3>Vestidos icónicos de alfombra y gira</h3>
             </div>
             <div class="detalle" hidden>
-              <h3>Series virales y giras globales de hoy</h3>
-              <h4>Contexto curatorial</h4>
-              <p>Hoy el impacto ocurre en tiempo real: el maquillaje con pedrería de <em>Euphoria</em>, los vestidos inspirados en décadas pasadas de giras como <em>The Eras Tour</em> o los looks retro-pop de artistas actuales convierten cada estreno en una tendencia inmediata que une nostalgia y cultura digital.</p>
-              <div class="dato-curatorial"><strong>Por qué conecta con todos:</strong> Mezcla referencias clásicas de los 60, 70 y 90 con la velocidad visual de TikTok e Instagram.</div>
-              <h4>Referencias visuales</h4>
+              <h3>Vestidos icónicos de alfombra y gira</h3>
+              <h4>La prenda y su historia</h4>
+              <p>Desde los vestidos con brillo, lentejuelas o cortes llamativos de grandes divas del pop y giras mundiales hasta los diseños de alfombra roja, un vestido memorable se vuelve parte de la historia visual de una generación.</p>
+              <div class="dato-curatorial"><strong>Por qué se reconoce al instante:</strong> El movimiento de la falda, el brillo o la silueta hacen que la imagen quede grabada en la memoria.</div>
+              <h4>Prendas y looks relacionados</h4>
               <div class="obras">
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80" alt="Brillo y nostalgia pop" onerror="this.remove()"></div><figcaption>Brillos, lentejuelas y códigos de cada era musical</figcaption></figure>
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80" alt="Estética de serie juvenil" onerror="this.remove()"></div><figcaption>Expresión creativa que salta de la pantalla a la calle</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80" alt="Vestido elegante de noche" onerror="this.remove()"></div><figcaption>Vestidos con caída y presencia</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80" alt="Vestido de estilo fresco" onerror="this.remove()"></div><figcaption>Cortes femeninos y versátiles</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80" alt="Prendas con movimiento" onerror="this.remove()"></div><figcaption>Siluetas pensadas para destacar</figcaption></figure>
               </div>
             </div>
           </article>
@@ -343,14 +356,14 @@
         </div>
         <button class="flecha next" aria-label="Siguiente">▶</button>
       </div>
-      <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para leer la ficha curatorial.</p></div>
+      <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para ver la prenda y sus detalles.</p></div>
     </section>
 
     <!-- SALA 2: LA CALLE COMO PASARELA -->
     <section class="seccion" id="calle-pasarela" hidden>
       <div class="intro-sala">
         <h2>02. La calle como pasarela</h2>
-        <p>Antes de llegar a las revistas, muchos estilos nacieron en las canchas, las patinetas, los conciertos de rock o hip-hop y las tardes entre amigos. Son prendas cómodas que atraviesan generaciones sin perder fuerza.</p>
+        <p>Tenis de toda la vida, sudaderas amplias y camisas a cuadros: ropa cómoda nacida en las calles, canchas y conciertos que conecta a quienes vivieron los 90 y 2000 con los jóvenes de hoy.</p>
       </div>
 
       <div class="carrusel">
@@ -359,57 +372,60 @@
 
           <article class="artista">
             <div class="flota">
-              <div class="imagen"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" alt="Streetwear y hip-hop" onerror="this.remove()"></div>
-              <span class="etiqueta">De los 90 a Hoy</span>
-              <h3>Hip-hop, sudaderas y ropa oversized</h3>
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Tenis deportivos urbanos" onerror="this.remove()"></div>
+              <span class="etiqueta">Tenis y Calzado · Calle</span>
+              <h3>Tenis clásicos: de la cancha a todos los días</h3>
             </div>
             <div class="detalle" hidden>
-              <h3>Hip-hop, sudaderas y ropa oversized</h3>
-              <h4>Contexto curatorial</h4>
-              <p>Nacido en las calles de Nueva York y popularizado globalmente por la música urbana y el skate, el streetwear convirtió las sudaderas con capucha (hoodies), camisetas gráficas y gorras en un lenguaje universal de comodidad y carácter.</p>
-              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> Tanto quienes crecieron en los 90 como los jóvenes de hoy comparten el gusto por las prendas amplias y relajadas.</div>
-              <h4>Referencias visuales</h4>
+              <h3>Tenis clásicos: de la cancha a todos los días</h3>
+              <h4>La prenda y su historia</h4>
+              <p>Los tenis deportivos —desde zapatillas de baloncesto o skate hasta modelos clásicos de uso diario— son uno de los mayores puntos de encuentro entre edades: cómodos, prácticos y combinables con casi cualquier pantalón o vestido.</p>
+              <div class="dato-curatorial"><strong>Por qué se reconoce al instante:</strong> La forma del calzado, las agujetas y la suela definen el aire relajado y activo del look.</div>
+              <h4>Prendas y looks relacionados</h4>
               <div class="obras">
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80" alt="Sudaderas urbanas" onerror="this.remove()"></div><figcaption>Sudaderas y capas nacidas de la rutina urbana</figcaption></figure>
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80" alt="Camisetas gráficas" onerror="this.remove()"></div><figcaption>Gráfica y mensajes directos en el pecho</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80" alt="Ropa deportiva y casual" onerror="this.remove()"></div><figcaption>Combinación perfecta con sudaderas y joggers</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" alt="Estilo urbano diario" onerror="this.remove()"></div><figcaption>Estilo casual para caminar todo el día</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=800&q=80" alt="Look urbano con actitud" onerror="this.remove()"></div><figcaption>Toque juvenil y desenfadado</figcaption></figure>
               </div>
             </div>
           </article>
 
           <article class="artista">
             <div class="flota">
-              <div class="imagen"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Tenis clásicos" onerror="this.remove()"></div>
-              <span class="etiqueta">Calzado Eterno</span>
-              <h3>Tenis clásicos: de la cancha al uso diario</h3>
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80" alt="Sudaderas amplias y ropa oversized" onerror="this.remove()"></div>
+              <span class="etiqueta">Sudaderas y Hoodies · Streetwear</span>
+              <h3>Sudaderas amplias y estilo <em>oversized</em></h3>
             </div>
             <div class="detalle" hidden>
-              <h3>Tenis clásicos: de la cancha al uso diario</h3>
-              <h4>Contexto curatorial</h4>
-              <p>Unos Converse de lona, unos tenis de baloncesto retro o unas zapatillas de skate son el puente perfecto entre generaciones. Lo que empezó como calzado deportivo se volvió el compañero inseparable de jeans, vestidos y trajes informales.</p>
-              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> Pocos objetos en la moda logran ser usados al mismo tiempo por adolescentes, padres y abuelos.</div>
-              <h4>Referencias visuales</h4>
+              <h3>Sudaderas amplias y estilo <em>oversized</em></h3>
+              <h4>La prenda y su historia</h4>
+              <p>Las sudaderas con o sin capucha, las camisetas gráficas y las prendas amplias nacieron ligadas al deporte, al hip-hop y a la comodidad diaria, convirtiéndose en el favorito de estudiantes, artistas y amantes del estilo relajado.</p>
+              <div class="dato-curatorial"><strong>Por qué se reconoce al instante:</strong> El corte holgado y el tejido suave transmiten abrigo, cercanía y libertad de movimiento.</div>
+              <h4>Prendas y looks relacionados</h4>
               <div class="obras">
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=800&q=80" alt="Calzado y movimiento" onerror="this.remove()"></div><figcaption>Comodidad cotidiana con sello propio</figcaption></figure>
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=800&q=80" alt="Estética urbana" onerror="this.remove()"></div><figcaption>El calzado como base de todo el look</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80" alt="Camisetas y estampados urbanos" onerror="this.remove()"></div><figcaption>Camisetas con estampados y gráficos</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=800&q=80" alt="Volumen amplio en ropa casual" onerror="this.remove()"></div><figcaption>Proporciones amplias para el día a día</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80" alt="Estilo desenfadado" onerror="this.remove()"></div><figcaption>Ropa práctica con personalidad</figcaption></figure>
               </div>
             </div>
           </article>
 
           <article class="artista">
             <div class="flota">
-              <div class="imagen"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Grunge y Y2K" onerror="this.remove()"></div>
-              <span class="etiqueta">Subculturas</span>
-              <h3>Grunge de los 90 y nostalgia Y2K (2000)</h3>
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=800&q=80" alt="Camisas y capas de estilo grunge y Y2K" onerror="this.remove()"></div>
+              <span class="etiqueta">Camisas y Capas · 90s y Y2K</span>
+              <h3>Camisas a cuadros, capas y nostalgia 2000</h3>
             </div>
             <div class="detalle" hidden>
-              <h3>Grunge de los 90 y nostalgia Y2K (2000)</h3>
-              <h4>Contexto curatorial</h4>
-              <p>Las camisas de franela a cuadros y botas pesadas del grunge noventero conviven hoy con el regreso del estilo Y2K: pantalones cargo, gafas de colores, tejidos de punto y accesorios llamativos que celebran el cambio de milenio.</p>
-              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> Lo que los adultos recuerdan de su juventud hoy es tendencia central entre los más jóvenes.</div>
-              <h4>Referencias visuales</h4>
+              <h3>Camisas a cuadros, capas y nostalgia 2000</h3>
+              <h4>La prenda y su historia</h4>
+              <p>Las camisas abiertas sobre camisetas básicas de los años 90 (grunge) y las prendas de punto, chaquetas cortas y accesorios brillantes del año 2000 (Y2K) unen los recuerdos de los adultos con las modas que hoy vuelven con fuerza.</p>
+              <div class="dato-curatorial"><strong>Por qué se reconoce al instante:</strong> Llevar una camisa abierta o combinar capas ligeras es un recurso clásico que nunca pasa de moda.</div>
+              <h4>Prendas y looks relacionados</h4>
               <div class="obras">
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=800&q=80" alt="Capas y franela" onerror="this.remove()"></div><figcaption>Capas relajadas y espíritu alternativo</figcaption></figure>
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=80" alt="Estética 2000" onerror="this.remove()"></div><figcaption>Guiños al año 2000 reinterpretados hoy</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=80" alt="Look de capas y estilo juvenil" onerror="this.remove()"></div><figcaption>Capas que se adaptan a cualquier clima</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Estilo expresivo y relajado" onerror="this.remove()"></div><figcaption>Actitud natural y sin complicaciones</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="Moda urbana variada" onerror="this.remove()"></div><figcaption>Mezcla de piezas clásicas y actuales</figcaption></figure>
               </div>
             </div>
           </article>
@@ -417,14 +433,14 @@
         </div>
         <button class="flecha next" aria-label="Siguiente">▶</button>
       </div>
-      <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para leer la ficha curatorial.</p></div>
+      <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para ver la prenda y sus detalles.</p></div>
     </section>
 
     <!-- SALA 3: PRENDAS QUE ROMPIERON REGLAS -->
     <section class="seccion" id="rompieron-reglas" hidden>
       <div class="intro-sala">
         <h2>03. Prendas que rompieron reglas</h2>
-        <p>Muchas piezas que hoy usamos sin pensarlo alguna vez fueron consideradas rebeldes o poco convencionales. Esta sala celebra las prendas que nos dieron comodidad, movimiento y libertad.</p>
+        <p>Jeans, camisetas blancas y blazers sueltos: son las prendas que cambiaron las normas de vestimenta para hacer la ropa más cómoda, práctica y libre para todos.</p>
       </div>
 
       <div class="carrusel">
@@ -433,57 +449,60 @@
 
           <article class="artista">
             <div class="flota">
-              <div class="imagen"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80" alt="Los jeans eternos" onerror="this.remove()"></div>
-              <span class="etiqueta">El Básico Universal</span>
-              <h3>El jean: de ropa de trabajo a prenda eterna</h3>
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80" alt="Pantalones jeans de mezclilla" onerror="this.remove()"></div>
+              <span class="etiqueta">Jeans y Mezclilla · Clásico</span>
+              <h3>Los jeans: de ropa de trabajo a básico eterno</h3>
             </div>
             <div class="detalle" hidden>
-              <h3>El jean: de ropa de trabajo a prenda eterna</h3>
-              <h4>Contexto curatorial</h4>
-              <p>Nacido como pantalón resistente para trabajadores en el siglo XIX, adoptado como símbolo rebelde en los años 50 y transformado en mil cortes —rectos, acampanados, tiro alto o baggy—, el jean es la prenda más democrática de la historia.</p>
-              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> No importa la edad ni la época: siempre existe un corte de mezclilla que cuenta una historia personal.</div>
-              <h4>Referencias visuales</h4>
+              <h3>Los jeans: de ropa de trabajo a básico eterno</h3>
+              <h4>La prenda y su historia</h4>
+              <p>Confeccionados originalmente en mezclilla resistente para el trabajo duro, los jeans se convirtieron en símbolo juvenil en los 50 y hoy existen en todos los cortes: rectos, anchos, tiro alto o clásicos, presentes en el clóset de todas las edades.</p>
+              <div class="dato-curatorial"><strong>Por qué se reconoce al instante:</strong> La costura contrastante, los bolsillos remachados y la tela de denim hacen que un jean sea inconfundible.</div>
+              <h4>Prendas y looks relacionados</h4>
               <div class="obras">
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80" alt="Denim versátil" onerror="this.remove()"></div><figcaption>La mezclilla como lienzo cotidiano</figcaption></figure>
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=80" alt="Combinaciones atemporales" onerror="this.remove()"></div><figcaption>De lo casual a lo formal con un solo cambio</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80" alt="Prendas de uso diario" onerror="this.remove()"></div><figcaption>Básicos diarios que combinan con todo</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=80" alt="Camisa y pantalón clásico" onerror="this.remove()"></div><figcaption>Combinación limpia y atemporal</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=800&q=80" alt="Estilo casual moderno" onerror="this.remove()"></div><figcaption>Comodidad sin perder estilo</figcaption></figure>
               </div>
             </div>
           </article>
 
           <article class="artista">
             <div class="flota">
-              <div class="imagen"><img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80" alt="Siluetas libres" onerror="this.remove()"></div>
-              <span class="etiqueta">Siluetas</span>
-              <h3>Sastrería relajada y prendas sin etiquetas</h3>
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=80" alt="Camisa blanca y prendas limpias" onerror="this.remove()"></div>
+              <span class="etiqueta">Camiseta Blanca y Camisa · Básico</span>
+              <h3>La camiseta blanca y la camisa limpia</h3>
             </div>
             <div class="detalle" hidden>
-              <h3>Sastrería relajada y prendas sin etiquetas</h3>
-              <h4>Contexto curatorial</h4>
-              <p>Los blazers amplios, las camisas blancas holgadas y los trajes combinados con tenis rompieron la vieja regla de que "lo elegante tiene que ser incómodo". Hoy la sastrería se lleva con soltura y sin fronteras rígidas.</p>
-              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> Mezclar una prenda formal con una deportiva crea un equilibrio moderno y versátil.</div>
-              <h4>Referencias visuales</h4>
+              <h3>La camiseta blanca y la camisa limpia</h3>
+              <h4>La prenda y su historia</h4>
+              <p>Lo que antes se llevaba escondido como ropa interior o se reservaba para ocasiones muy formales pasó a ser el punto de partida más versátil del guardarropa: una camiseta blanca o una camisa fresca funciona igual con jeans, faldas o sacos.</p>
+              <div class="dato-curatorial"><strong>Por qué se reconoce al instante:</strong> Su sencillez permite que resalten los zapatos, los accesorios o una chaqueta encima.</div>
+              <h4>Prendas y looks relacionados</h4>
               <div class="obras">
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" alt="Abrigos amplios" onerror="this.remove()"></div><figcaption>Cortes amplios que priorizan el movimiento</figcaption></figure>
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=800&q=80" alt="Estilo fluido" onerror="this.remove()"></div><figcaption>Prendas adaptables a cualquier estilo personal</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=80" alt="Camisa y estilo sobrio" onerror="this.remove()"></div><figcaption>Líneas limpias y fáciles de combinar</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=800&q=80" alt="Ropa ligera y fresca" onerror="this.remove()"></div><figcaption>Frescura y versatilidad cotidiana</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80" alt="Prenda básica con estilo" onerror="this.remove()"></div><figcaption>Base ideal para cualquier ocasión</figcaption></figure>
               </div>
             </div>
           </article>
 
           <article class="artista">
             <div class="flota">
-              <div class="imagen"><img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=800&q=80" alt="La camiseta blanca" onerror="this.remove()"></div>
-              <span class="etiqueta">Minimalismo Rebelde</span>
-              <h3>La camiseta blanca: de ropa interior a ícono</h3>
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" alt="Abrigos y sacos de corte amplio" onerror="this.remove()"></div>
+              <span class="etiqueta">Sacos y Abrigos · Silueta Libre</span>
+              <h3>Sacos y abrigos de corte relajado</h3>
             </div>
             <div class="detalle" hidden>
-              <h3>La camiseta blanca: de ropa interior a ícono</h3>
-              <h4>Contexto curatorial</h4>
-              <p>Hasta mediados del siglo XX se consideraba una prenda interior oculta. Cuando figuras del cine la llevaron a la pantalla grande combinada con jeans, nació el uniforme casual más famoso y atemporal del mundo.</p>
-              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> A veces la mayor revolución estética consiste en simplificar al máximo.</div>
-              <h4>Referencias visuales</h4>
+              <h3>Sacos y abrigos de corte relajado</h3>
+              <h4>La prenda y su historia</h4>
+              <p>Durante décadas se pensó que un saco o abrigo formal debía ser rígido y apretado. Los cortes más sueltos y los abrigos envolventes rompieron esa idea, permitiendo verse arreglado o elegante sin resignar comodidad.</p>
+              <div class="dato-curatorial"><strong>Por qué se reconoce al instante:</strong> Los hombros relajados y la caída natural de la tela dan un aire moderno y cómodo.</div>
+              <h4>Prendas y looks relacionados</h4>
               <div class="obras">
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=80" alt="Clásico sencillo" onerror="this.remove()"></div><figcaption>Sencillez limpia que nunca pasa de moda</figcaption></figure>
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=800&q=80" alt="Base de cualquier atuendo" onerror="this.remove()"></div><figcaption>La base perfecta para destacar accesorios</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=800&q=80" alt="Abrigo y estilo contemporáneo" onerror="this.remove()"></div><figcaption>Abrigos que acompañan el movimiento</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80" alt="Perchero con prendas estructuradas" onerror="this.remove()"></div><figcaption>Cortes que equilibran elegancia y soltura</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=800&q=80" alt="Look formal relajado" onerror="this.remove()"></div><figcaption>Elegancia cómoda para el día</figcaption></figure>
               </div>
             </div>
           </article>
@@ -491,14 +510,14 @@
         </div>
         <button class="flecha next" aria-label="Siguiente">▶</button>
       </div>
-      <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para leer la ficha curatorial.</p></div>
+      <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para ver la prenda y sus detalles.</p></div>
     </section>
 
     <!-- SALA 4: IDENTIDAD, COLOR Y REINVENCIÓN -->
     <section class="seccion" id="identidad-reinvencion" hidden>
       <div class="intro-sala">
         <h2>04. Identidad, color y reinvención</h2>
-        <p>Vestirse hoy es dialogar con los recuerdos familiares y la creatividad propia: rescatar una chaqueta vintage del clóset de tus padres, transformar una prenda usada o elegir colores que expresen tu estado de ánimo.</p>
+        <p>Vestidos vintage, tejidos suaves y accesorios con historia: esta sala muestra cómo las prendas reutilizadas, el color y los detalles personales dan identidad en cualquier etapa de la vida.</p>
       </div>
 
       <div class="carrusel">
@@ -507,57 +526,60 @@
 
           <article class="artista">
             <div class="flota">
-              <div class="imagen"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80" alt="Moda vintage y upcycling" onerror="this.remove()"></div>
-              <span class="etiqueta">Segunda Vida</span>
-              <h3>Tesoros vintage y ropa reinventada (Upcycling)</h3>
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80" alt="Vestido con estilo clásico y vintage" onerror="this.remove()"></div>
+              <span class="etiqueta">Vintage y Segunda Vida · Ropa</span>
+              <h3>Vestidos y prendas con historia (Vintage)</h3>
             </div>
             <div class="detalle" hidden>
-              <h3>Tesoros vintage y ropa reinventada (Upcycling)</h3>
-              <h4>Contexto curatorial</h4>
-              <p>Heredar un abrigo, comprar en bazares de segunda mano o customizar unos jeans con parches, bordados o nuevos cortes une la nostalgia de los adultos con la conciencia ambiental y creatividad de los jóvenes.</p>
-              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> Cada prenda reutilizada lleva consigo una historia previa y una nueva personalidad.</div>
-              <h4>Referencias visuales</h4>
+              <h3>Vestidos y prendas con historia (Vintage)</h3>
+              <h4>La prenda y su historia</h4>
+              <p>Rescatar un vestido, una falda o una chaqueta de otra época —ya sea heredada en familia, encontrada en una tienda de segunda mano o transformada con costura— une el cariño por lo antiguo con la creatividad actual.</p>
+              <div class="dato-curatorial"><strong>Por qué se reconoce al instante:</strong> Los estampados clásicos, los botones especiales y los cortes de época tienen un encanto que las prendas nuevas a veces no imitan.</div>
+              <h4>Prendas y looks relacionados</h4>
               <div class="obras">
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=800&q=80" alt="Detalles artesanales" onerror="this.remove()"></div><figcaption>Intervención creativa y texturas únicas</figcaption></figure>
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80" alt="Piezas con memoria" onerror="this.remove()"></div><figcaption>Clásicos rescatados que cobran nueva vida</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80" alt="Vestido estampado veraniego" onerror="this.remove()"></div><figcaption>Estampados alegres con aire retro</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=800&q=80" alt="Prenda con caída y textura" onerror="this.remove()"></div><figcaption>Telas con movimiento y segunda vida</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=800&q=80" alt="Look con personalidad" onerror="this.remove()"></div><figcaption>Piezas únicas con sello personal</figcaption></figure>
               </div>
             </div>
           </article>
 
           <article class="artista">
             <div class="flota">
-              <div class="imagen"><img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=800&q=80" alt="Paletas de color" onerror="this.remove()"></div>
-              <span class="etiqueta">Color y Energía</span>
-              <h3>El color como estado de ánimo</h3>
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=800&q=80" alt="Color y contrastes en la ropa" onerror="this.remove()"></div>
+              <span class="etiqueta">Colores y Tonos · Expresión</span>
+              <h3>Colores que hablan de nuestro ánimo</h3>
             </div>
             <div class="detalle" hidden>
-              <h3>El color como estado de ánimo</h3>
-              <h4>Contexto curatorial</h4>
-              <p>Desde la elegancia serena de los tonos tierra, crema y negro hasta la energía vibrante del violeta, el fucsia o el borgoña, elegir una paleta cromática es una forma inmediata de comunicar quiénes somos sin decir una palabra.</p>
-              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> Un solo acento de color en un bolso, unos lentes o el cabello transforma por completo una imagen.</div>
-              <h4>Referencias visuales</h4>
+              <h3>Colores que hablan de nuestro ánimo</h3>
+              <h4>La prenda y su historia</h4>
+              <p>Elegir tonos intensos (como vino, fucsia, violeta o rojo) o colores suaves y neutros (como crema, beige o tonos pastel) cambia por completo cómo se siente quien lleva la ropa y qué transmite a quienes la ven.</p>
+              <div class="dato-curatorial"><strong>Por qué se reconoce al instante:</strong> El color es lo primero que capta la mirada antes incluso de fijarse en el corte de la prenda.</div>
+              <h4>Prendas y looks relacionados</h4>
               <div class="obras">
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt="Contrastes expresivos" onerror="this.remove()"></div><figcaption>Tonos intensos que proyectan seguridad</figcaption></figure>
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" alt="Tonos neutros" onerror="this.remove()"></div><figcaption>Calma visual en paletas suaves</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt="Tonos vivos y expresivos" onerror="this.remove()"></div><figcaption>Acentos vivos llenos de energía</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" alt="Colores luminosos y suaves" onerror="this.remove()"></div><figcaption>Tonos luminosos y armoniosos</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80" alt="Contrastes de color" onerror="this.remove()"></div><figcaption>Combinaciones que destacan</figcaption></figure>
               </div>
             </div>
           </article>
 
           <article class="artista">
             <div class="flota">
-              <div class="imagen"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" alt="Accesorios personales" onerror="this.remove()"></div>
-              <span class="etiqueta">Firma Personal</span>
-              <h3>Accesorios: los detalles que firman tu estilo</h3>
+              <div class="imagen"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Accesorios y detalles personales" onerror="this.remove()"></div>
+              <span class="etiqueta">Accesorios y Detalles · Estilo</span>
+              <h3>Lentes, joyería y detalles que firman el look</h3>
             </div>
             <div class="detalle" hidden>
-              <h3>Accesorios: los detalles que firman tu estilo</h3>
-              <h4>Contexto curatorial</h4>
-              <p>Un reloj heredado, unas gafas con personalidad, joyería favorita o un pañuelo heredado convierten un atuendo cotidiano en algo irrepetible. Son los pequeños detalles los que conectan los gustos de distintas edades.</p>
-              <div class="dato-curatorial"><strong>Dato visual / curatorial:</strong> La moda pasa, pero los objetos con valor sentimental siempre permanecen.</div>
-              <h4>Referencias visuales</h4>
+              <h3>Lentes, joyería y detalles que firman el look</h3>
+              <h4>La prenda y su historia</h4>
+              <p>Unos lentes con carácter, aretes o collares especiales, cinturones, pañuelos o el color del cabello son esos pequeños detalles que hacen que un atuendo sencillo se sienta cien por ciento tuyo.</p>
+              <div class="dato-curatorial"><strong>Por qué se reconoce al instante:</strong> Un accesorio favorito suele acompañar a la persona en muchas fotos y momentos importantes.</div>
+              <h4>Prendas y looks relacionados</h4>
               <div class="obras">
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Detalles con carácter" onerror="this.remove()"></div><figcaption>Gafas y accesorios que enmarcan el rostro</figcaption></figure>
-                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80" alt="Autenticidad" onerror="this.remove()"></div><figcaption>La autenticidad como mejor tendencia</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" alt="Detalles clásicos en el vestir" onerror="this.remove()"></div><figcaption>Pequeños detalles que completan el conjunto</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80" alt="Estilo auténtico" onerror="this.remove()"></div><figcaption>Detalles que reflejan personalidad</figcaption></figure>
+                <figure><div class="imagen"><img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=800&q=80" alt="Toque final en el look" onerror="this.remove()"></div><figcaption>El toque final que hace la diferencia</figcaption></figure>
               </div>
             </div>
           </article>
@@ -565,77 +587,85 @@
         </div>
         <button class="flecha next" aria-label="Siguiente">▶</button>
       </div>
-      <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para leer la ficha curatorial.</p></div>
+      <div class="panel"><p class="aviso">Haz clic en la tarjeta del frente para ver la prenda y sus detalles.</p></div>
     </section>
 
-    <!-- SALA 5: INTERACTIVA (FRASES Y LIBRO DE VISITAS) -->
+    <!-- SALA 5: ESTACIÓN CREATIVA INTERACTIVA -->
     <section class="seccion" id="sala-interactiva" hidden>
       <div class="intro-sala">
-        <h2>05. Tu estilo, tu voz (Sala Interactiva)</h2>
-        <p>Un museo cobra vida cuando quienes lo visitan comparten su mirada. Elige la frase que mejor define tu forma de vestir y cuéntanos qué sala o recuerdo conectó más contigo.</p>
+        <h2>05. Tu estilo, tu voz · Estación Creativa</h2>
+        <p>¡Aquí no llenas formularios aburridos! Elige una frase que te guste, toca cómo te hizo sentir la exhibición y pega tu tarjeta creativa en el muro del museo.</p>
       </div>
 
-      <div class="grid-interactiva">
-        <!-- BLOQUE 1: SELECTOR DE FRASE -->
-        <div class="caja-interactiva">
-          <h3>1. Elige tu manifiesto de estilo</h3>
-          <p>Selecciona la frase con la que más te identifiques hoy:</p>
+      <div class="vitrina-creativa">
+        <!-- COLUMNA IZQUIERDA: PASO 1 (FRASE) + PASO 2 (TARJETA CREATIVA) -->
+        <div>
+          <div class="estacion-paso">
+            <span class="paso-badge">Paso 1 · Tu frase</span>
+            <h3>Elige una frase que conecte contigo</h3>
+            <p style="margin: 0 0 10px; font-size: 0.92rem;">Toca la que mejor resuma tu estilo o tu recuerdo favorito:</p>
 
-          <div class="lista-frases" id="lista-frases">
-            <button type="button" class="opcion-frase seleccionada" data-frase="«La moda pasa de moda, el estilo jamás.» — Coco Chanel">
-              «La moda pasa de moda, el estilo jamás.» — Coco Chanel
-            </button>
-            <button type="button" class="opcion-frase" data-frase="«Vestirse es una forma de contar quién eres sin tener que hablar.»">
-              «Vestirse es una forma de contar quién eres sin tener que hablar.»
-            </button>
-            <button type="button" class="opcion-frase" data-frase="«Lo vintage no es viejo: es una historia esperando una segunda oportunidad.»">
-              «Lo vintage no es viejo: es una historia esperando una segunda oportunidad.»
-            </button>
-            <button type="button" class="opcion-frase" data-frase="«La mejor tendencia es sentirte cómodo y auténtico en tu propia piel.»">
-              «La mejor tendencia es sentirte cómodo y auténtico en tu propia piel.»
-            </button>
-            <button type="button" class="opcion-frase" data-frase="«De los escenarios de los 80 a las calles de hoy: cada generación reinventa su ritmo.»">
-              «De los escenarios de los 80 a las calles de hoy: cada generación reinventa su ritmo.»
-            </button>
+            <div class="lista-frases" id="lista-frases">
+              <button type="button" class="opcion-frase seleccionada" data-frase="«La moda pasa de moda, el estilo jamás.» — Coco Chanel">
+                «La moda pasa de moda, el estilo jamás.» — Coco Chanel
+              </button>
+              <button type="button" class="opcion-frase" data-frase="«Vestirse es contar quién eres sin decir una sola palabra.»">
+                «Vestirse es contar quién eres sin decir una sola palabra.»
+              </button>
+              <button type="button" class="opcion-frase" data-frase="«Una prenda vieja o heredada puede tener el alma más nueva.»">
+                «Una prenda vieja o heredada puede tener el alma más nueva.»
+              </button>
+              <button type="button" class="opcion-frase" data-frase="«Los mejores looks son los que te hacen sentir cómodo, libre y real.»">
+                «Los mejores looks son los que te hacen sentir cómodo, libre y real.»
+              </button>
+              <button type="button" class="opcion-frase" data-frase="«De los discos de antes a las calles de hoy: todos compartimos el ritmo.»">
+                «De los discos de antes a las calles de hoy: todos compartimos el ritmo.»
+              </button>
+            </div>
+
+            <div class="tarjeta-postal">
+              <blockquote id="frase-elegida-preview">«La moda pasa de moda, el estilo jamás.» — Coco Chanel</blockquote>
+              <small>Frase lista para tu tarjeta del muro</small>
+            </div>
           </div>
 
-          <div class="tarjeta-postal">
-            <blockquote id="frase-elegida-preview">«La moda pasa de moda, el estilo jamás.» — Coco Chanel</blockquote>
-            <small>Tu frase seleccionada para el Libro de Visitas</small>
+          <div class="estacion-paso" style="margin-bottom: 0;">
+            <span class="paso-badge">Paso 2 · Tu tarjeta</span>
+            <h3>Arma y pega tu nota en el muro</h3>
+            <p style="margin: 0 0 10px; font-size: 0.92rem;">Elige un sello rápido y escribe qué te gustó o qué prenda recuerdas:</p>
+
+            <div class="chips-emocion" id="chips-emocion">
+              <button type="button" class="chip-emocion activa" data-sello="Me trajo recuerdos">Me trajo recuerdos</button>
+              <button type="button" class="chip-emocion" data-sello="Lo usaría hoy">Lo usaría hoy</button>
+              <button type="button" class="chip-emocion" data-sello="Me encantó esta sala">Me encantó esta sala</button>
+              <button type="button" class="chip-emocion" data-sello="Puro estilo">Puro estilo</button>
+            </div>
+
+            <form id="form-comentario">
+              <div class="fila-controles">
+                <input type="text" class="ficha-creativa-input" id="visitante-nombre" placeholder="Tu nombre o apodo..." required maxlength="35" style="margin-bottom: 0;">
+                <select class="ficha-creativa-input" id="visitante-sala" style="margin-bottom: 0;">
+                  <option value="01. Íconos de la cultura pop">Sala 01 · Cultura Pop</option>
+                  <option value="02. La calle como pasarela">Sala 02 · La Calle</option>
+                  <option value="03. Prendas que rompieron reglas">Sala 03 · Rompieron Reglas</option>
+                  <option value="04. Identidad, color y reinvención">Sala 04 · Identidad y Color</option>
+                </select>
+              </div>
+
+              <textarea class="ficha-creativa-input" id="visitante-mensaje" rows="3" placeholder="Escribe aquí tu comentario: ¿qué prenda te gustó más o qué recuerdas de esa época?..." required maxlength="220"></textarea>
+
+              <button type="submit" class="boton" style="margin-top: 0;">Pegar tarjeta en el muro</button>
+            </form>
           </div>
         </div>
 
-        <!-- BLOQUE 2: DEJAR COMENTARIO Y MURO DE VISITANTES -->
-        <div class="caja-interactiva">
-          <h3>2. Libro de visitas del Espacio de Moda</h3>
-          <p>Cuéntanos qué te pareció la exhibición o qué prenda icónica recuerdas con cariño:</p>
+        <!-- COLUMNA DERECHA: MURO ABIERTO DE VISITANTES -->
+        <div class="muro-exhibicion">
+          <span class="paso-badge" style="background: var(--oliva); color: #fff;">Muro de visitantes</span>
+          <h3>Voces del Espacio de Moda</h3>
+          <p style="margin: 0; font-size: 0.92rem;">Notas compartidas por quienes recorren la exhibición. ¡La tuya aparece arriba al instante!</p>
 
-          <form id="form-comentario">
-            <div class="campo-form">
-              <label for="visitante-nombre">Tu nombre o apodo</label>
-              <input type="text" id="visitante-nombre" placeholder="Ej. Camila, Carlos, Sofía..." required maxlength="40">
-            </div>
-
-            <div class="campo-form">
-              <label for="visitante-sala">¿Cuál sala te gustó más?</label>
-              <select id="visitante-sala">
-                <option value="01. Íconos de la cultura pop">01. Íconos de la cultura pop</option>
-                <option value="02. La calle como pasarela">02. La calle como pasarela</option>
-                <option value="03. Prendas que rompieron reglas">03. Prendas que rompieron reglas</option>
-                <option value="04. Identidad, color y reinvención">04. Identidad, color y reinvención</option>
-                <option value="Todo el recorrido">Todo el recorrido de Moda</option>
-              </select>
-            </div>
-
-            <div class="campo-form">
-              <label for="visitante-mensaje">Tu comentario sobre la sala</label>
-              <textarea id="visitante-mensaje" rows="3" placeholder="¿Qué pieza o época te trajo mejores recuerdos?" required maxlength="240"></textarea>
-            </div>
-
-            <button type="submit" class="boton">Publicar en el muro del museo</button>
-          </form>
-
-          <div class="muro-comentarios" id="muro-comentarios" aria-live="polite"></div>
+          <div class="muro-lista" id="muro-comentarios" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -673,7 +703,6 @@
     const tabsSalas = Array.from(document.querySelectorAll('.tab-sala'));
     const btnVolverInicio = document.getElementById('btn-volver-inicio');
 
-    // Controladores de carrusel por cada sala
     const controladoresCarrusel = {};
 
     seccionesSalas.forEach((seccion) => {
@@ -691,7 +720,7 @@
         if (!panel) return;
         const detalle = tarjeta.querySelector('.detalle');
         if (!detalle || !panelAbierto) {
-          panel.innerHTML = '<p class="aviso">Haz clic en la tarjeta del frente para leer la ficha curatorial.</p>';
+          panel.innerHTML = '<p class="aviso">Haz clic en la tarjeta del frente para ver la prenda y sus detalles.</p>';
           return;
         }
         panel.innerHTML = `<button class="cerrar" type="button">Cerrar</button>${detalle.innerHTML}`;
@@ -761,7 +790,6 @@
       actualizarCarrusel();
     });
 
-    // Abrir una subcategoría específica
     function abrirSala(idSala) {
       vistaPrincipal.hidden = true;
       vistaSalas.hidden = false;
@@ -781,7 +809,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Volver a la vista principal de Espacio de Moda
     function volverAPrincipal() {
       vistaSalas.hidden = true;
       vistaPrincipal.hidden = false;
@@ -796,7 +823,7 @@
 
     btnVolverInicio.addEventListener('click', volverAPrincipal);
 
-    // ===================== LÓGICA DE SALA 5 INTERACTIVA =====================
+    // ===================== SALA 5: ESTACIÓN CREATIVA =====================
     const botonesFrase = Array.from(document.querySelectorAll('.opcion-frase'));
     const frasePreview = document.getElementById('frase-elegida-preview');
     let fraseActualSeleccionada = botonesFrase[0]?.dataset.frase || '';
@@ -810,31 +837,54 @@
       });
     });
 
-    const CLAVE_STORAGE = 'lumina_moda_comentarios_v1';
-    const comentariosIniciales = [
+    const chipsEmocion = Array.from(document.querySelectorAll('.chip-emocion'));
+    let selloActual = chipsEmocion[0]?.dataset.sello || 'Me trajo recuerdos';
+
+    chipsEmocion.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chipsEmocion.forEach((c) => c.classList.remove('activa'));
+        chip.classList.add('activa');
+        selloActual = chip.dataset.sello;
+      });
+    });
+
+    const CLAVE_STORAGE = 'lumina_moda_muro_v2';
+    const notasIniciales = [
       {
-        nombre: 'Valeria M.',
-        sala: '01. Íconos de la cultura pop',
-        mensaje: 'Me encantó ver cómo los looks de los 80 y películas como Clueless siguen inspirando lo que usamos hoy.',
-        frase: '«La moda pasa de moda, el estilo jamás.» — Coco Chanel'
+        nombre: 'Doña Elena',
+        sala: 'Sala 01 · Cultura Pop',
+        sello: 'Me trajo recuerdos',
+        mensaje: 'Ver las chaquetas de los 80 y los conjuntos de antes me llevó directo a mi juventud. ¡Qué bonito que los jóvenes también lo aprecien!',
+        frase: '«La moda pasa de moda, el estilo jamás.» — Coco Chanel',
+        borde: 'estilo-oliva'
       },
       {
-        nombre: 'Roberto G.',
-        sala: '02. La calle como pasarela',
-        mensaje: 'Ver los tenis clásicos y la estética grunge de los 90 me trajo muy buenos recuerdos de mi juventud.',
-        frase: '«De los escenarios de los 80 a las calles de hoy: cada generación reinventa su ritmo.»'
+        nombre: 'Mateo',
+        sala: 'Sala 02 · La Calle',
+        sello: 'Lo usaría hoy',
+        mensaje: 'Los tenis clásicos y las sudaderas amplias son lo mejor. Cómodos y siempre combinan con todo.',
+        frase: '«Los mejores looks son los que te hacen sentir cómodo, libre y real.»',
+        borde: ''
+      },
+      {
+        nombre: 'Lucía',
+        sala: 'Sala 04 · Identidad y Color',
+        sello: 'Me encantó esta sala',
+        mensaje: 'Tengo una falda vintage que era de mi mamá y me encanta darle mi propio toque con colores y accesorios.',
+        frase: '«Una prenda vieja o heredada puede tener el alma más nueva.»',
+        borde: 'estilo-rosa'
       }
     ];
 
-    function obtenerComentarios() {
+    function obtenerNotas() {
       try {
-        const guardados = JSON.parse(localStorage.getItem(CLAVE_STORAGE));
-        if (Array.isArray(guardados) && guardados.length > 0) return guardados;
+        const guardadas = JSON.parse(localStorage.getItem(CLAVE_STORAGE));
+        if (Array.isArray(guardadas) && guardadas.length > 0) return guardadas;
       } catch (e) {}
-      return comentariosIniciales;
+      return notasIniciales;
     }
 
-    function guardarComentarios(lista) {
+    function guardarNotas(lista) {
       try {
         localStorage.setItem(CLAVE_STORAGE, JSON.stringify(lista));
       } catch (e) {}
@@ -843,44 +893,47 @@
     const muroComentarios = document.getElementById('muro-comentarios');
     const formComentario = document.getElementById('form-comentario');
 
-    function renderizarComentarios() {
-      const lista = obtenerComentarios();
+    function renderizarNotas() {
+      const lista = obtenerNotas();
       muroComentarios.innerHTML = '';
+
       lista.forEach((item) => {
-        const div = document.createElement('article');
-        div.className = 'comentario-item';
+        const tarjeta = document.createElement('article');
+        tarjeta.className = `nota-museo ${item.borde || ''}`.trim();
 
         const cabecera = document.createElement('div');
-        cabecera.className = 'comentario-cabecera';
+        cabecera.className = 'nota-cabecera';
 
         const autor = document.createElement('span');
-        autor.className = 'comentario-autor';
-        autor.textContent = item.nombre;
+        autor.className = 'nota-autor';
+        autor.textContent = `${item.nombre} · ${item.sala}`;
 
-        const salaTag = document.createElement('span');
-        salaTag.className = 'comentario-sala-tag';
-        salaTag.textContent = item.sala;
+        const sello = document.createElement('span');
+        sello.className = 'nota-sello';
+        sello.textContent = item.sello;
 
         cabecera.appendChild(autor);
-        cabecera.appendChild(salaTag);
+        cabecera.appendChild(sello);
 
         const texto = document.createElement('p');
-        texto.className = 'comentario-texto';
+        texto.className = 'nota-texto';
         texto.textContent = item.mensaje;
 
-        div.appendChild(cabecera);
-        div.appendChild(texto);
+        tarjeta.appendChild(cabecera);
+        tarjeta.appendChild(texto);
 
         if (item.frase) {
           const cita = document.createElement('p');
-          cita.className = 'comentario-frase-cita';
-          cita.textContent = `Frase elegida: ${item.frase}`;
-          div.appendChild(cita);
+          cita.className = 'nota-pie';
+          cita.textContent = item.frase;
+          tarjeta.appendChild(cita);
         }
 
-        muroComentarios.appendChild(div);
+        muroComentarios.appendChild(tarjeta);
       });
     }
+
+    const estilosBorde = ['', 'estilo-oliva', 'estilo-rosa'];
 
     formComentario.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -892,20 +945,24 @@
       const mensaje = mensajeInput.value.trim();
       if (!nombre || !mensaje) return;
 
-      const lista = obtenerComentarios();
+      const lista = obtenerNotas();
+      const bordeElegido = estilosBorde[lista.length % estilosBorde.length];
+
       lista.unshift({
         nombre,
         sala: salaSelect.value,
+        sello: selloActual,
         mensaje,
-        frase: fraseActualSeleccionada
+        frase: fraseActualSeleccionada,
+        borde: bordeElegido
       });
 
-      guardarComentarios(lista);
-      renderizarComentarios();
+      guardarNotas(lista);
+      renderizarNotas();
       formComentario.reset();
     });
 
-    renderizarComentarios();
+    renderizarNotas();
   </script>
 </body>
-</html>
+</html> 
