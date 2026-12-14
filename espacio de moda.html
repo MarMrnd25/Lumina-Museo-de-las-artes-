@@ -22,9 +22,9 @@
 
     /* MENÚ */
     .barra { background: var(--guinda); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px 6vw; flex-wrap: wrap; gap: 10px; }
-    .logo { font-family: 'Cinzel', Georgia, serif; font-size: 1.2rem; font-weight: 700; }
+    .logo { font-family: 'Cinzel', Georgia, serif; font-size: 1.2rem; font-weight: 700; color: #fff; text-decoration: none; }
     .logo small { font-family: Georgia, serif; font-size: 0.75rem; font-weight: normal; margin-left: 8px; }
-    .barra nav a { color: #fff; text-decoration: none; margin-left: 8px; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem; }
+    .barra nav a { color: #fff; text-decoration: none; margin-left: 8px; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem; display: inline-block; }
     .barra nav a:hover { background: rgba(255,255,255,0.15); }
     .barra nav a.activo { background: var(--rosa); color: var(--guinda); font-weight: bold; }
 
@@ -194,9 +194,17 @@
     .nota-estilo-look { margin: 0; font-size: 0.86rem; font-style: italic; color: var(--oliva); background: #fff; border-left: 3px solid var(--oliva); padding: 8px 12px; border-radius: 4px; }
     .ficha-look-acciones { display: flex; justify-content: flex-end; margin-top: 12px; }
 
+    /* ACCESO A OTROS ESPACIOS DEL MUSEO */
+    .otros-espacios { padding: 10px 6vw 30px; }
+    .caja-espacios { background: var(--beige); border: 2px solid var(--rosa); border-radius: 12px; padding: 24px; text-align: center; }
+    .caja-espacios p { margin: 0 0 14px; }
+    .enlaces-espacios { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .enlaces-espacios a { background: #fff; color: var(--guinda); border: 1px solid var(--rosa); border-radius: 20px; padding: 7px 16px; text-decoration: none; font-size: 0.9rem; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .enlaces-espacios a:hover { background: var(--guinda); color: #fff; border-color: var(--guinda); }
+
     [hidden] { display: none !important; }
 
-    footer { background: var(--guinda); color: #fff; padding: 40px 6vw 24px; font-size: 0.9rem; margin-top: 40px; }
+    footer { background: var(--guinda); color: #fff; padding: 40px 6vw 24px; font-size: 0.9rem; margin-top: 20px; }
 
     /* FUENTES */
     .fuentes { max-width: 1100px; margin: 0 auto; }
@@ -211,14 +219,14 @@
 </head>
 <body>
 
-  <!-- MENÚ (igual en todas las páginas del museo) -->
+  <!-- MENÚ (enlazado a los archivos reales del repositorio) -->
   <header class="barra">
-    <div class="logo">Lumina <small>Museo de las Artes</small></div>
+    <a href="index.html" class="logo">Lumina <small>Museo de las Artes</small></a>
     <nav>
       <a href="index.html">Inicio</a>
       <a href="musica.html">Música</a>
-      <a href="espacio-del-arte.html">Arte</a>
-      <a href="moda.html" class="activo">Moda</a>
+      <a href="espacio%20del%20arte.html">Arte</a>
+      <a href="espacio%20de%20moda.html" class="activo">Moda</a>
       <a href="cine.html">Cine</a>
       <a href="redes.html">Redes</a>
       <a href="nosotros.html">Nosotros</a>
@@ -977,6 +985,22 @@
       </div>
     </section>
   </div>
+
+  <!-- ===================== RECORRIDO POR OTROS ESPACIOS DEL MUSEO ===================== -->
+  <section class="otros-espacios" aria-label="Continuar recorrido por el museo">
+    <div class="caja-espacios">
+      <h2>Continuar recorrido en Lumina</h2>
+      <p>Visita los demás espacios del museo directamente desde aquí:</p>
+      <div class="enlaces-espacios">
+        <a href="index.html">Inicio del Museo</a>
+        <a href="espacio%20del%20arte.html">Espacio del Arte</a>
+        <a href="musica.html">Espacio de Música</a>
+        <a href="cine.html">Espacio de Cine</a>
+        <a href="redes.html">Redes</a>
+        <a href="nosotros.html">Nosotros</a>
+      </div>
+    </div>
+  </section>
 
   <!-- ===================== PIE Y FUENTES ===================== -->
   <footer>
